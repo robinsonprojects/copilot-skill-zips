@@ -1,0 +1,17 @@
+{
+  "name": "advanced-charts",
+  "version": "1.0.0",
+  "engine": "echarts",
+  "libraries": {
+    "open-props": "1.7.23",
+    "lucide-static": "1.72.0",
+    "echarts": "6.1.0",
+    "zrender": "6.1.0",
+    "tslib": "2.3.0"
+  },
+  "scripts": [
+    "assets/dashboard-runtime.js",
+    "assets/enhancements.js",
+    "assets/advanced-charts.js"
+  ]
+}

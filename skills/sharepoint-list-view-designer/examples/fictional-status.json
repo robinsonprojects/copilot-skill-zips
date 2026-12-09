@@ -1,0 +1,13 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/sp/v2/column-formatting.schema.json",
+  "elmType": "span",
+  "txtContent": "=if(@currentField == '', 'No status', @currentField)",
+  "attributes": {
+    "class": "=if(@currentField == 'Closed', 'sp-field-severity--good', if(@currentField == 'Waiting', 'sp-field-severity--warning', 'sp-field-severity--low'))"
+  },
+  "style": {
+    "font-weight": "600",
+    "padding": "2px 8px",
+    "border-radius": "10px"
+  }
+}

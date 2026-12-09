@@ -1,0 +1,7 @@
+# Data rules
+
+Use an additive nonnegative numeric field such as hours at a declared activity/team grain. The script accepts UTF-8 CSV (with optional BOM), a header row and quoted fields. Mapped field names are exact. It rejects ambiguous duplicate headers and missing mapped values. It accepts finite decimals in plain numeric notation; formatted currency, percent signs, thousands separators, negative values and blanks need deliberate preprocessing. Numeric output uses ordinary JavaScript floating-point numbers; the report retains the decimal total for reconciliation. High-precision accounting values need a more appropriate representation.
+
+Do not sum averages, percentages, medians, distinct people or overlapping snapshots. A record may be a session attendance rather than a unique participant. Where summing is invalid, prepare a separately justified measure or choose another interaction. Do not coerce missing values to zero. A grouped sum does not deduplicate source facts; resolve duplicates using an actual key or flag them.
+
+The output contains label/group/value rows, not every input column. The quality report lists omitted columns. Source label should describe provenance and date without leaking private local filesystem paths. All facts needed by the output must be authorized for its recipients. No encryption, access control, sensitivity labeling or rights management is added by the converter.

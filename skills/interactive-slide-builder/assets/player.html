@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="build-sha256" content="__BUILD_HASH__">
+<title>__DECK_TITLE__</title>
+<style>
+:root{--ink:#182542;--muted:#53627b;--paper:#f4f6fb;--line:#ccd5e5;--accent:#5740c7;--wash:#eeeafd;--teal:#006e77;--warm:#ffcf68;--radius:22px;font-family:Inter,Aptos,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}body{margin:0}button,select,input{font:inherit}button,select{border:1px solid var(--line);border-radius:12px;background:white;color:var(--ink);padding:12px 17px}button{cursor:pointer}button:hover{border-color:var(--accent);background:var(--wash)}button:disabled{opacity:.45;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:4px}button.active,button[aria-pressed=true]{background:var(--accent);color:white;border-color:var(--accent)}header.shell{max-width:1440px;margin:auto;padding:24px 36px 18px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.brand:before{content:"";display:inline-block;background:var(--accent);height:12px;width:12px;margin-right:10px;border-radius:4px;transform:rotate(-15deg)}.tools{display:flex;gap:8px;flex-wrap:wrap}.tools button{font-size:13px;padding:9px 12px}.status{font-size:12px;color:var(--muted);max-width:340px}.stage{max-width:1440px;margin:0 auto;padding:0 36px 22px}.slide{display:none;position:relative;min-height:680px;aspect-ratio:16/9;background:white;border:1px solid var(--line);border-radius:var(--radius);overflow:visible;padding:46px 54px 28px;box-shadow:0 22px 65px #26365b0c}.slide.current{display:flex;flex-direction:column}.slide:before{content:"";position:absolute;right:0;top:0;width:210px;height:8px;background:linear-gradient(90deg,var(--accent),#27a8ad);border-radius:0 22px 0 12px}.eyebrow{font-size:12px;letter-spacing:.17em;text-transform:uppercase;color:var(--accent);font-weight:800;margin:0 0 15px}.slide h1{font-size:clamp(30px,3.3vw,52px);line-height:1.08;letter-spacing:-.035em;max-width:1050px;margin:0 0 20px}.intro{font-size:18px;line-height:1.55;color:var(--muted);max-width:930px;margin:0 0 26px;white-space:pre-wrap}.content{flex:1;min-width:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}.card{padding:24px;border:1px solid var(--line);border-radius:17px;background:#fbfcff;min-width:0}.card h2,.card h3{font-size:21px;margin:7px 0 14px;line-height:1.25;overflow-wrap:anywhere}.card p,.detail p{font-size:17px;line-height:1.55;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.num{display:inline-grid;place-items:center;width:36px;height:36px;background:var(--wash);color:var(--accent);border-radius:11px;font-weight:800}.reveal{margin:12px 0 0}.reveal summary{cursor:pointer;list-style-position:inside;color:var(--accent);font-weight:700;line-height:1.5}.reveal p{margin-top:16px}.split{display:grid;grid-template-columns: minmax(240px,1fr) minmax(0,1.6fr);gap:28px}.steps{display:flex;flex-direction:column;gap:10px}.steps button{text-align:left;display:flex;gap:14px;align-items:center}.steps button .num{flex-shrink:0}.detail{background:var(--wash);border-radius:20px;padding:32px}.detail h2{font-size:30px;letter-spacing:-.025em;margin:14px 0 20px}.detail small{font-weight:800;color:var(--accent);letter-spacing:.08em;text-transform:uppercase}.hint{margin:25px 0 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding-top:15px}.notes{font-size:14px;color:var(--muted);margin:15px 0}.notes p{white-space:pre-wrap}.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:20px 0 0}.nav select{max-width:65%;min-width:210px}.nav-buttons{display:flex;gap:8px;align-items:center}.count{font-size:13px;color:var(--muted);padding:0 12px}.dash-top{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:22px}.filter label{display:block;font-size:12px;font-weight:700;margin-bottom:8px}.big{font-size:48px;font-weight:750;letter-spacing:-.05em}.metric-label{font-size:13px;color:var(--muted)}.bar-row{display:grid;grid-template-columns:minmax(100px,1fr) 3fr minmax(50px,auto);gap:16px;align-items:center;margin:15px 0;font-size:14px}.track{height:26px;background:var(--wash);border-radius:7px;overflow:hidden}.bar{height:100%;background:linear-gradient(90deg,var(--accent),#278d9a);border-radius:7px}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:10px;text-align:left;border-bottom:1px solid var(--line)}.exact{margin-top:20px}.exact summary{cursor:pointer;font-size:14px;color:var(--accent);font-weight:700}.quiz-question{font-size:24px;line-height:1.35;margin:0 0 20px}.options{display:grid;gap:10px;max-width:900px}.options button{text-align:left;padding:18px 22px}.feedback{padding:20px;background:var(--wash);margin-top:20px;border-radius:15px;line-height:1.6}.scenario{display:grid;grid-template-columns:1fr 1fr;gap:35px}.scenario input{width:100%;accent-color:var(--accent);margin:30px 0}.scenario .result{background:var(--ink);color:white;border-radius:20px;padding:36px}.result .big{display:block;font-size:64px}.result p{line-height:1.6;color:#d6deee}.sources{max-width:1368px;margin:0 auto 30px;padding:0 36px;color:var(--muted);font-size:13px}.sources li{margin:9px 0;overflow-wrap:anywhere}.print-only{display:none}body.present header.shell{display:none}body.present .stage{padding-top:20px;max-width:100%}body.present .slide{min-height:calc(100vh - 110px)}.slide h1,.slide p,.steps button{overflow-wrap:anywhere}@media(prefers-reduced-motion:no-preference){.bar{transition:width .25s ease}}@media(max-width:760px){header.shell{padding:16px;flex-wrap:wrap}.status{width:100%}.stage{padding:0 12px 20px}.slide{padding:28px 22px;aspect-ratio:auto;min-height:650px}.slide h1{font-size:32px}.split,.scenario{grid-template-columns:1fr}.detail{padding:24px}.nav{flex-wrap:wrap}.nav select{max-width:100%;width:100%}.hint{flex-direction:column}.dash-top{flex-wrap:wrap}.sources{padding:0 24px}.big{font-size:40px}.bar-row{grid-template-columns:90px 1fr 50px;gap:8px}.steps{gap:7px}}
+@media print{@page{size:landscape;margin:12mm}body{background:white}.shell,.nav,.sources,.interactive-only,.hint button{display:none!important}.stage{padding:0;max-width:none}.slide,.slide.current{display:block!important;aspect-ratio:auto;min-height:0;border:0;border-radius:0;box-shadow:none;padding:12px;break-before:page}.slide:first-child{break-before:auto}.slide h1{font-size:28px}.intro{font-size:14px}.print-only{display:block}.screen-only{display:none!important}.card{break-inside:avoid}.grid{grid-template-columns:repeat(3,1fr)}.split{display:block}.detail{background:white;border:1px solid #aaa}.bar{print-color-adjust:exact}.hint{font-size:10px}.print-only p{line-height:1.45}.notes{display:block}.notes>summary{display:none}.sources.print-sources{display:block!important;break-before:page}.scenario{display:block}.scenario .result{background:white;color:black}.result p{color:black}}
+</style>
+</head>
+<body>
+<header class="shell"><div><div class="brand">Interactive stories</div><p class="status" id="status"></p></div><div class="tools"><button id="reset">Reset all interactions</button><button id="present" aria-pressed="false">Present</button><button id="fullscreen">Full screen</button><button id="print">Print / PDF</button></div></header>
+<main class="stage"><div id="slides"></div><nav class="nav" aria-label="Slide navigation"><select id="jump" aria-label="Choose slide"></select><div class="nav-buttons"><button id="prev" aria-label="Previous slide">← Previous</button><span class="count" id="count" aria-live="polite"></span><button id="next" aria-label="Next slide">Next →</button></div></nav></main>
+<footer class="sources print-sources"><details id="source-details"><summary>Sources &amp; presentation notes</summary><p id="deck-subtitle"></p><ul id="source-list"></ul><p>This HTML file contains its data. There is no live connection, answer collection, or saved progress. Reloading resets the experience. Print expands hidden content and includes all dashboard rows.</p></details></footer>
+<noscript>This presentation requires JavaScript for navigation and interactions. Use the supplied source JSON or request a text version.</noscript>
+<script id="deck-data" type="application/json">__DECK_DATA__</script>
+<script>
+'use strict';
+
+const deck = JSON.parse(document.getElementById('deck-data').textContent);
+const byId = id => document.getElementById(id),
+  fmt = n => Number(n).toLocaleString(undefined, {
+    maximumSignificantDigits: 21
+  });
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+function button(text, click, cls) {
+  const b = el('button', cls, text);
+  b.type = 'button';
+  b.addEventListener('click', click);
+  return b;
+}
+function append(parent, ...children) {
+  children.forEach(c => parent.append(c));
+  return parent;
+}
+let current = 0;
+function show(index, focus = false) {
+  current = Math.max(0, Math.min(deck.slides.length - 1, index));
+  document.querySelectorAll('.slide').forEach((s, i) => {
+    s.classList.toggle('current', i === current);
+    s.hidden = i !== current;
+  });
+  byId('jump').value = String(current);
+  byId('count').textContent = "".concat(current + 1, " / ").concat(deck.slides.length, "");
+  byId('prev').disabled = current === 0;
+  byId('next').disabled = current === deck.slides.length - 1;
+  if (focus) {
+    const h = byId('slides').children[current].querySelector('h1');
+    h.focus({
+      preventScroll: true
+    });
+    window.scrollTo(0, 0);
+  }
+}
+function renderItems(s, body) {
+  const grid = el('div', 'grid');
+  s.items.forEach((item, i) => {
+    const card = el('article', 'card');
+    append(card, el('span', 'num', String(i + 1).padStart(2, '0')), el('h2', '', item.title));
+    if (item.label) card.append(el('p', 'metric-label', item.label));
+    if (item.value) card.append(el('p', 'big', item.value));
+    const details = el('details', 'reveal');
+    append(details, el('summary', '', 'Explore'), el('p', '', item.body));
+    card.append(details);
+    grid.append(card);
+  });
+  body.append(grid);
+}
+function renderSteps(s, body) {
+  const split = el('div', 'split screen-only'),
+    list = el('div', 'steps'),
+    detail = el('div', 'detail');
+  detail.setAttribute('role', 'region');
+  detail.setAttribute('aria-label', 'Selected step detail');
+  detail.setAttribute('aria-live', 'polite');
+  const controls = [];
+  function choose(i) {
+    controls.forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
+    const item = s.items[i];
+    detail.replaceChildren(el('small', '', item.label || "Step ".concat(i + 1, "")), el('h2', '', item.title), el('p', '', item.body));
+  }
+  s.items.forEach((item, i) => {
+    const b = button('', () => choose(i));
+    append(b, el('span', 'num', String(i + 1)), el('span', '', item.title));
+    controls.push(b);
+    list.append(b);
+  });
+  append(split, list, detail);
+  body.append(split);
+  choose(0);
+  const all = el('div', 'print-only');
+  s.items.forEach(item => append(all, el('h2', '', (item.label ? item.label + ' · ' : '') + item.title), el('p', '', item.body)));
+  body.append(all);
+}
+function table(rows, unit) {
+  const wrap = el('div', 'table-wrap'),
+    t = el('table'),
+    head = el('thead'),
+    tr = el('tr');
+  ['Item', 'Group', "Value".concat(unit ? ' (' + unit + ')' : '', "")].forEach(v => {
+    const th = el('th', '', v);
+    th.scope = 'col';
+    tr.append(th);
+  });
+  head.append(tr);
+  t.append(head);
+  const tbody = el('tbody');
+  rows.forEach(r => {
+    const tr = el('tr');
+    [r.label, r.group, fmt(r.value)].forEach(v => tr.append(el('td', '', v)));
+    tbody.append(tr);
+  });
+  t.append(tbody);
+  wrap.append(t);
+  return wrap;
+}
+function renderDashboard(s, body) {
+  const top = el('div', 'dash-top screen-only'),
+    metric = el('div'),
+    total = el('div', 'big'),
+    caption = el('div', 'metric-label'),
+    filter = el('div', 'filter'),
+    label = el('label', '', s.group_label || 'Group'),
+    sel = el('select');
+  sel.id = 'filter-' + s.id;
+  label.htmlFor = sel.id;
+  const allOpt = el('option', '', 'All groups');
+  allOpt.value = '';
+  sel.append(allOpt);
+  [...new Set(s.rows.map(r => r.group))].forEach(g => {
+    const o = el('option', '', g);
+    o.value = g;
+    sel.append(o);
+  });
+  append(metric, total, caption);
+  append(filter, label, sel);
+  append(top, metric, filter);
+  body.append(top);
+  const chart = el('div', 'screen-only');
+  chart.setAttribute('role', 'img');
+  const exact = el('details', 'exact screen-only');
+  exact.append(el('summary', '', 'Exact values'));
+  const exactRows = el('div');
+  exact.append(exactRows);
+  const live = el('p', 'metric-label screen-only');
+  live.setAttribute('aria-live', 'polite');
+  append(body, chart, live, exact);
+  function draw() {
+    const rows = s.rows.filter(r => !sel.value || r.group === sel.value);
+    const sum = rows.reduce((n, r) => n + r.value, 0);
+    total.textContent = fmt(sum);
+    caption.textContent = (s.value_label || 'Total') + (s.unit ? ' · ' + s.unit : '');
+    chart.replaceChildren();
+    const max = rows.reduce((n, r) => Math.max(n, r.value), 0);
+    rows.forEach(r => {
+      const row = el('div', 'bar-row'),
+        track = el('div', 'track'),
+        bar = el('div', 'bar');
+      bar.style.width = (max ? r.value / max * 100 : 0) + '%';
+      track.append(bar);
+      append(row, el('span', '', r.label), track, el('strong', '', fmt(r.value)));
+      chart.append(row);
+    });
+    chart.setAttribute('aria-label', rows.map(r => "".concat(r.label, ": ").concat(fmt(r.value), " ").concat(s.unit || '', "")).join('; '));
+    exactRows.replaceChildren(table(rows, s.unit));
+    live.textContent = "".concat(rows.length, " rows · ").concat(sel.value || 'All groups', " · Total ").concat(fmt(sum), "");
+  }
+  sel.addEventListener('change', draw);
+  draw();
+  const print = el('div', 'print-only');
+  append(print, el('h2', '', 'Complete snapshot · all groups'), table(s.rows, s.unit));
+  body.append(print);
+}
+function renderQuiz(s, body) {
+  body.append(el('h2', 'quiz-question', s.question));
+  const options = el('div', 'options screen-only'),
+    feedback = el('div', 'feedback screen-only');
+  feedback.setAttribute('role', 'status');
+  feedback.hidden = true;
+  const buttons = [];
+  s.options.forEach((option, i) => {
+    const b = button(option, () => {
+      buttons.forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
+      feedback.hidden = false;
+      feedback.textContent = (i === s.correct ? 'Correct. ' : 'Try again. ') + s.explanation;
+    });
+    b.setAttribute('aria-pressed', 'false');
+    buttons.push(b);
+    options.append(b);
+  });
+  append(body, options, feedback);
+  const print = el('div', 'print-only');
+  s.options.forEach((o, i) => print.append(el('p', '', "".concat(i + 1, ". ").concat(o, "").concat(i === s.correct ? ' [Correct]' : '', ""))));
+  print.append(el('p', '', s.explanation));
+  body.append(print);
+}
+function renderScenario(s, body) {
+  const m = s.model,
+    grid = el('div', 'scenario'),
+    control = el('div'),
+    label = el('label', '', m.label),
+    input = el('input'),
+    value = el('p', 'big'),
+    result = el('div', 'result'),
+    output = el('output', 'big');
+  input.type = 'range';
+  input.id = 'range-' + s.id;
+  label.htmlFor = input.id;
+  input.min = m.min;
+  input.max = m.max;
+  input.step = m.step;
+  input.value = m.initial;
+  output.htmlFor = input.id;
+  function update() {
+    value.textContent = fmt(input.value);
+    output.textContent = fmt(m.baseline + Number(input.value) * m.factor) + ' ' + m.unit;
+  }
+  input.addEventListener('input', update);
+  update();
+  append(control, label, input, value, el('p', 'metric-label', "Range ".concat(m.min, "–").concat(m.max, "; step ").concat(m.step, "")));
+  append(result, el('p', '', 'Illustrative model output'), output, el('p', '', m.assumptions), el('p', '', "Formula: ".concat(m.baseline, " + input × ").concat(m.factor, "")));
+  append(grid, control, result);
+  body.append(grid);
+}
+function render() {
+  const target = byId('slides');
+  target.replaceChildren();
+  deck.slides.forEach((s, i) => {
+    const section = el('section', 'slide');
+    section.setAttribute('aria-label', "Slide ".concat(i + 1, ": ").concat(s.title, ""));
+    const h = el('h1', '', s.title);
+    h.tabIndex = -1;
+    append(section, el('p', 'eyebrow', s.kicker || s.type), h);
+    if (s.body) section.append(el('p', 'intro', s.body));
+    const content = el('div', 'content');
+    if (['summary', 'comparison'].includes(s.type)) renderItems(s, content);else if (['timeline', 'process'].includes(s.type)) renderSteps(s, content);else if (s.type === 'dashboard') renderDashboard(s, content);else if (s.type === 'quiz') renderQuiz(s, content);else if (s.type === 'scenario') renderScenario(s, content);
+    section.append(content);
+    if (s.notes) {
+      const notes = el('details', 'notes');
+      append(notes, el('summary', '', 'Presenter notes'), el('p', '', s.notes));
+      section.append(notes);
+    }
+    const footer = el('div', 'hint');
+    append(footer, el('span', '', s.hint || 'Explore the controls. Use Previous / Next to move through the story.'), el('span', '', "".concat(String(i + 1).padStart(2, '0'), " / ").concat(String(deck.slides.length).padStart(2, '0'), "")));
+    section.append(footer);
+    target.append(section);
+  });
+  show(current);
+}
+byId('status').textContent = deck.status;
+byId('deck-subtitle').textContent = [deck.subtitle, deck.audience].filter(Boolean).join(' · ');
+((deck.sources||[]).length ? deck.sources : ['No external sources supplied.']).forEach(s => byId('source-list').append(el('li', '', s)));
+deck.slides.forEach((s, i) => {
+  const o = el('option', '', "".concat(i + 1, ". ").concat(s.title, ""));
+  o.value = String(i);
+  byId('jump').append(o);
+});
+byId('jump').addEventListener('change', () => show(Number(byId('jump').value), true));
+byId('prev').addEventListener('click', () => show(current - 1, true));
+byId('next').addEventListener('click', () => show(current + 1, true));
+byId('reset').addEventListener('click', () => {
+  render();
+  byId('count').textContent = "".concat(current + 1, " / ").concat(deck.slides.length, " · Reset");
+});
+byId('present').addEventListener('click', () => {
+  const active = document.body.classList.toggle('present');
+  byId('present').setAttribute('aria-pressed', String(active));
+  byId('present').textContent = active ? 'Exit presentation' : 'Present';
+});
+byId('fullscreen').addEventListener('click', async () => {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();else await document.documentElement.requestFullscreen();
+  } catch {
+    byId('count').textContent = 'Full screen unavailable; use browser controls.';
+  }
+});
+byId('print').addEventListener('click', () => window.print());
+document.addEventListener('keydown', e => {
+  if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  const tag = e.target.tagName;
+  if (['INPUT', 'SELECT', 'TEXTAREA', 'BUTTON', 'SUMMARY'].includes(tag) || e.target.isContentEditable) return;
+  if (e.key === 'ArrowRight') {
+    e.preventDefault();
+    show(current + 1, true);
+  }
+  if (e.key === 'ArrowLeft') {
+    e.preventDefault();
+    show(current - 1, true);
+  }
+  if (e.key === 'Escape') {
+    document.body.classList.remove('present');
+    byId('present').setAttribute('aria-pressed', 'false');
+    byId('present').textContent = 'Present';
+  }
+});
+window.addEventListener('beforeprint', () => {
+  document.querySelectorAll('details').forEach(d => {
+    d.dataset.wasOpen = String(d.open);
+    d.open = true;
+  });
+  document.querySelectorAll('.slide').forEach(s => s.hidden = false);
+});
+window.addEventListener('afterprint', () => {
+  document.querySelectorAll('details').forEach(d => {
+    d.open = d.dataset.wasOpen === 'true';
+  });
+  show(current);
+});
+render();
+</script></body></html>
+

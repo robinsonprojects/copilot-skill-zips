@@ -1,0 +1,84 @@
+{
+  "title": "A shorter path through intake",
+  "font": "Arial",
+  "slides": [
+    {
+      "layout": "title",
+      "title": "A shorter path through intake",
+      "subtitle": "A fictional service pilot for a leadership discussion",
+      "notes": "Open with the decision on whether to extend the pilot. All figures and scenarios in this example are fictional."
+    },
+    {
+      "layout": "metrics",
+      "title": "Intake got faster as volume rose",
+      "metrics": [
+        {"label": "Median intake time", "value": "11 min", "detail": "June, down from 18 minutes in April"},
+        {"label": "Requests served", "value": "146", "detail": "June, up from 120 in April"},
+        {"label": "Complete at intake", "value": "89%", "detail": "June, up from 81% in April"}
+      ],
+      "footer": "Source: Fictional service pilot log, April to June"
+    },
+    {
+      "layout": "chart",
+      "title": "The median fell each month",
+      "chart": {
+        "type": "column",
+        "title": "Median intake time",
+        "units": "minutes",
+        "categories": ["April", "May", "June"],
+        "series": [{"name": "Intake time", "values": [18, 14, 11]}],
+        "alt": "Three columns show median intake time falling from 18 minutes in April to 14 in May and 11 in June."
+      },
+      "footer": "Source: Fictional service pilot log, April to June",
+      "notes": "Compare medians for the same service, across three calendar months. This deck does not attribute the change to the pilot."
+    },
+    {
+      "layout": "table",
+      "title": "The monthly log gives the full comparison",
+      "table": {
+        "headers": ["Month", "Requests served", "Median intake", "Complete at intake"],
+        "rows": [
+          ["April", "120", "18 min", "81%"],
+          ["May", "134", "14 min", "85%"],
+          ["June", "146", "11 min", "89%"]
+        ],
+        "widths": [0.85, 1.15, 0.95, 1.2],
+        "alt": "April through June operating measures for the fictional service pilot."
+      },
+      "footer": "Source: Fictional service pilot log, April to June"
+    },
+    {
+      "layout": "columns",
+      "title": "Two handoffs still need attention",
+      "columns": [
+        {
+          "heading": "Scheduling",
+          "items": ["Accounts and scheduling use separate queues.", "Publish one place to check who owns the next step."]
+        },
+        {
+          "heading": "Incomplete requests",
+          "items": ["Teams ask for the same missing fields repeatedly.", "Make those fields visible before submission."]
+        }
+      ]
+    },
+    {
+      "layout": "process",
+      "title": "Extend the pilot one team at a time",
+      "steps": [
+        {"heading": "Confirm scope", "body": "Select one service team and agree on the eligible request types."},
+        {"heading": "Track the same measures", "body": "Record intake time, volume and completion for each calendar month."},
+        {"heading": "Review with staff", "body": "Compare outcomes and surface any added workload before expansion."}
+      ]
+    },
+    {
+      "layout": "text",
+      "title": "Decision for the next four weeks",
+      "intro": "Approve an extension with one service team.",
+      "items": [
+        "Confirm a team lead and review date before work begins.",
+        "Keep the same intake measures so the periods are comparable.",
+        "Bring the review back to leadership before expanding further."
+      ]
+    }
+  ]
+}

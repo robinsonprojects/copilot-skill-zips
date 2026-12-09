@@ -1,0 +1,88 @@
+{
+  "entities": [
+    {
+      "id": "elm",
+      "name": "Elm",
+      "type": "team",
+      "definition": "An operations team in the fictional workflow.",
+      "evidence": [
+        {
+          "source": "Fictional April guide",
+          "locator": "line 1",
+          "date": "2026-04-10",
+          "origin": "Fictional April guide original",
+          "excerpt": "Elm is an operations team."
+        }
+      ]
+    },
+    {
+      "id": "cove",
+      "name": "Cove",
+      "type": "workspace",
+      "definition": "A service workspace in the fictional workflow.",
+      "aliases": ["Harbor"],
+      "evidence": [
+        {
+          "source": "Fictional April guide",
+          "locator": "line 1",
+          "date": "2026-04-10",
+          "origin": "Fictional April guide original",
+          "excerpt": "Cove is a service workspace, also called Harbor."
+        }
+      ]
+    },
+    {
+      "id": "lantern",
+      "name": "Lantern",
+      "type": "system",
+      "definition": "A learning portal in the fictional workflow.",
+      "evidence": [
+        {
+          "source": "Fictional April guide",
+          "locator": "line 1",
+          "date": "2026-04-10",
+          "origin": "Fictional April guide original",
+          "excerpt": "Lantern is a learning portal."
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "r-elm-cove",
+      "subject": "elm",
+      "predicate": "operates",
+      "object": "cove",
+      "scope": "April 2026; fictional workflow only",
+      "status": "verified",
+      "reason": "The stipulated authoritative fictional April guide explicitly states this relationship.",
+      "evidence": [
+        {
+          "source": "Fictional April guide",
+          "locator": "line 2",
+          "date": "2026-04-10",
+          "origin": "Fictional April guide original",
+          "excerpt": "Elm operates Cove."
+        }
+      ]
+    },
+    {
+      "id": "r-cove-lantern",
+      "subject": "cove",
+      "predicate": "hosts",
+      "object": "lantern",
+      "scope": "April 2026; fictional workflow only",
+      "status": "verified",
+      "reason": "The stipulated authoritative fictional April guide explicitly states this relationship.",
+      "evidence": [
+        {
+          "source": "Fictional April guide",
+          "locator": "line 3",
+          "date": "2026-04-10",
+          "origin": "Fictional April guide original",
+          "excerpt": "Cove hosts Lantern."
+        }
+      ]
+    }
+  ]
+}

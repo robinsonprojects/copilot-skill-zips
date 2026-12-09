@@ -1,0 +1,49 @@
+{
+  "packageVersion": "1.0.0",
+  "controlEngine": "ui-sdk",
+  "created": "2026-11-13",
+  "dashboardRuntimeSha256": "dcc9b17e848e90bb459ad14135a8f7cfb029a57a1b77011cad529f784b484eff",
+  "runtimeNetworkRequired": false,
+  "copilotTenantTested": false,
+  "source": "Locally authored dashboard assembler, template, and application runtime.",
+  "dependencies": {
+    "@ui-sdk/core": "0.1.0-beta.1",
+    "@ui-sdk/react": "0.1.0-beta.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "scheduler": "0.28.0"
+  },
+  "upstream": "https://github.com/vercel-labs/ui",
+  "adapter": "Precompiled Input/Select/Dialog adapter. No agent bridge or external model.",
+  "vendorSource": {
+    "originalBundle": "ui-sdk-controls.js",
+    "originalSha256": "16264dab7e2409ff0c022b9a5fcb075dc5bd34bc4331aacd484c261753aaac90",
+    "sections": [
+      "react-core",
+      "react-dom-events",
+      "react-dom-components",
+      "react-dom-reconciliation",
+      "react-dom-rendering",
+      "react-client",
+      "sdk-interactions",
+      "sdk-controls",
+      "sdk-adapter"
+    ],
+    "changes": "Readable source sections grouped by responsibility. The assembler verifies each section before embedding it offline. Original license notices retained."
+  },
+  "assetSha256": {
+    "assets/dashboard-runtime.js": "dcc9b17e848e90bb459ad14135a8f7cfb029a57a1b77011cad529f784b484eff",
+    "assets/vendor/react-client.js": "175829b16f17bd0264f87a602045e91ed48a8bdc175c57b3e72c19e9a3372924",
+    "assets/vendor/react-core.js": "4b17b052c126fa378e9b981a06f069e0f7e69db1ca2d3d984d1d53a6add5fca2",
+    "assets/vendor/react-dom-components.js": "387fb973160e3af2fadb81e4f953cc89d79375153f7a25575c00ac7405e9ce55",
+    "assets/vendor/react-dom-events.js": "3abfe5b71a0c1a4a03cabdf8cae93240544c90ff7a52c04da0fa9a47376751f7",
+    "assets/vendor/react-dom-reconciliation.js": "b9e3e6ceb52256e2143f9fa1e7741e76045d83a0cdfb447878b88b8794dec56e",
+    "assets/vendor/react-dom-rendering.js": "26aa53ef3690638e2a8035a8a358cb52b7d52055cc89c3f0b76f35a3e09349b0",
+    "assets/vendor/sdk-adapter.js": "63b59d6bffcefe32de068c7868799746999a0a5f1fb7153b0fe4181a5aa2a7b9",
+    "assets/vendor/sdk-controls.js": "0b95d90a27d728faa83e54f2c8aa0f771081db0197ba2ce1a9a51134b49e453d",
+    "assets/vendor/sdk-interactions.js": "fdd442e2149b29dda09c5fb4bcfab6cfc357b775dad5e4f5b010bfb25352f8df",
+    "examples/demo-config.json": "1d71126d07db0f21468868c9c4cc724be3b1c1e6a19bfcc90e6bc176ae557864",
+    "scripts/assemble_dashboard.py": "42004f3ae75108aaa093d8600952410ef877a2cae28ecc5967c12dab809a1d57",
+    "templates/dashboard.html": "1b03266f364257245a2539ddb5286c95105f5c4d5fb24104a76af911bf873a58"
+  }
+}

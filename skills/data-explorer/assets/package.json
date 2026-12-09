@@ -1,0 +1,17 @@
+{
+  "name": "data-explorer",
+  "version": "1.0.1",
+  "engine": "tabulator",
+  "libraries": {
+    "open-props": "1.7.23",
+    "lucide-static": "1.72.0",
+    "tabulator-tables": "6.7.1",
+    "papaparse": "5.7.1"
+  },
+  "scripts": [
+    "assets/dashboard-runtime.js",
+    "assets/enhancements.js",
+    "assets/papaparse.min.js",
+    "assets/data-explorer.js"
+  ]
+}

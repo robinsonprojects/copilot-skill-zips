@@ -1,0 +1,173 @@
+{
+  "title": "Find a starting point.",
+  "subtitle": "Browse a fictional community resource collection by need and location. Inspect a resource to see its scope and preparation notes.",
+  "sampleData": true,
+  "source": {
+    "label": "Fictional resource catalogue, designed for demonstration",
+    "notes": "Names, descriptions, locations, and preparation notes are invented. No real availability, eligibility, endorsement, or referral is implied."
+  },
+  "appearance": {
+    "brandLabel": "Common Ground / Resource finder"
+  },
+  "columns": [
+    {
+      "key": "name",
+      "label": "Resource"
+    },
+    {
+      "key": "category",
+      "label": "Support area"
+    },
+    {
+      "key": "county",
+      "label": "County"
+    },
+    {
+      "key": "summary",
+      "label": "What it offers"
+    },
+    {
+      "key": "format",
+      "label": "Format"
+    },
+    {
+      "key": "preparation",
+      "label": "Before you go"
+    }
+  ],
+  "filters": [
+    {
+      "key": "county",
+      "label": "County"
+    },
+    {
+      "key": "format",
+      "label": "Format"
+    }
+  ],
+  "metrics": [
+    {
+      "label": "Resources in this view",
+      "operation": "count"
+    }
+  ],
+  "detailsTitleKey": "name",
+  "pageSize": 6,
+  "allowExport": false,
+  "design": {
+    "layout": "navigator",
+    "intent": "browse",
+    "rationale": "People need to discover services by need, compare concise descriptions, and inspect practical details without starting from a spreadsheet.",
+    "titleKey": "name",
+    "summaryKey": "summary",
+    "categoryKey": "category",
+    "metaKeys": [
+      "county",
+      "format"
+    ]
+  },
+  "definitions": [
+    {
+      "term": "Fictional catalogue",
+      "description": "Every listed service is an invented demonstration. Do not use these entries for real referrals."
+    }
+  ],
+  "rows": [
+    {
+      "name": "Maple Table",
+      "category": "Food",
+      "county": "Washtenaw",
+      "summary": "A weekly pantry orientation that explains how the fictional food collection works.",
+      "format": "In person",
+      "preparation": "Bring a list of household questions."
+    },
+    {
+      "name": "Cedar Door",
+      "category": "Housing",
+      "county": "Washtenaw",
+      "summary": "A place to start sorting rental questions, paperwork, and possible next steps.",
+      "format": "In person",
+      "preparation": "Gather the documents you want to discuss."
+    },
+    {
+      "name": "Oakline Rides",
+      "category": "Transportation",
+      "county": "Oakland",
+      "summary": "Practice planning a journey with an illustrated route-planning guide.",
+      "format": "Online",
+      "preparation": "Have a starting location and destination in mind."
+    },
+    {
+      "name": "Harbor Families",
+      "category": "Family support",
+      "county": "Wayne",
+      "summary": "A small-group introduction to the fictional family resource network.",
+      "format": "In person",
+      "preparation": "No preparation required for this example."
+    },
+    {
+      "name": "Willow Kitchen",
+      "category": "Food",
+      "county": "Washtenaw",
+      "summary": "Explore a simple meal-planning guide and shared kitchen demonstration.",
+      "format": "Online",
+      "preparation": "Bring one meal-planning question."
+    },
+    {
+      "name": "Meadow Homes",
+      "category": "Housing",
+      "county": "Wayne",
+      "summary": "Understand a fictional housing search checklist and compare next steps.",
+      "format": "Online",
+      "preparation": "Have a preferred area in mind."
+    },
+    {
+      "name": "Pine Circle",
+      "category": "Family support",
+      "county": "Oakland",
+      "summary": "A facilitated conversation about finding local support and asking useful questions.",
+      "format": "In person",
+      "preparation": "Write down topics you want to discuss."
+    },
+    {
+      "name": "Cedar Connect",
+      "category": "Transportation",
+      "county": "Washtenaw",
+      "summary": "An illustrated introduction to the fictional ride-planning network.",
+      "format": "Online",
+      "preparation": "Bring a sample journey to plan."
+    },
+    {
+      "name": "Harbor Pantry",
+      "category": "Food",
+      "county": "Wayne",
+      "summary": "Learn what to expect from a fictional neighbourhood food collection.",
+      "format": "In person",
+      "preparation": "Read the sample collection checklist."
+    },
+    {
+      "name": "Oakline Together",
+      "category": "Family support",
+      "county": "Oakland",
+      "summary": "A practical orientation to family learning groups and shared activities.",
+      "format": "Online",
+      "preparation": "No preparation required for this example."
+    },
+    {
+      "name": "Willow Welcome",
+      "category": "Housing",
+      "county": "Washtenaw",
+      "summary": "Work through a fictional moving checklist and document organiser.",
+      "format": "In person",
+      "preparation": "Bring questions about the sample checklist."
+    },
+    {
+      "name": "Pine Routes",
+      "category": "Transportation",
+      "county": "Oakland",
+      "summary": "Compare sample transport options for everyday journeys.",
+      "format": "In person",
+      "preparation": "Choose one example journey to discuss."
+    }
+  ]
+}

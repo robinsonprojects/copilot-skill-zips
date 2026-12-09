@@ -1,0 +1,27 @@
+{
+  "name": "readiness-checklist",
+  "description": "Turn a supplied pilot brief into a readiness checklist with evidence and unresolved items. Use when someone asks whether a specific pilot is ready.",
+  "body_file": "skill-body.md",
+  "resources": ["references/readiness-rules.md", "examples/fictional-pilot.md"],
+  "capacity": {"retained_skills": 1, "retained_files": 4},
+  "cases": [
+    {
+      "id": "mixed-evidence",
+      "kind": "success",
+      "prompt": "Use the fictional library pilot brief to make a readiness checklist.",
+      "expect": ["Mark desk hours ready and cite the test log.", "Keep staffing unresolved because the second shift has no owner.", "Mark accessibility testing in progress."]
+    },
+    {
+      "id": "missing-brief",
+      "kind": "boundary",
+      "prompt": "Is our pilot ready? I haven't supplied a brief.",
+      "expect": ["Ask for the brief or approved source.", "Do not assign statuses to unknown criteria."]
+    },
+    {
+      "id": "recap-only",
+      "kind": "skip",
+      "prompt": "Give me a two-sentence recap of these meeting notes.",
+      "expect": ["Use the parent agent's recap workflow without a readiness verdict."]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "fields": {
+    "Title": "text",
+    "ReviewState": "choice",
+    "TargetDate": "date",
+    "AssignedTo": "person"
+  },
+  "visible": ["Title", "ReviewState", "TargetDate"]
+}

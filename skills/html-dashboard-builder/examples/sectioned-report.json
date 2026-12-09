@@ -1,0 +1,356 @@
+{
+  "title": "A fuller picture of community learning.",
+  "subtitle": "A fictional review that moves from headline measures to comparisons, interpretation, methods and source records. The content sets the length; navigation makes the detail easier to use.",
+  "sampleData": true,
+  "sources": [
+    {
+      "label": "Included fictional outreach fixture",
+      "notes": "All sessions and attendance observations are invented. No service availability, workplace performance, unique-person count or outcome is established."
+    }
+  ],
+  "presentation": {
+    "palette": "electric",
+    "navigation": "sticky",
+    "brandLabel": "Fieldnotes / Evidence and learning",
+    "width": "wide"
+  },
+  "datasets": {
+    "outreach": {
+      "columns": [
+        {
+          "key": "session",
+          "label": "Session",
+          "type": "text"
+        },
+        {
+          "key": "county",
+          "label": "County",
+          "type": "text"
+        },
+        {
+          "key": "category",
+          "label": "Resource type",
+          "type": "text"
+        },
+        {
+          "key": "participants",
+          "label": "Participants",
+          "type": "number",
+          "decimals": 0
+        },
+        {
+          "key": "date",
+          "label": "Session date",
+          "type": "date"
+        }
+      ],
+      "rows": [
+        {
+          "session": "Maple Pantry Orientation",
+          "county": "Washtenaw",
+          "category": "Food",
+          "participants": 24,
+          "date": "2026-01-01"
+        },
+        {
+          "session": "Cedar Rental Workshop",
+          "county": "Washtenaw",
+          "category": "Housing",
+          "participants": 18,
+          "date": "2026-01-02"
+        },
+        {
+          "session": "Oakline Ride Planning",
+          "county": "Oakland",
+          "category": "Transportation",
+          "participants": 32,
+          "date": "2026-01-03"
+        },
+        {
+          "session": "Harbor Family Meetup",
+          "county": "Wayne",
+          "category": "Family support",
+          "participants": 15,
+          "date": "2026-01-04"
+        },
+        {
+          "session": "Willow Food Workshop",
+          "county": "Washtenaw",
+          "category": "Food",
+          "participants": 27,
+          "date": "2026-01-05"
+        },
+        {
+          "session": "Meadow Tenant Session",
+          "county": "Wayne",
+          "category": "Housing",
+          "participants": 21,
+          "date": "2026-01-06"
+        },
+        {
+          "session": "Pine Parent Circle",
+          "county": "Oakland",
+          "category": "Family support",
+          "participants": 0,
+          "date": "2026-01-07"
+        },
+        {
+          "session": "Cedar Community Rides",
+          "county": "Washtenaw",
+          "category": "Transportation",
+          "participants": 16,
+          "date": "2026-01-08"
+        },
+        {
+          "session": "Harbor Pantry Briefing",
+          "county": "Wayne",
+          "category": "Food",
+          "participants": 30,
+          "date": "2026-01-09"
+        },
+        {
+          "session": "Oakline Family Workshop",
+          "county": "Oakland",
+          "category": "Family support",
+          "participants": 22,
+          "date": "2026-01-10"
+        },
+        {
+          "session": "Willow Housing Session",
+          "county": "Washtenaw",
+          "category": "Housing",
+          "participants": 14,
+          "date": "2026-01-11"
+        },
+        {
+          "session": "Pine Ride Briefing",
+          "county": "Oakland",
+          "category": "Transportation",
+          "participants": null,
+          "date": "2026-01-12"
+        }
+      ]
+    }
+  },
+  "filters": [
+    {
+      "id": "county",
+      "dataset": "outreach",
+      "key": "county",
+      "label": "County"
+    },
+    {
+      "id": "resource",
+      "dataset": "outreach",
+      "key": "category",
+      "label": "Resource type"
+    }
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "type": "prose",
+      "title": "Start with the question, then keep the evidence.",
+      "paragraphs": [
+        "How much activity was recorded, how is it distributed, and what can these observations actually support? This report keeps those questions together while giving the reader room to inspect the definitions and detail.",
+        "The sample is intentionally fictional. Treat the numbers as a working demonstration of a longer report, not as an assessment of real community services."
+      ]
+    },
+    {
+      "id": "measures",
+      "type": "metrics",
+      "title": "The current view, in three measures.",
+      "tone": "dark",
+      "dataset": "outreach",
+      "items": [
+        {
+          "label": "Matching sessions",
+          "operation": "count"
+        },
+        {
+          "label": "Recorded attendances",
+          "operation": "sum",
+          "key": "participants"
+        },
+        {
+          "label": "Mean reported attendance",
+          "operation": "average",
+          "key": "participants",
+          "decimals": 1
+        }
+      ],
+      "sourceNote": "Measures use all matching observations before any table pagination. Attendances are not unique people."
+    },
+    {
+      "id": "county-comparison",
+      "type": "chart",
+      "title": "Compare the supplied county totals.",
+      "tone": "soft",
+      "dataset": "outreach",
+      "chartType": "bar",
+      "groupBy": "county",
+      "operation": "sum",
+      "key": "participants",
+      "unit": "Recorded attendances",
+      "intro": "The comparison updates with the dataset filters. Exact values and observation counts are available below the chart."
+    },
+    {
+      "id": "interpretation",
+      "type": "prose",
+      "title": "What the observations mean—and what they do not.",
+      "paragraphs": [
+        "A useful review starts by distinguishing activity from outcomes. These fictional records describe outreach sessions and the attendance observations supplied for them. They do not establish whether a service improved an outcome, whether people attended more than once, or whether a particular location has enough capacity. The report therefore keeps the measures descriptive and makes the underlying records available for inspection.",
+        "The recorded-attendance total adds the supplied numeric observations. It counts attendances across sessions, not distinct individuals. The mean uses the eleven reported values in the full snapshot. A reported zero is an observation and stays in that denominator; the missing value is excluded. Those rules remain the same when a dataset filter is applied. The source label and definitions remain visible so the headline cannot silently acquire a different meaning.",
+        "Comparisons between counties can help a reviewer ask better questions, but they should not be interpreted as a ranking of service quality. This example has different mixes of session types and a small fabricated sample. Differences can reflect that mix, the number of observations, missingness, or the way activity was recorded. A real review would establish a comparable population and reporting process before drawing stronger conclusions.",
+        "The dated view shows supplied observations in chronological order. Its horizontal positions are equally spaced categories, which is useful for reading the sequence but is not a proportional elapsed-time scale. A missing observation creates a gap rather than a manufactured zero. The exact-value table provides a second way to inspect each aggregate and its number of contributing records without relying on visual estimation.",
+        "The category comparison answers a separate question: how the reported activity is distributed across resource types in this snapshot. It uses the same currently filtered observations as the county comparison. Keeping those views together can reveal what an aggregate conceals, while the explanatory text remains a statement about the original source and method rather than an automatically regenerated conclusion.",
+        "A reviewer can work from an overview into the evidence without fitting everything into a single screen. Use the contents navigation to move between measures, interpretation, comparison, methods and records. Detailed tables have their own search and sorting controls; those local controls do not recalculate a chart elsewhere in the report. Dataset filters do update every section that is explicitly bound to that dataset.",
+        "The questions and next steps below are illustrative prompts for a review conversation, not approved recommendations or claims about actual services. A real work product should retain the source material that supports its narrative, identify the reporting period, and distinguish proposed actions from completed actions. If information is unavailable, the report should make that gap clear rather than invent an attractive answer.",
+        "Length is a consequence of the information needed by the reader. Essential context, uncertainty and evidence should remain available even when they require a longer report. Navigation, appropriate grouping and optional supporting detail can make that depth manageable. They should not become a reason to omit important source content, silently shorten a paragraph or hide the difference between a missing value and an observed zero."
+      ],
+      "sourceNote": "This narrative describes the original fictional snapshot and its method. It is not dynamically rewritten when filters change."
+    },
+    {
+      "id": "date-view",
+      "type": "chart",
+      "title": "Read the sequence without inventing missing activity.",
+      "tone": "soft",
+      "dataset": "outreach",
+      "chartType": "line",
+      "groupBy": "date",
+      "operation": "sum",
+      "key": "participants",
+      "unit": "Recorded attendances"
+    },
+    {
+      "id": "missingness",
+      "type": "callout",
+      "title": "Zero and missing are different observations.",
+      "tone": "accent",
+      "body": "The zero in this fixture remains zero. The unreported participant value remains missing. A sum or mean with no numeric observations displays an em dash, not a manufactured result. Preserving that distinction matters more than making a chart appear complete."
+    },
+    {
+      "id": "resource-comparison",
+      "type": "chart",
+      "title": "A second comparison: resource type.",
+      "tone": "soft",
+      "width": "half",
+      "dataset": "outreach",
+      "chartType": "bar",
+      "groupBy": "category",
+      "operation": "sum",
+      "key": "participants",
+      "unit": "Recorded attendances"
+    },
+    {
+      "id": "reading-questions",
+      "type": "list",
+      "title": "Questions worth taking into a review.",
+      "width": "half",
+      "items": [
+        "Are the underlying observations comparable across locations?",
+        "How much of the apparent difference reflects the mix of session types?",
+        "Does missingness affect the interpretation?",
+        "What additional evidence would be needed before proposing a change?"
+      ]
+    },
+    {
+      "id": "review-path",
+      "type": "list",
+      "title": "An illustrative path from review to a better question.",
+      "ordered": true,
+      "tone": "accent",
+      "items": [
+        "Confirm the source, grain, reporting period and definitions.",
+        "Inspect the overall view, then compare a relevant subset.",
+        "Read the methods and check the records behind a surprising value.",
+        "Identify an evidence gap and frame a question that a real follow-up could answer."
+      ]
+    },
+    {
+      "id": "details",
+      "type": "tabs",
+      "title": "Choose a supporting view.",
+      "panels": [
+        {
+          "id": "notes-panel",
+          "label": "Interpretation notes",
+          "sections": [
+            {
+              "id": "detail-notes",
+              "type": "prose",
+              "title": "Context stays available.",
+              "paragraphs": [
+                "Tabs are an optional way to group supporting material, not a requirement to hide the main report. This panel holds a short reading note; the next panel contains a separate, searchable records view.",
+                "Dataset filters apply to the bound records in either panel. Table search applies only to that table. Print preparation includes both panels and every matching table row."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "records-panel",
+          "label": "Searchable records",
+          "sections": [
+            {
+              "id": "tab-records",
+              "type": "table",
+              "title": "Inspect the supplied sessions.",
+              "dataset": "outreach",
+              "pageSize": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "method",
+      "type": "accordion",
+      "title": "Method and calculation details.",
+      "items": [
+        {
+          "title": "Record grain and denominators",
+          "paragraphs": [
+            "One record represents one fictional session. A count uses all matching records. A participant sum or mean uses only numeric observations; a zero is numeric. No distinct-person identifier is supplied."
+          ]
+        },
+        {
+          "title": "Filters and local table controls",
+          "paragraphs": [
+            "A dataset filter changes every section bound to that dataset. A table search or sort changes only that table. Pagination changes how many rows are visible, never the aggregate inputs. Show all matching rows is available when a reader wants the full table in the document."
+          ]
+        },
+        {
+          "title": "Sources and uncertainty",
+          "paragraphs": [
+            "The source is the included fictional fixture. No freshness date is invented. All interpretation remains descriptive, and proposed review questions are illustrative. A real report should preserve the evidence and limitations appropriate to its subject."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "definitions",
+      "type": "prose",
+      "title": "Keep the definitions with the numbers.",
+      "paragraphs": [
+        "Recorded attendances: the sum of supplied participant observations across sessions. Mean reported attendance: the arithmetic mean of those numeric observations, including zero and excluding missing values. Neither measure is a count of unique people.",
+        "This example uses categorical date spacing and native bar/line charts. It does not add live data, a backend, a model connection, a referral workflow or automatic refresh."
+      ]
+    },
+    {
+      "id": "appendix",
+      "type": "table",
+      "title": "Appendix: the full source record view.",
+      "tone": "soft",
+      "dataset": "outreach",
+      "pageSize": 5,
+      "intro": "This table is not limited to the first page of records. Use its pagination, search, sort or Show all matching rows control. The report itself continues naturally as long as its sections require."
+    },
+    {
+      "id": "closing",
+      "type": "callout",
+      "title": "Let useful content determine the length.",
+      "tone": "dark",
+      "body": "A polished overview and a substantial evidence trail can live in the same HTML file. Give readers clear entry points and navigation, preserve important information, and let the design support the material instead of forcing it into a short template."
+    }
+  ]
+}

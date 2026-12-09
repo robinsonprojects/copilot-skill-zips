@@ -1,0 +1,44 @@
+{
+  "title": "Project intake snapshot",
+  "subtitle": "Review the queue, compare request volume by status, and find the records your team owns.",
+  "sampleData": true,
+  "sources": [
+    {"label":"Fictional request log","asOf":"2026-12-08","notes":"Eight synthetic project requests. Counts use one record per request."}
+  ],
+  "presentation": {"brandLabel":"Project intake", "palette":"ocean", "navigation":"inline"},
+  "datasets": {
+    "intake": {
+      "columns": [
+        {"key":"request","label":"Request","type":"text"},
+        {"key":"team","label":"Team","type":"text"},
+        {"key":"status","label":"Status","type":"text"},
+        {"key":"received","label":"Received","type":"date"},
+        {"key":"hours","label":"Estimated hours","type":"number"}
+      ],
+      "rows": [
+        {"request":"Access review checklist","team":"Operations","status":"Needs review","received":"2026-12-01","hours":2},
+        {"request":"Vendor handoff guide","team":"Operations","status":"In progress","received":"2026-12-02","hours":5},
+        {"request":"New starter checklist","team":"Operations","status":"Complete","received":"2026-12-04","hours":0},
+        {"request":"Interview guide refresh","team":"Research","status":"In progress","received":"2026-12-02","hours":4},
+        {"request":"Feedback tagging pilot","team":"Research","status":"Complete","received":"2026-12-03","hours":3},
+        {"request":"Library search updates","team":"Learning","status":"Needs review","received":"2026-12-04","hours":null},
+        {"request":"Training handout revision","team":"Learning","status":"In progress","received":"2026-12-05","hours":2},
+        {"request":"Workshop check-in survey","team":"Learning","status":"Needs review","received":"2026-12-07","hours":2}
+      ]
+    }
+  },
+  "filters": [
+    {"id":"team","dataset":"intake","key":"team","label":"Team"},
+    {"id":"status","dataset":"intake","key":"status","label":"Status"}
+  ],
+  "sections": [
+    {"id":"overview","type":"prose","title":"Review the intake queue","paragraphs":["Use the Team and Status filters to find the requests you own. Counts and charts follow those filters.","Estimated hours are planning figures. A blank estimate stays missing. Zero means the request has a recorded estimate of zero."]},
+    {"id":"metrics","type":"metrics","title":"Matching requests","dataset":"intake","items":[{"label":"Requests in view","operation":"count"},{"label":"Estimated hours in view","operation":"sum","key":"hours"}]},
+    {"id":"status-chart","type":"chart","title":"Requests by status","chartType":"bar","dataset":"intake","groupBy":"status","operation":"count","unit":"requests"},
+    {"id":"records","type":"table","title":"Request records","dataset":"intake","pageSize":4},
+    {"id":"handoff","type":"tabs","title":"What to check","panels":[
+      {"id":"review","label":"Before assigning","sections":[{"id":"check-before","type":"list","title":"Check the request","items":["Confirm the outcome and request owner.","Review a missing or tentative estimate with the team."]}]},
+      {"id":"reporting","label":"Before sharing","sections":[{"id":"check-share","type":"accordion","title":"Sharing notes","items":[{"title":"Check the audience","paragraphs":["Confirm the SharePoint page audience is allowed to see all embedded records, including those hidden by a filter."]}]}]}
+    ]}
+  ]
+}

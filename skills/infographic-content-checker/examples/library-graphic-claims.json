@@ -1,0 +1,32 @@
+{
+  "claims": [
+    {
+      "id": "kits",
+      "locator": "Top left",
+      "observed": {"value": "120", "unit": "kits", "period": "July 2026", "population": "Library Kit loans", "denominator": "none"},
+      "expected": {"value": "120", "unit": "kits", "period": "July 2026", "population": "Library Kit loans", "denominator": "none", "source": "July Operations Summary, Table 1 row 1"},
+      "decimal_places": 0
+    },
+    {
+      "id": "returns",
+      "locator": "Top right",
+      "observed": {"value": "20.00", "unit": "percent", "period": "July 2026", "population": "July loans returned", "denominator": "120 July loans"},
+      "expected": {"value": "25", "unit": "percent", "period": "July 2026", "population": "July loans returned", "denominator": "120 July loans", "source": "July Operations Summary, Table 1 rows 1–2. 30 divided by 120 times 100."},
+      "decimal_places": 2
+    },
+    {
+      "id": "workshops",
+      "locator": "Midpage",
+      "observed": {"value": "6", "unit": "count", "period": "July 2026", "population": "sessions held", "denominator": "none"},
+      "expected": {"value": "6", "unit": "count", "period": "July 2026", "population": "workshop participant signups", "denominator": "none", "source": "July Operations Summary, Table 2 row 1"},
+      "decimal_places": 0
+    },
+    {
+      "id": "visitors",
+      "locator": "Footer",
+      "observed": {"value": "300", "unit": "visitors", "period": "July 2026", "population": "library visitors", "denominator": "none"},
+      "expected": null,
+      "decimal_places": 0
+    }
+  ]
+}

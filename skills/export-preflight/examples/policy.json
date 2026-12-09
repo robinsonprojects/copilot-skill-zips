@@ -1,0 +1,6 @@
+{
+  "columns": [
+    {"header": "Area", "key": "team", "label": "Team", "type": "text"},
+    {"header": "Count", "key": "count", "label": "Count", "type": "number"}
+  ]
+}

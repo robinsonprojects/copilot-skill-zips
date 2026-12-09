@@ -1,0 +1,168 @@
+{
+  "title": "Keep the work moving.",
+  "subtitle": "A fictional implementation queue. See what needs attention, inspect ownership, and understand each status without changing the source records.",
+  "sampleData": true,
+  "source": {
+    "label": "Fictional implementation queue",
+    "notes": "All initiatives, owners, dates, and progress values are fabricated. This is a read-only embedded snapshot, not a live task system."
+  },
+  "appearance": {
+    "brandLabel": "Delivery desk / Portfolio review"
+  },
+  "columns": [
+    {
+      "key": "initiative",
+      "label": "Initiative"
+    },
+    {
+      "key": "status",
+      "label": "Status"
+    },
+    {
+      "key": "owner",
+      "label": "Owner"
+    },
+    {
+      "key": "area",
+      "label": "Workstream"
+    },
+    {
+      "key": "due",
+      "label": "Review date",
+      "type": "date"
+    },
+    {
+      "key": "progress",
+      "label": "Reported completion",
+      "type": "percent",
+      "decimals": 0
+    },
+    {
+      "key": "note",
+      "label": "Review note"
+    }
+  ],
+  "filters": [
+    {
+      "key": "area",
+      "label": "Workstream"
+    },
+    {
+      "key": "owner",
+      "label": "Owner"
+    }
+  ],
+  "metrics": [
+    {
+      "label": "Matching initiatives",
+      "operation": "count"
+    },
+    {
+      "label": "Mean reported completion",
+      "operation": "average",
+      "key": "progress",
+      "decimals": 0
+    }
+  ],
+  "detailsTitleKey": "initiative",
+  "pageSize": 20,
+  "allowExport": false,
+  "design": {
+    "layout": "operations",
+    "intent": "monitor",
+    "rationale": "A review meeting needs exception visibility, status grouping, ownership, and read-only item details before raw tabular data.",
+    "titleKey": "initiative",
+    "statusKey": "status",
+    "attentionValues": [
+      "Needs review"
+    ],
+    "metaKeys": [
+      "owner",
+      "due"
+    ]
+  },
+  "definitions": [
+    {
+      "term": "Needs attention",
+      "description": "Items whose supplied Status is Needs review. No date-based urgency is inferred."
+    },
+    {
+      "term": "Reported completion",
+      "description": "A fictional, unweighted mean of supplied item-level completion fractions. It is not a portfolio delivery rate."
+    }
+  ],
+  "rows": [
+    {
+      "initiative": "Resource taxonomy",
+      "status": "Queued",
+      "owner": "Morgan Lee",
+      "area": "Content",
+      "due": "2026-02-12",
+      "progress": 0,
+      "note": "Confirm the sample category names before drafting."
+    },
+    {
+      "initiative": "Intake page review",
+      "status": "In progress",
+      "owner": "Avery Chen",
+      "area": "Experience",
+      "due": "2026-02-14",
+      "progress": 0.55,
+      "note": "Review the fictional question order and plain-language labels."
+    },
+    {
+      "initiative": "Manager briefing",
+      "status": "Needs review",
+      "owner": "Jordan Patel",
+      "area": "Learning",
+      "due": "2026-02-10",
+      "progress": 0.8,
+      "note": "The sample outline is ready for a wording review."
+    },
+    {
+      "initiative": "Navigation pilot",
+      "status": "Complete",
+      "owner": "Morgan Lee",
+      "area": "Experience",
+      "due": "2026-02-08",
+      "progress": 1,
+      "note": "The fictional pilot notes are captured in this example."
+    },
+    {
+      "initiative": "Template library",
+      "status": "In progress",
+      "owner": "Casey Bell",
+      "area": "Content",
+      "due": "2026-02-16",
+      "progress": 0.4,
+      "note": "Compare the sample templates for reusable patterns."
+    },
+    {
+      "initiative": "Learning checklist",
+      "status": "Needs review",
+      "owner": "Avery Chen",
+      "area": "Learning",
+      "due": "2026-02-11",
+      "progress": 0.7,
+      "note": "Review the example checklist before the next fictional session."
+    },
+    {
+      "initiative": "Evidence register",
+      "status": "Queued",
+      "owner": "Jordan Patel",
+      "area": "Content",
+      "due": "2026-02-20",
+      "progress": null,
+      "note": "No completion observation is supplied for this example."
+    },
+    {
+      "initiative": "Feedback summary",
+      "status": "Complete",
+      "owner": "Casey Bell",
+      "area": "Learning",
+      "due": "2026-02-07",
+      "progress": 1,
+      "note": "The fictional findings are ready for reference."
+    }
+  ]
+}

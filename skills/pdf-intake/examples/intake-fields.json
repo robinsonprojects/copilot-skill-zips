@@ -1,0 +1,11 @@
+{
+  "fields": [
+    {"name": "Case ID", "aliases": ["Case number"], "required": true},
+    {"name": "Request title", "required": true},
+    {"name": "Received", "type": "iso-date", "required": true},
+    {"name": "Units", "type": "integer", "required": true},
+    {"name": "Status", "required": true},
+    {"name": "Reference code", "required": true},
+    {"name": "Room", "required": false}
+  ]
+}

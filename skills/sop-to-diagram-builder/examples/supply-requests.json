@@ -1,0 +1,27 @@
+{
+  "title": "Fictional supply request",
+  "source": "Fictional supply request procedure v1",
+  "direction": "TD",
+  "nodes": [
+    {"id":"submit","kind":"start","label":"Submit supply request","role":"Requester","locator":"§1"},
+    {"id":"complete","kind":"decision","label":"Are required fields complete?","role":"Coordinator","locator":"§2"},
+    {"id":"correct","kind":"action","label":"Correct and resubmit missing fields","role":"Requester","locator":"§2"},
+    {"id":"approve","kind":"decision","label":"What is the approval result?","role":"Reviewer","locator":"§3–4"},
+    {"id":"log","kind":"action","label":"Log the approval","role":"Coordinator","locator":"§3"},
+    {"id":"closed","kind":"end","label":"Close as approved","role":"Coordinator","locator":"§3"},
+    {"id":"declined","kind":"end","label":"Close as declined","role":"Coordinator","locator":"§3"},
+    {"id":"outage","kind":"action","label":"Record service outage","role":"Unspecified","locator":"§4"},
+    {"id":"unknown","kind":"unresolved","label":"Next attempt and owner are unspecified","role":"Unspecified","locator":"§4"}
+  ],
+  "edges": [
+    {"from":"submit","to":"complete","label":"","locator":"§1"},
+    {"from":"complete","to":"approve","label":"Complete","locator":"§2"},
+    {"from":"complete","to":"correct","label":"Missing information","locator":"§2"},
+    {"from":"correct","to":"complete","label":"Resubmitted","locator":"§2"},
+    {"from":"approve","to":"log","label":"Approved","locator":"§3"},
+    {"from":"log","to":"closed","label":"","locator":"§3"},
+    {"from":"approve","to":"declined","label":"Declined","locator":"§3"},
+    {"from":"approve","to":"outage","label":"Service unavailable","locator":"§4"},
+    {"from":"outage","to":"unknown","label":"","locator":"§4"}
+  ]
+}

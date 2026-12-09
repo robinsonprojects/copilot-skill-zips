@@ -1,0 +1,54 @@
+{
+  "title": "Practice writing a clear instruction",
+  "profile": "live-training",
+  "palette": {
+    "ink": "3A2E53",
+    "muted": "59516D",
+    "accent": "702082",
+    "surface": "F5EDF6",
+    "rule": "DBC9DD",
+    "dark": "48376B"
+  },
+  "slides": [
+    {
+      "layout": "process",
+      "title": "A useful prompt has four parts",
+      "takeaway": "Give the assistant enough direction to produce a result you can check.",
+      "steps": [
+        {"heading": "Goal", "body": "Name the task you want done."},
+        {"heading": "Context", "body": "Give the audience and the relevant material."},
+        {"heading": "Requirements", "body": "Specify what to include or leave out."},
+        {"heading": "Format", "body": "Describe the shape of the output."}
+      ],
+      "notes": "Fictional training example. Ask participants which missing detail would most affect a meeting recap."
+    },
+    {
+      "layout": "prompt-comparison",
+      "title": "Turn a vague request into a useful prompt",
+      "example": {
+        "weak": "Summarize my meeting.",
+        "parts": [
+          {"label": "Goal", "text": "Summarize the attached notes."},
+          {"label": "Context", "text": "Department leads need a recap."},
+          {"label": "Requirements", "text": "Use only facts in the notes."},
+          {"label": "Format", "text": "List decisions, owners, and dates."}
+        ]
+      },
+      "takeaway": "Make it clear what a good answer must contain.",
+      "notes": "Fictional example. Give learners a short sample of deidentified meeting notes before they try it."
+    },
+    {
+      "layout": "process",
+      "title": "A practical method for your first task",
+      "takeaway": "Choose a low-risk task and review the result before relying on it.",
+      "steps": [
+        {"heading": "Define the task", "body": "Pick one specific result."},
+        {"heading": "Give context", "body": "Supply the relevant facts and constraints."},
+        {"heading": "Review the output", "body": "Check key details against the source."},
+        {"heading": "Refine or finish", "body": "Revise the prompt or complete the work."}
+      ],
+      "feedback": {"from": 3, "to": 2, "label": "If details are missing, revisit the context."},
+      "notes": "For practice, give participants two minutes to revise an instruction, then compare it with one partner."
+    }
+  ]
+}

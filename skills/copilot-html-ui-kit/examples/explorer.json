@@ -1,0 +1,14 @@
+{
+  "mode": "explorer",
+  "title": "Learning resource finder",
+  "summary": "Find reference material by topic or search the descriptions.",
+  "source": "Fictional staff learning resources · June 2026",
+  "groupLabel": "Topic",
+  "dateLabel": "Reviewed date",
+  "statusOrder": ["Available", "Under review"],
+  "records": [
+    {"name":"Getting started guide","group":"Orientation","status":"Available","date":"2026-06-02","detail":"A short overview for a new team member."},
+    {"name":"Meeting facilitator checklist","group":"Collaboration","status":"Available","date":"2026-06-08","detail":"Use the checklist to prepare a focused working session."},
+    {"name":"Archive naming guide","group":"Records","status":"Under review","detail":"The owning team is reviewing the examples."}
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "prepared": "2026-11-13",
+  "libraries": {
+    "open-props": {
+      "version": "1.7.23",
+      "npm": {
+        "version": "1.7.23",
+        "resolved": "https://registry.npmjs.org/open-props/-/open-props-1.7.23.tgz",
+        "integrity": "sha512-+xyrJmxV9QUBFbSwPROYhOg/FLXry+uuPr4R+B5EaE4556Oc18/8ZC/fL5A+/lbRSwNvA0Alh+C0KpyFWLmLZg==",
+        "license": "MIT"
+      }
+    },
+    "lucide-static": {
+      "version": "1.72.0",
+      "npm": {
+        "version": "1.72.0",
+        "resolved": "https://registry.npmjs.org/lucide-static/-/lucide-static-1.72.0.tgz",
+        "integrity": "sha512-QhdZ60O7Zcs/e8gw40uMfEn055xZTHBZoNi0xb+/1R2dTd0v4FXS46VL6rKSwC+V92tLBiqsAbCcijy7Wy4j4w==",
+        "license": "ISC"
+      }
+    },
+    "echarts": {
+      "version": "6.1.0",
+      "npm": {
+        "version": "6.1.0",
+        "resolved": "https://registry.npmjs.org/echarts/-/echarts-6.1.0.tgz",
+        "integrity": "sha512-q0yaFPggC9FUdsWH4blavRWFmxdrIodbkoKNAjJudAI6CA9gNPxHtV2RcZNEepZVlk4yvBYkOkbk6HIVpIyHZA==",
+        "license": "Apache-2.0",
+        "dependencies": {
+          "tslib": "2.3.0",
+          "zrender": "6.1.0"
+        }
+      }
+    },
+    "zrender": {
+      "version": "6.1.0",
+      "npm": {
+        "version": "6.1.0",
+        "resolved": "https://registry.npmjs.org/zrender/-/zrender-6.1.0.tgz",
+        "integrity": "sha512-oEGMDB6pOP2S6OwRR4PdVv610zrjnA3Bh+JnSG12fYJlBKjtNAoEb5fSUoCOOINlH96I2fU38/A2UpRKs67xYQ==",
+        "license": "BSD-3-Clause",
+        "dependencies": {
+          "tslib": "2.3.0"
+        }
+      }
+    },
+    "tslib": {
+      "version": "2.3.0",
+      "npm": {
+        "version": "2.3.0",
+        "resolved": "https://registry.npmjs.org/tslib/-/tslib-2.3.0.tgz",
+        "integrity": "sha512-N82ooyxVNm6h1riLCoyS9e3fuJ3AMG2zIZs2Gd1ATcSFjSA23Q0fzjjZeh0jbJvWVDZ0cJT8yaNNaaXHzueNjg==",
+        "license": "0BSD"
+      }
+    }
+  },
+  "build": "Libraries prebundled locally; scripts use standard-library Python only. No runtime package installation.",
+  "sourceRepositories": {
+    "echarts": "https://github.com/apache/echarts",
+    "tabulator-tables": "https://github.com/tabulator-tables/tabulator",
+    "papaparse": "https://github.com/mholt/PapaParse",
+    "open-props": "https://github.com/argyleink/open-props",
+    "lucide-static": "https://github.com/lucide-icons/lucide"
+  },
+  "assetSha256": {
+    "assets/advanced-charts.js": "4ed0e52e525329002e0623926bc2bd1c1b5866d14ef9e7fb0416d88a0cd35465",
+    "assets/dashboard-runtime.js": "503a972c5c35135bc29c0ead2396e6f9d9517de19335ce477ff18ff61c1d3e59",
+    "assets/enhancements.js": "32aed101ca62d756a987484daacc2bac9c1a320abea7c1b7530f9df533ba94aa",
+    "assets/package.json": "e0dd7e7ff42c425a7b8bb214de5dd0bcbeaf31209b20eae6c59d9f7f494ac8da",
+    "assets/vendor/axes.js": "1e2a3d102ae7450e364db737200f531343995d675f14cc9e679d14acff996cfd",
+    "assets/vendor/chart-core.js": "72b1311d47b32c663fd3fa17c1345c8637d49e37a42157497db77f629e31c200",
+    "assets/vendor/components.js": "00b9f0268597c5887c97dfbad0d4f04bf634950dcffd01b99bd966ba6aa99914",
+    "assets/vendor/coordinates.js": "83fef3371fabb55c1f01d0b601394c7bf1e42298cb78a95f72317dbffe1c7239",
+    "assets/vendor/dimensions.js": "a4ecd6a91e2e70f0cd087f96a0f712a26325f8b227b94a85173fd1af63ce6d4a",
+    "assets/vendor/geometry.js": "38bbcd64957bf33eac8fee8f70d4dca8d88ae7fee926b54a3fdd71784dde0971",
+    "assets/vendor/graphics.js": "85ba738ac4b3a0fceed12f19c2ce39a84400cca2fe365867135fed347a3cbc24",
+    "assets/vendor/layouts.js": "ec90016aee0bf46d9dde367f6cc711d0b20d8a7a692326d29aa07fdead946547",
+    "assets/vendor/models.js": "cc7c036a093f0e828543dd116499fd27628235d8792f16e31ee7dd410a5a4a00",
+    "assets/vendor/scheduler.js": "6bf78a2eb735700edd612c6f9babb02c8140e8e04d44d087f6bba20e71373778",
+    "assets/vendor/series.js": "f3c08522a7004cb009e2d2e749950bd3c0d90c238ae87eba4e2be433d6070319",
+    "assets/vendor/svg.js": "3ed386fb128d0cafef2dc10500ea4fad3eead72bf332a3dd4fee36aa8663e504",
+    "examples/demo-config.json": "8a353ed40c71c5c8b789c3b0bb8fe9906435447c023a068bd8a53cf474fc33c5",
+    "scripts/assemble_dashboard.py": "9460f56209f9962c2c1095308107790a46789aa8ae9caeaa0c2114d83be14e93",
+    "templates/dashboard.html": "a24538673637eb1445ee3218071adbbdb92683dd0313545eb0158e3f4394c9f9"
+  },
+  "vendorSource": {
+    "originalBundle": "echarts-bundle.js",
+    "originalSha256": "8ee279d2e2ed344a57f3e6a6a90722bc37c6f1003a87b6ce787fe3b93155ce6b",
+    "sections": [
+      "chart-core",
+      "geometry",
+      "graphics",
+      "models",
+      "series",
+      "scheduler",
+      "dimensions",
+      "coordinates",
+      "layouts",
+      "axes",
+      "components",
+      "svg"
+    ],
+    "changes": "Readable source sections grouped by responsibility. The assembler verifies each section before embedding it offline. Original license notices retained."
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "cues": [
+    {"start":"00:00:00,480","end":"00:00:03,540","text":"Open the kit pickup monitor."},
+    {"start":"00:00:03,540","end":"00:00:07,780","text":"Match the kit code before you change its status."},
+    {"start":"00:00:08,110","end":"00:00:12,100","text":"If the code is missing or duplicated, ask the shift lead."}
+  ]
+}

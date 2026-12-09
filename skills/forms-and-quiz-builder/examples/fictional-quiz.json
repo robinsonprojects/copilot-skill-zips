@@ -1,0 +1,16 @@
+{
+  "kind": "quiz",
+  "title": "Fictional Lantern service routing",
+  "evidence": {
+    "maker": "Before submitting a request, choose an owning team. Describe the expected outcome in one sentence.",
+    "reviewer": "When the owning team and expected outcome are clear, mark the request Ready. Otherwise mark it Needs clarification.",
+    "shared": "Keep the request identifier in any handoff note so the next reader can locate the original request."
+  },
+  "questions": [
+    {"id":"Q01","prompt":"Which role are you practicing?","type":"choice","required":true,"points":0,"options":{"maker":"Request maker","reviewer":"Request reviewer"},"routes":{"maker":"Q02","reviewer":"Q04"}},
+    {"id":"Q02","prompt":"What should you choose before submitting?","type":"choice","required":true,"points":1,"options":{"team":"An owning team","time":"A response deadline"},"correct":["team"],"explanation":"Assigning an owner is the stated prerequisite.","source":{"evidence_id":"maker","locator":"Fictional guide, maker","quote":"Before submitting a request, choose an owning team."}},
+    {"id":"Q03","prompt":"What concise detail should your request provide?","type":"choice","required":true,"points":1,"options":{"outcome":"Expected outcome","Budget":"Detailed cost history"},"correct":["outcome"],"explanation":"The guide calls for a one-sentence outcome.","source":{"evidence_id":"maker","locator":"Fictional guide, maker","quote":"Describe the expected outcome in one sentence."},"next":"Q05"},
+    {"id":"Q04","prompt":"What status is appropriate when the expected outcome is missing?","type":"choice","required":true,"points":2,"options":{"ready":"Ready","clarify":"Needs clarification"},"correct":["clarify"],"explanation":"Ready requires both owning team and expected outcome.","source":{"evidence_id":"reviewer","locator":"Fictional guide, reviewer","quote":"Otherwise mark it Needs clarification."}},
+    {"id":"Q05","prompt":"What belongs in any handoff note?","type":"choice","required":true,"points":1,"options":{"request":"The request identifier","time":"The time of the last check"},"correct":["request"],"explanation":"The request identifier allows the reader to find the original.","source":{"evidence_id":"shared","locator":"Fictional guide, shared","quote":"Keep the request identifier in any handoff note"}}
+  ]
+}

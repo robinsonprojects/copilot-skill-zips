@@ -1,0 +1,43 @@
+{
+  "actions": [
+    {
+      "action": "Send the volunteer sign-up link",
+      "owner": "Mina Patel",
+      "due_date": "2026-12-11",
+      "status": "In progress",
+      "unresolved_details": null,
+      "source": "North Dock Library Book Swap, December 8, 2026, Commitments",
+      "source_excerpt": "Mina Patel will send the volunteer sign-up link by December 11, 2026. Drafting is in progress."
+    },
+    {
+      "action": "Draft the room layout",
+      "owner": "Devon Li",
+      "due_date": null,
+      "status": null,
+      "unresolved_details": "Confirm the deadline after the venue replies. December 10 is tentative.",
+      "source": "North Dock Library Book Swap, December 8, 2026, Commitments",
+      "source_excerpt": "Devon Li will draft the room layout. December 10 is a possible target, pending the venue reply."
+    },
+    {
+      "action": "Prepare a supply list for the welcome table",
+      "owner": null,
+      "due_date": null,
+      "status": null,
+      "unresolved_details": "Confirm the owner and the deadline.",
+      "source": "North Dock Library Book Swap, December 8, 2026, Commitments",
+      "source_excerpt": "Prepare a list of supplies for the welcome table. Owner and deadline are still to be decided."
+    }
+  ],
+  "unresolved_items": [
+    {
+      "item": "Decide whether to accept donations before opening",
+      "source": "North Dock Library Book Swap, December 8, 2026, Open discussion",
+      "source_excerpt": "The team has not decided whether donations can be accepted before opening."
+    },
+    {
+      "item": "Decide whether to include a children's bookmark station",
+      "source": "North Dock Library Book Swap, December 8, 2026, Open discussion",
+      "source_excerpt": "Someone suggested a children's bookmark station. The group will decide whether to include it."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "title": "Community Garden Tool Loan Pilot",
+  "subtitle": "Fictional coordinator brief for an April trial",
+  "profile": "brief",
+  "language": "en-US",
+  "page": {"size": "letter", "numbers": true},
+  "blocks": [
+    {"type": "paragraph", "text": [{"text": "Decision requested.", "bold": true}, {"text": " Approve a two-week checkout trial at the community garden."}]},
+    {"type": "heading", "level": 1, "text": "Pilot at a glance"},
+    {"type": "paragraph", "text": "The coordinator records each checkout and confirms the tool is ready for the next borrower. These figures are fictional planning inputs."},
+    {"type": "table", "caption": "Table 1. Trial capacity", "headers": ["Tool type", "Available tools", "Return check"], "widths": [2, 1.3, 3], "numeric_columns": [2], "rows": [["Hand trowels", 12, "Check the handle and clean soil from the blade."], ["Rakes", 7, "Check the head is secure and the tines are intact."], ["Pruners", 5, "Wipe blades and confirm the latch closes."]]},
+    {"type": "heading", "level": 2, "text": "Checkout procedure"},
+    {"type": "list", "numbered": true, "items": ["Record the tool and checkout time.", "Confirm the borrower knows where to return it.", "Record the tool condition at return."]},
+    {"type": "heading", "level": 1, "text": "After the trial"},
+    {"type": "paragraph", "text": [{"text": "Review missing tools, turnaround, and the recorded maintenance notes. See the "}, {"text": "fictional checkout reference", "link": "https://example.org/tool-loan"}, {"text": " for the benchmark citation."}]}
+  ]
+}

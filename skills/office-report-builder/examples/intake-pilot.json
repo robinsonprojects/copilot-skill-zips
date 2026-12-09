@@ -1,0 +1,53 @@
+{
+  "title": "Request intake pilot review",
+  "as_of": "2026-11-20",
+  "summary": "In this fictional two-week pilot, 17 of 20 requests arrived with a named owner. Three requests needed a follow-up to establish ownership.",
+  "decision": "Decide whether to test a required owner field and compare follow-up counts during the next two-week window.",
+  "sources": [
+    {
+      "id": "S01",
+      "title": "Fictional intake log",
+      "locator": "Pilot log, November 4–17, 2026, rows 2–21"
+    },
+    {
+      "id": "S02",
+      "title": "Fictional reviewer notes",
+      "locator": "November 18 debrief, ownership discussion"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F01",
+      "title": "Most pilot requests arrived with a named owner",
+      "detail": "Seventeen of 20 requests had an owner listed at first intake. Staff followed up on the other three.",
+      "evidence": "supported",
+      "source_ids": ["S01"],
+      "qualification": "The count covers 20 requests from one fictional team over two weeks."
+    },
+    {
+      "id": "F02",
+      "title": "A required owner field may reduce follow-up",
+      "detail": "Reviewers suggested asking for a named owner when a request is first submitted.",
+      "evidence": "inference",
+      "source_ids": ["S02"],
+      "qualification": "The pilot did not test a required field."
+    }
+  ],
+  "actions": [
+    {
+      "id": "A01",
+      "task": "Draft an owner-field change for the next pilot window.",
+      "owner": "Pilot coordinator",
+      "due": "2026-11-24",
+      "status": "Proposed",
+      "finding_ids": ["F01", "F02"],
+      "notes": "Include an option for requests whose owner is unknown at intake."
+    },
+    {
+      "id": "A02",
+      "task": "Compare ownership follow-ups with the first pilot window.",
+      "status": "Pending assignment",
+      "finding_ids": ["F01"]
+    }
+  ]
+}

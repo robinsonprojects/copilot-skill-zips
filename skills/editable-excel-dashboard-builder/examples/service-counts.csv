@@ -1,0 +1,9 @@
+Week,Queue,Completed,Source note
+2026-11-23,Intake,8,Fictional
+2026-11-23,Support*Desk,4,Fictional
+2026-11-30,Intake,7,Fictional
+2026-11-30,Support*Desk,9,Fictional
+2026-11-30,Support?Desk,0,Fictional zero
+2026-11-30,=Team,2,Fictional literal text
+2026-11-30,Billing,,Missing measure
+2026-12-15,Intake,unknown,Invalid measure

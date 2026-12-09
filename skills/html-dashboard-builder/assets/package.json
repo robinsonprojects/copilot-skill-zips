@@ -1,0 +1,22 @@
+{
+  "name": "html-dashboard-builder",
+  "version": "4.0.0",
+  "engine": "native",
+  "libraries": {
+    "open-props": "1.7.23",
+    "lucide-static": "1.72.0"
+  },
+  "scripts": [
+    "assets/core.js",
+    "assets/designed-runtime.js"
+  ],
+  "legacyScripts": [
+    "assets/dashboard-runtime.js",
+    "assets/enhancements.js"
+  ],
+  "guidanceRevision": "content-driven-sections",
+  "sectionScripts": [
+    "assets/core.js",
+    "assets/sections-runtime.js"
+  ]
+}

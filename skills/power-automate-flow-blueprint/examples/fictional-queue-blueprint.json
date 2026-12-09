@@ -1,0 +1,28 @@
+{
+  "title": "Fictional Lantern equipment queue",
+  "trigger_fields": ["ID", "Title", "OwningTeam"],
+  "steps": [
+    {"id":"Normalize_Title","kind":"compose","action":"Compose","detail":"Normalize the request title.","expressions":{"Inputs":"trim(coalesce(triggerBody()?['Title'], ''))"}},
+    {"id":"Normalize_Team","kind":"compose","action":"Compose","detail":"Normalize the textual team value.","run_after":{"Normalize_Title":["Succeeded"]},"expressions":{"Inputs":"trim(coalesce(triggerBody()?['OwningTeam'], ''))"}},
+    {"id":"Valid_Request","kind":"condition","action":"Condition","detail":"Require a source ID, a title and a team.","run_after":{"Normalize_Team":["Succeeded"]},"expressions":{"Left value":"and(not(equals(triggerBody()?['ID'], null)), not(empty(outputs('Normalize_Title'))), not(empty(outputs('Normalize_Team'))))"}},
+    {"id":"Invalid_Input","parent":"Valid_Request","branch":"no","kind":"terminate","action":"Terminate","detail":"Failed with fictional code InvalidRequest. No target writes."},
+    {"id":"Source_Key","parent":"Valid_Request","branch":"yes","kind":"compose","action":"Compose","detail":"Derive the same key on every replay.","expressions":{"Inputs":"concat('LanternRequest-', string(triggerBody()?['ID']))"}},
+    {"id":"Try_Write","parent":"Valid_Request","branch":"yes","kind":"scope","action":"Scope","detail":"Attempt a single keyed write.","run_after":{"Source_Key":["Succeeded"]}},
+    {"id":"Create_Queue_Row","parent":"Try_Write","kind":"write","action":"SharePoint Create item","detail":"Write to Equipment Queue with SourceKey uniqueness enforced. No automatic write retry.","expressions":{"SourceKey":"outputs('Source_Key')","Title":"outputs('Normalize_Title')","OwningTeam":"outputs('Normalize_Team')","SourceItemId":"triggerBody()?['ID']"}},
+    {"id":"Created","parent":"Valid_Request","branch":"yes","kind":"compose","action":"Compose","detail":"Record Created in the run history.","run_after":{"Try_Write":["Succeeded"]}},
+    {"id":"Recover_Write","parent":"Valid_Request","branch":"yes","kind":"scope","action":"Scope","detail":"A failed response might still have committed. Confirm using an exact key lookup.","run_after":{"Try_Write":["Failed","TimedOut"]}},
+    {"id":"Find_Queue_Row","parent":"Recover_Write","kind":"read","action":"SharePoint Get items","detail":"Filter by the canonical key on the destination list. Top Count 2.","expressions":{"Filter Query":"concat('SourceKey eq ''', outputs('Source_Key'), '''')"}},
+    {"id":"One_Queue_Row","parent":"Recover_Write","kind":"condition","action":"Condition","detail":"Require exactly one result.","run_after":{"Find_Queue_Row":["Succeeded"]},"expressions":{"Left value":"equals(length(body('Find_Queue_Row')?['value']), 1)"}},
+    {"id":"Confirm_Queue_Row","parent":"One_Queue_Row","branch":"yes","kind":"condition","action":"Condition","detail":"Require a matching immutable source item ID.","expressions":{"Left value":"equals(first(body('Find_Queue_Row')?['value'])?['SourceItemId'], triggerBody()?['ID'])"}},
+    {"id":"Verified_Existing","parent":"Confirm_Queue_Row","branch":"yes","kind":"terminate","action":"Terminate","detail":"Succeeded after confirming an existing queue row for the source key and item ID."},
+    {"id":"Identity_Mismatch","parent":"Confirm_Queue_Row","branch":"no","kind":"terminate","action":"Terminate","detail":"Failed. Name identity mismatch without exposing any record values."},
+    {"id":"Unverified_Write","parent":"One_Queue_Row","branch":"no","kind":"terminate","action":"Terminate","detail":"Failed. No confirmed matching row."}
+  ],
+  "tests": [
+    {"name":"First event","scenario":"normal","input":"ID 41, title Laptop inventory, team Facilities; no target row","expected":"One row with SourceKey LanternRequest-41 and SourceItemId 41, Created."},
+    {"name":"Missing title","scenario":"invalid","input":"ID 42, title spaces, team Facilities","expected":"InvalidRequest, zero attempted writes."},
+    {"name":"Replay and concurrency","scenario":"duplicate","input":"Two identical events for valid ID 41; confirmed uniqueness on SourceKey","expected":"One stored row; losing write verifies matching row. Includes replay when row already exists."},
+    {"name":"Ambiguous write","scenario":"failure","input":"Create item times out; filtered lookup has no row or fails","expected":"Failed with unresolved write. No second create inside the run."},
+    {"name":"Ambiguous response after commit","scenario":"failure","input":"Create item times out after the row committed; filtered lookup finds one matching identity","expected":"Verified existing row. One stored row, no second create."}
+  ]
+}

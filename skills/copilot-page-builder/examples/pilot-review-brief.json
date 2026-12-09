@@ -1,0 +1,135 @@
+{
+  "title": "Service Desk intake pilot review",
+  "purpose": "Help the pilot lead understand change in intake returns and agree on one follow-up experiment.",
+  "audience": "Internal pilot leads and service desk coordinators who need a five-minute review before their weekly meeting.",
+  "outcome": "Leave with an evidence-backed comparison, one proposed next step and a short list of unresolved questions.",
+  "scope": "Four fictional weeks ending November 27, 2026. Treat the page as a review prototype. Do not import or enter real requests.",
+  "sources": [
+    {
+      "id": "pilot-note",
+      "title": "Fictional Service Desk pilot source",
+      "access": "attach",
+      "authority": "governing",
+      "locator": "pilot-review-source.md, Pilot snapshot, Review method and Process and next step",
+      "fit": "Defines the fictional snapshot, its denominator, the data-quality conditions and the process for this exercise."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Decision and scope",
+      "job": "Orient a reader before they inspect the evidence.",
+      "content": ["Put the purpose and one-sentence review question at the top.", "Identify the four-week period and explain that all data are fictional."],
+      "sources": ["pilot-note"],
+      "elements": []
+    },
+    {
+      "heading": "What changed by week",
+      "job": "Compare rates and counts without blending the baseline with the pilot.",
+      "content": ["Show received, returned and return rate in source order.", "Describe the shape of the trend in one sentence and show the weighted rate for each period."],
+      "sources": ["pilot-note"],
+      "elements": ["rate-trend", "weekly-values"]
+    },
+    {
+      "heading": "Where returns happen",
+      "job": "Show why a request can return to the intake check.",
+      "content": ["Keep the five source steps in order.", "Label the missing-information decision, rework loop and human review."],
+      "sources": ["pilot-note"],
+      "elements": ["intake-flow"]
+    },
+    {
+      "heading": "Try a scenario",
+      "job": "Let a reviewer understand how changes in counts affect the rate.",
+      "content": ["Show a separate fictional, editable example starting at 45 received and 3 returned.", "Keep the scenario out of the historical measurements."],
+      "sources": ["pilot-note"],
+      "elements": ["what-if"]
+    },
+    {
+      "heading": "Decision record and follow-up",
+      "job": "Make the next human decision easy to capture.",
+      "content": ["Include fields for a proposed follow-up, reason, decision owner, open question and review date.", "Leave unknown fields blank for the reviewer. Include a Sources and limits subsection."],
+      "sources": ["pilot-note"],
+      "elements": []
+    }
+  ],
+  "elements": [
+    {
+      "id": "rate-trend",
+      "kind": "chart",
+      "task": "Compare weekly return rates",
+      "design": "Use a line chart with dates in chronological order, percentage units, values to one decimal place and labels showing which weeks form each period. Use the adjacent table for exact values.",
+      "fallback": "Use the titled weekly values table and one text sentence naming the trend. Explain that the chart is unavailable."
+    },
+    {
+      "id": "weekly-values",
+      "kind": "table",
+      "task": "Check the figures and calculations",
+      "design": "Use a table with one row per week and columns for week ending, received, returned and return rate. Label the baseline and pilot periods in text.",
+      "fallback": "Use the same column labels in a readable structured list."
+    },
+    {
+      "id": "intake-flow",
+      "kind": "diagram",
+      "task": "Trace normal and rework paths",
+      "design": "Use a labeled flow diagram with a Completeness check decision, a Return for missing information branch, a correction loop and a final review step. Include a numbered text equivalent.",
+      "fallback": "Use the five ordered steps plus a labeled decision and return loop in text."
+    },
+    {
+      "id": "what-if",
+      "kind": "conditional-interaction",
+      "task": "Try two hypothetical counts and explain the rate",
+      "design": "If the user's native experience can provide working in-page inputs, give the scenario its own panel with two numeric fields, a Calculate action and Reset. Mark it as a temporary exercise.",
+      "fallback": "Use an editable worksheet table inside the Page with labeled inputs, a worked example, the manual formula and a quick check. Label this as a manual calculation.",
+      "interaction": {
+        "inputs": ["Requests received, whole count of 0 or more.", "Requests returned, whole count of 0 or more."],
+        "flow": ["Enter the two fictional counts.", "Check the inputs, calculate, then show the result and its derivation."],
+        "validation": "Accept whole, nonnegative counts. Returns cannot exceed received.",
+        "result": "Show the two counts, the equation, percentage to one decimal place and a brief explanation.",
+        "incomplete": "Leave the result blank and identify the missing input.",
+        "no_result": "With 0 received and 0 returned, explain why the rate is unavailable.",
+        "error": "Show a text error next to invalid input and suppress the previous result.",
+        "reset": "Reset both inputs to the 45 and 3 training example and clear stale results."
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "weekly-rate",
+      "status": "confirmed",
+      "statement": "Use returned divided by received times 100. Show one decimal place. Zero denominator means unavailable.",
+      "sources": ["pilot-note"]
+    },
+    {
+      "id": "period-rate",
+      "status": "confirmed",
+      "statement": "Use ratio of summed counts within each period. Baseline first two weeks, pilot last two weeks. Show the change in percentage points.",
+      "sources": ["pilot-note"]
+    },
+    {
+      "id": "next-step",
+      "status": "proposed",
+      "statement": "Consider observing two more reporting weeks before recommending a process change.",
+      "sources": []
+    },
+    {
+      "id": "approval-threshold",
+      "status": "unresolved",
+      "statement": "The source provides no approved go/no-go threshold or deployment date. Keep them out of the recommendation.",
+      "sources": ["pilot-note"]
+    }
+  ],
+  "assumptions": ["The Page is for an internal team discussion and for review only.", "The snapshot is the only historical data to use."],
+  "risks": {
+    "sensitive": false,
+    "high_impact": false,
+    "production": ["Later refresh or persistent collection would need a separate governed reporting or intake design."]
+  },
+  "acceptance": [
+    {"check": "Verify the four weekly rates.", "expect": "15.0%, 10.0%, 20.0%, 5.7% in order."},
+    {"check": "Verify the period comparison from the summed counts.", "expect": "Baseline 11/90 = 12.2%. Pilot 7/60 = 11.7%. About 0.6 percentage points lower using unrounded rates."},
+    {"check": "Enter scenario counts of 45 and 3.", "expect": "Show 6.7%, with the calculation visible."},
+    {"check": "Try 0 and 0, one blank input, then 2 and 3.", "expect": "Show unavailable, missing input and invalid range respectively. No stale result is shown."},
+    {"check": "Trace the rework path without interpreting colors or arrows.", "expect": "The diagram and its text alternative show the check, return, correction and recheck in order."},
+    {"check": "Open the Page without an active calculator.", "expect": "The editable worksheet and worked example remain usable and are labeled manual."}
+  ],
+  "before_sending": ["Attach pilot-review-source.md with the prompt."]
+}

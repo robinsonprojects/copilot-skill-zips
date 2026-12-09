@@ -1,0 +1,50 @@
+{
+  "prepared": "2026-11-13",
+  "libraries": {
+    "open-props": {
+      "version": "1.7.23",
+      "npm": {
+        "version": "1.7.23",
+        "resolved": "https://registry.npmjs.org/open-props/-/open-props-1.7.23.tgz",
+        "integrity": "sha512-+xyrJmxV9QUBFbSwPROYhOg/FLXry+uuPr4R+B5EaE4556Oc18/8ZC/fL5A+/lbRSwNvA0Alh+C0KpyFWLmLZg==",
+        "license": "MIT"
+      }
+    },
+    "lucide-static": {
+      "version": "1.72.0",
+      "npm": {
+        "version": "1.72.0",
+        "resolved": "https://registry.npmjs.org/lucide-static/-/lucide-static-1.72.0.tgz",
+        "integrity": "sha512-QhdZ60O7Zcs/e8gw40uMfEn055xZTHBZoNi0xb+/1R2dTd0v4FXS46VL6rKSwC+V92tLBiqsAbCcijy7Wy4j4w==",
+        "license": "ISC"
+      }
+    }
+  },
+  "build": "Libraries prebundled locally; scripts use standard-library Python only. No runtime package installation.",
+  "sourceRepositories": {
+    "echarts": "https://github.com/apache/echarts",
+    "tabulator-tables": "https://github.com/tabulator-tables/tabulator",
+    "papaparse": "https://github.com/mholt/PapaParse",
+    "open-props": "https://github.com/argyleink/open-props",
+    "lucide-static": "https://github.com/lucide-icons/lucide"
+  },
+  "assetSha256": {
+    "assets/core.js": "a56c5f6fd4778e73ca1ffedf2430f7b89fd610cc8d501fb482e60b830a230840",
+    "assets/dashboard-runtime.js": "503a972c5c35135bc29c0ead2396e6f9d9517de19335ce477ff18ff61c1d3e59",
+    "assets/designed-runtime.js": "0bee3e171a244da684428811b94a67451dbf82dc513bdc5c553d24ce60ea8b0d",
+    "assets/enhancements.js": "32aed101ca62d756a987484daacc2bac9c1a320abea7c1b7530f9df533ba94aa",
+    "assets/package.json": "d9a56d376a0507d8c1b3714f35e797509399af1f1df2c020f3f5bd2816bb61ff",
+    "assets/sections-runtime.js": "d83ae213d4bf46307918e6002bd1666bc3a28d798b5734227e76003757a821cf",
+    "scripts/assemble_dashboard.py": "a86642fcb50d3a453d87c8530d1552e6e8064dad21fa40c96df269231b2fee9a",
+    "scripts/legacy_assembler.py": "d9833ce714dcf45a66336aff4fc280a2ef6a11656768ec6089d870fb4e32ef12",
+    "templates/brief.html": "35328b9c17c2c820397bf64fb3aa9960968d03821c1680ee53ad7d790c4dec8d",
+    "templates/dashboard.html": "a24538673637eb1445ee3218071adbbdb92683dd0313545eb0158e3f4394c9f9",
+    "templates/navigator.html": "209f6e8574133c6c3f61458534ababd21066dd7b9df615643644d40e6e30958b",
+    "templates/operations.html": "4a36724e5af641367bee68f0a3dff76b415df2fa5cd6c6d847bbdc0a40cd8464",
+    "templates/sections.html": "79b139d269c2931c54b0df10ed4e5b88e5fd04f33a51c1da6e08af26cd8fc2f2"
+  },
+  "packageVersion": "4.0.0",
+  "designSources": "Locally authored planning/review references informed by the linked upstream design skills. No upstream installers, hooks, binary engine, or remote-fetch workflow included.",
+  "guidanceRevision": "content-driven-sections",
+  "sectionEngine": "Locally authored section validator, renderer and native SVG charts. Standard-library Python assembly; no runtime remote assets."
+}

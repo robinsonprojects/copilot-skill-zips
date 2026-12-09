@@ -1,0 +1,10 @@
+Item,Team,State,Amount,Units
+001,North,Active,10.25,2
+002,North,Inactive,900,9
+003,South,Active,,1
+
+004,South,Active,0,0
+005,South,Active,-2.50,3
+006,North,Active,6.75,1
+007,North,Active,invalid,3
+008,=Team,Active,1.50,1

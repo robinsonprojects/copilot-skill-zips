@@ -1,0 +1,181 @@
+{
+  "title": "Community outreach sessions",
+  "subtitle": "A fictional dataset for testing filters, calculations, sorting, and record details.",
+  "sampleData": true,
+  "source": {
+    "label": "Included fictional fixture v1",
+    "notes": "All records are fabricated. Missing participant values remain missing; observed zeros remain zero."
+  },
+  "columns": [
+    {
+      "key": "session",
+      "label": "Session",
+      "type": "text"
+    },
+    {
+      "key": "county",
+      "label": "County",
+      "type": "text"
+    },
+    {
+      "key": "category",
+      "label": "Resource type",
+      "type": "text"
+    },
+    {
+      "key": "participants",
+      "label": "Participants",
+      "type": "number",
+      "decimals": 0
+    },
+    {
+      "key": "date",
+      "label": "Session date",
+      "type": "date"
+    }
+  ],
+  "rows": [
+    {
+      "session": "Maple Pantry Orientation",
+      "county": "Washtenaw",
+      "category": "Food",
+      "participants": 24,
+      "date": "2026-01-01"
+    },
+    {
+      "session": "Cedar Rental Workshop",
+      "county": "Washtenaw",
+      "category": "Housing",
+      "participants": 18,
+      "date": "2026-01-02"
+    },
+    {
+      "session": "Oakline Ride Planning",
+      "county": "Oakland",
+      "category": "Transportation",
+      "participants": 32,
+      "date": "2026-01-03"
+    },
+    {
+      "session": "Harbor Family Meetup",
+      "county": "Wayne",
+      "category": "Family support",
+      "participants": 15,
+      "date": "2026-01-04"
+    },
+    {
+      "session": "Willow Food Workshop",
+      "county": "Washtenaw",
+      "category": "Food",
+      "participants": 27,
+      "date": "2026-01-05"
+    },
+    {
+      "session": "Meadow Tenant Session",
+      "county": "Wayne",
+      "category": "Housing",
+      "participants": 21,
+      "date": "2026-01-06"
+    },
+    {
+      "session": "Pine Parent Circle",
+      "county": "Oakland",
+      "category": "Family support",
+      "participants": 0,
+      "date": "2026-01-07"
+    },
+    {
+      "session": "Cedar Community Rides",
+      "county": "Washtenaw",
+      "category": "Transportation",
+      "participants": 16,
+      "date": "2026-01-08"
+    },
+    {
+      "session": "Harbor Pantry Briefing",
+      "county": "Wayne",
+      "category": "Food",
+      "participants": 30,
+      "date": "2026-01-09"
+    },
+    {
+      "session": "Oakline Family Workshop",
+      "county": "Oakland",
+      "category": "Family support",
+      "participants": 22,
+      "date": "2026-01-10"
+    },
+    {
+      "session": "Willow Housing Session",
+      "county": "Washtenaw",
+      "category": "Housing",
+      "participants": 14,
+      "date": "2026-01-11"
+    },
+    {
+      "session": "Pine Ride Briefing",
+      "county": "Oakland",
+      "category": "Transportation",
+      "participants": null,
+      "date": "2026-01-12"
+    }
+  ],
+  "filters": [
+    {
+      "key": "county",
+      "label": "County",
+      "searchable": true
+    },
+    {
+      "key": "category",
+      "label": "Resource type",
+      "searchable": true
+    }
+  ],
+  "metrics": [
+    {
+      "label": "Matching sessions",
+      "operation": "count"
+    },
+    {
+      "label": "Participants (sum)",
+      "operation": "sum",
+      "key": "participants"
+    },
+    {
+      "label": "Participants per session",
+      "operation": "average",
+      "key": "participants",
+      "decimals": 1
+    }
+  ],
+  "chart": {
+    "title": "Participants by resource type",
+    "groupBy": "category",
+    "operation": "sum",
+    "key": "participants"
+  },
+  "detailsTitleKey": "session",
+  "pageSize": 5,
+  "allowExport": false,
+  "appearance": {
+    "theme": "blue",
+    "layout": "summary",
+    "density": "comfortable",
+    "brandLabel": "Outreach | Demonstration"
+  },
+  "definitions": [
+    {
+      "term": "Matching sessions",
+      "description": "One record is one fictional outreach session. Filters apply before all metric calculations."
+    },
+    {
+      "term": "Participants per session",
+      "description": "Arithmetic mean of nonmissing participant observations. A reported zero is included; a missing observation is excluded."
+    },
+    {
+      "term": "Snapshot",
+      "description": "This file embeds supplied records. It has no enterprise connection or automatic refresh."
+    }
+  ]
+}

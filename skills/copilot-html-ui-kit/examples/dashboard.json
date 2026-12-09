@@ -1,0 +1,32 @@
+{
+  "mode": "dashboard",
+  "title": "Project intake dashboard",
+  "summary": "See where requests stand, find the items your team owns, and follow the intake process from submission to handoff.",
+  "source": "Fictional project requests · June 2026 · 12 records",
+  "groupLabel": "Team",
+  "dateLabel": "Target date",
+  "statusOrder": ["Needs review", "In progress", "Complete"],
+  "records": [
+    {"name":"Accessibility review","group":"Product","status":"Needs review","date":"2026-06-09","detail":"Confirm the review scope with the owner before estimating the work."},
+    {"name":"Vendor onboarding guide","group":"Operations","status":"In progress","date":"2026-06-11","detail":"The process owner is reviewing the first draft."},
+    {"name":"Customer feedback tags","group":"Research","status":"Complete","date":"2026-06-04","detail":"The new tags were included in the pilot handoff."},
+    {"name":"New starter checklist","group":"Operations","status":"Needs review","date":"2026-06-17","detail":"The pilot needs an owner and a target start date."},
+    {"name":"Release notes template","group":"Product","status":"In progress","date":"2026-06-12","detail":"Draft includes a customer impact section and a rollback checklist."},
+    {"name":"Interview guide refresh","group":"Research","status":"In progress","date":"2026-06-15","detail":"Revised prompts are ready for trial interviews."},
+    {"name":"Request routing rules","group":"Operations","status":"Complete","date":"2026-06-05"},
+    {"name":"Feature intake form","group":"Product","status":"Complete","date":"2026-06-02","detail":"The handoff included all required intake fields."},
+    {"name":"Quarterly survey readout","group":"Research","status":"Needs review","date":"2026-06-19","detail":"Review coverage before sharing the readout."},
+    {"name":"Shared glossary","status":"In progress","detail":"Record an owner and target date when assigned."},
+    {"name":"Team handoff checklist","group":"Operations","status":"In progress","date":"2026-06-22"},
+    {"name":"Research opt-in language","group":"Research","status":"In progress","date":"2026-06-18"}
+  ],
+  "workflow": {
+    "title": "Intake process",
+    "steps": [
+      {"id":"submit","title":"Submit a request","body":"Describe the outcome, proposed owner and target date.","next":[{"to":"review","label":"Request received"}]},
+      {"id":"review","title":"Review the request","body":"Check that the request has enough detail to assign it and start work.","next":[{"to":"clarify","label":"Details missing"},{"to":"assign","label":"Ready to assign"}]},
+      {"id":"clarify","title":"Ask for missing details","body":"Send the requester the specific questions they need to answer.","next":[{"to":"review","label":"Details received"}]},
+      {"id":"assign","title":"Assign and hand off","body":"Confirm the owner and target date, then share the intake summary.","next":[]}
+    ]
+  }
+}

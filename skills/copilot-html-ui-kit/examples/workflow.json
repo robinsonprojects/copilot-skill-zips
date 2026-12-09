@@ -1,0 +1,13 @@
+{
+  "mode": "workflow",
+  "title": "Review a draft",
+  "summary": "Follow the branch that matches the result of a draft review.",
+  "source": "Fictional editorial process · June 2026",
+  "workflow": {
+    "steps": [
+      {"id":"review","title":"Read the draft","body":"Check that names, numbers and source references match the approved material.","next":[{"to":"revise","label":"Needs edits"},{"to":"handoff","label":"Ready for handoff"}]},
+      {"id":"revise","title":"Return edits","body":"Send the writer a clear list of edits and confirm when they can return the draft.","next":[{"to":"review","label":"Revised draft received"}]},
+      {"id":"handoff","title":"Share the reviewed draft","body":"Send the reviewed draft and the source notes to the publication owner."}
+    ]
+  }
+}

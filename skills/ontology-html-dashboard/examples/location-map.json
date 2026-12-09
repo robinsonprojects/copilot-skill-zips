@@ -1,0 +1,135 @@
+{
+  "mode": "geography",
+  "fictional": true,
+  "title": "Service locations",
+  "scope": "Explore fictional training and support locations by category.",
+  "coverage": "Illustrative points and an illustrative service area. Coordinates represent fictional sites for this demonstration.",
+  "locations": [
+    {
+      "id": "cove",
+      "name": "Cove training room",
+      "category": "Training",
+      "summary": "Cove training room is a fictional training record.",
+      "evidence": [
+        {
+          "source": "Fictional location register",
+          "locator": "Line 1",
+          "date": "2026-04-10",
+          "origin": "Fictional location register",
+          "excerpt": "Cove training room: [-84.11, 42.42]"
+        }
+      ],
+      "coordinates": [
+        -84.11,
+        42.42
+      ]
+    },
+    {
+      "id": "lantern",
+      "name": "Lantern learning hub",
+      "category": "Training",
+      "summary": "Lantern learning hub is a fictional training record.",
+      "evidence": [
+        {
+          "source": "Fictional location register",
+          "locator": "Line 2",
+          "date": "2026-04-10",
+          "origin": "Fictional location register",
+          "excerpt": "Lantern learning hub: [-83.72, 42.58]"
+        }
+      ],
+      "coordinates": [
+        -83.72,
+        42.58
+      ]
+    },
+    {
+      "id": "elm",
+      "name": "Elm support site",
+      "category": "Support",
+      "summary": "Elm support site is a fictional support record.",
+      "evidence": [
+        {
+          "source": "Fictional location register",
+          "locator": "Line 3",
+          "date": "2026-04-10",
+          "origin": "Fictional location register",
+          "excerpt": "Elm support site: [-83.57, 42.34]"
+        }
+      ],
+      "coordinates": [
+        -83.57,
+        42.34
+      ]
+    },
+    {
+      "id": "dispatch",
+      "name": "Dispatch team",
+      "category": "Support",
+      "summary": "Dispatch team is a fictional support record.",
+      "evidence": [
+        {
+          "source": "Fictional location register",
+          "locator": "Line 4",
+          "date": "2026-04-10",
+          "origin": "Fictional location register",
+          "excerpt": "Dispatch team: coordinate unavailable"
+        }
+      ],
+      "unmappedReason": "The example register does not contain checked coordinates."
+    }
+  ],
+  "boundaries": [
+    {
+      "name": "Fictional service area",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -84.28,
+              42.18
+            ],
+            [
+              -84.24,
+              42.5
+            ],
+            [
+              -83.93,
+              42.74
+            ],
+            [
+              -83.53,
+              42.65
+            ],
+            [
+              -83.37,
+              42.38
+            ],
+            [
+              -83.58,
+              42.18
+            ],
+            [
+              -83.94,
+              42.1
+            ],
+            [
+              -84.28,
+              42.18
+            ]
+          ]
+        ]
+      },
+      "evidence": [
+        {
+          "source": "Fictional service area geometry",
+          "locator": "Line 1",
+          "date": "2026-04-10",
+          "origin": "Fictional service area geometry",
+          "excerpt": "Illustrative regional polygon."
+        }
+      ]
+    }
+  ]
+}

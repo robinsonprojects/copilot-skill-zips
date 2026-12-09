@@ -1,0 +1,4 @@
+Record,Status,Note
+002,Closed,Same note
+003,Open,Quarantined because Before repeats this key
+004,Open,=text stays literal

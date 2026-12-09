@@ -1,0 +1,179 @@
+{
+  "version": 1,
+  "title": "Make the story explorable",
+  "subtitle": "Seven patterns for interactive communication",
+  "audience": "A fictional training audience",
+  "status": "Fictional demonstration · no organizational data",
+  "sources": [
+    "All examples and numbers are invented for a local capability demonstration."
+  ],
+  "slides": [
+    {
+      "id": "summary",
+      "type": "summary",
+      "kicker": "01 / The big idea",
+      "title": "Give the audience a way into the story.",
+      "body": "Start with a clear point. Let people reveal the context that helps them understand it.",
+      "hint": "Open a card to explore. Reset restores every slide to its starting state.",
+      "items": [
+        {
+          "title": "Reveal the why",
+          "label": "Summary",
+          "body": "A short explanation sits behind each idea. The headline stays visible, so the audience keeps its place."
+        },
+        {
+          "title": "Explore the evidence",
+          "label": "Data snapshot",
+          "body": "A filter changes a static data view. Every displayed value remains available in a plain table."
+        },
+        {
+          "title": "Practice a decision",
+          "label": "Learning",
+          "body": "A quick check offers immediate feedback. Answers remain in this file; no response is collected."
+        }
+      ]
+    },
+    {
+      "id": "timeline",
+      "type": "timeline",
+      "kicker": "02 / Timeline",
+      "title": "Walk through the turning points.",
+      "body": "Select a milestone to see what changed in this fictional project.",
+      "items": [
+        {
+          "label": "Week 1",
+          "title": "Understand the need",
+          "body": "Talk with the people doing the work. Write down the friction and what a useful improvement would look like."
+        },
+        {
+          "label": "Week 2",
+          "title": "Try a small change",
+          "body": "Test one change with a small fictional team. Keep the scope narrow enough to inspect the result."
+        },
+        {
+          "label": "Week 3",
+          "title": "Review the evidence",
+          "body": "Compare observations with the original goal. Decide what to keep, adjust or investigate next."
+        }
+      ]
+    },
+    {
+      "id": "process",
+      "type": "process",
+      "kicker": "03 / Process",
+      "title": "Turn a new idea into a useful habit.",
+      "body": "A simple learning loop. Choose a step to explore its purpose.",
+      "items": [
+        {
+          "title": "Learn",
+          "body": "Start with one useful idea. Explain it in your own words."
+        },
+        {
+          "title": "Practice",
+          "body": "Try the idea on a small example. Notice what changes."
+        },
+        {
+          "title": "Reflect",
+          "body": "Review what worked and decide what to adjust next."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "type": "comparison",
+      "kicker": "04 / Comparison",
+      "title": "Compare the tradeoffs before choosing.",
+      "body": "These fictional options serve different needs. Open each card to inspect the tradeoff.",
+      "items": [
+        {
+          "title": "One-time guide",
+          "value": "Simple",
+          "label": "When the steps are stable",
+          "body": "A short guide is easy to share and review. It relies on the reader to apply the steps."
+        },
+        {
+          "title": "Interactive walkthrough",
+          "value": "Explorable",
+          "label": "When people need to practice",
+          "body": "A walkthrough lets people try a choice and see an explanation. It requires testing the interactive experience."
+        }
+      ]
+    },
+    {
+      "id": "dashboard",
+      "type": "dashboard",
+      "kicker": "05 / Data snapshot",
+      "title": "See where the practice time went.",
+      "body": "Invented activity hours. Filter by team; the total, bars and exact values change together.",
+      "group_label": "Team",
+      "value_label": "Total activity time",
+      "unit": "hours",
+      "notes": "These are additive fictional activity hours, not unique people or a productivity measure. Bar lengths rescale within the selected team. No live connection.",
+      "rows": [
+        {
+          "label": "Planning",
+          "group": "North",
+          "value": 8
+        },
+        {
+          "label": "Practice",
+          "group": "North",
+          "value": 12
+        },
+        {
+          "label": "Review",
+          "group": "North",
+          "value": 0
+        },
+        {
+          "label": "Planning",
+          "group": "South",
+          "value": 6
+        },
+        {
+          "label": "Practice",
+          "group": "South",
+          "value": 10
+        },
+        {
+          "label": "Review",
+          "group": "South",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "type": "quiz",
+      "kicker": "06 / Quick check",
+      "title": "Make the audience part of the explanation.",
+      "body": "A learning question gives feedback in the moment. It is not a secure assessment.",
+      "question": "Which step helps you decide what to adjust next?",
+      "options": [
+        "Learn",
+        "Practice",
+        "Reflect"
+      ],
+      "correct": 2,
+      "explanation": "Reflection turns experience into a useful next step. Review what happened, then choose an adjustment."
+    },
+    {
+      "id": "scenario",
+      "type": "scenario",
+      "kicker": "07 / What if?",
+      "title": "Explore an assumption before using it.",
+      "body": "Move the slider to see a deliberately simple illustrative model. This is not a forecast or a measured saving.",
+      "model": {
+        "label": "Fictional tasks per week",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "initial": 25,
+        "baseline": 0,
+        "factor": 2,
+        "unit": "minutes",
+        "assumptions": "Assumes two minutes per task with no setup or review cost. All inputs and assumptions are invented."
+      }
+    }
+  ]
+}

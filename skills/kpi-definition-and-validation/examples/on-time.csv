@@ -1,0 +1,10 @@
+request_id,team,eligible,met
+R1,East,yes,yes
+R1,East,yes,yes
+R2,East,yes,no
+R3,East,no,
+R4,East,yes,yes
+R5,West,yes,
+R6,West,yes,yes
+R6,West,yes,no
+R7,West,,yes

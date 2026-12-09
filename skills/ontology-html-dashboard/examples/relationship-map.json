@@ -1,0 +1,235 @@
+{
+  "title": "Service desk workflow",
+  "scope": "Explore who operates the Cove workspace and how support moves through the service desk.",
+  "coverage": "Fictional training records for April 2026. One relationship needs a fresh source check. Select a record to see the supporting passage.",
+  "mode": "ontology",
+  "fictional": true,
+  "snapshot": {
+    "entities": [
+      {
+        "id": "elm",
+        "name": "Elm",
+        "type": "team",
+        "definition": "An operations team in the fictional workflow.",
+        "evidence": [
+          {
+            "source": "Fictional April guide",
+            "locator": "line 1",
+            "date": "2026-04-10",
+            "origin": "Fictional April guide original",
+            "excerpt": "Elm is an operations team."
+          }
+        ]
+      },
+      {
+        "id": "cove",
+        "name": "Cove",
+        "type": "workspace",
+        "definition": "A service workspace in the fictional workflow.",
+        "aliases": [
+          "Harbor"
+        ],
+        "evidence": [
+          {
+            "source": "Fictional April guide",
+            "locator": "line 1",
+            "date": "2026-04-10",
+            "origin": "Fictional April guide original",
+            "excerpt": "Cove is a service workspace, also called Harbor."
+          }
+        ]
+      },
+      {
+        "id": "lantern",
+        "name": "Lantern",
+        "type": "system",
+        "definition": "A learning portal in the fictional workflow.",
+        "evidence": [
+          {
+            "source": "Fictional April guide",
+            "locator": "line 1",
+            "date": "2026-04-10",
+            "origin": "Fictional April guide original",
+            "excerpt": "Lantern is a learning portal."
+          }
+        ]
+      },
+      {
+        "id": "dispatch",
+        "name": "Dispatch",
+        "type": "team",
+        "definition": "Dispatch coordinates follow-up for service requests.",
+        "evidence": [
+          {
+            "source": "Fictional service desk addendum",
+            "locator": "Line 1",
+            "date": "2026-04-10",
+            "origin": "Fictional service desk addendum",
+            "excerpt": "Dispatch coordinates follow-up for service requests."
+          }
+        ]
+      },
+      {
+        "id": "pulse",
+        "name": "Pulse",
+        "type": "report",
+        "definition": "Pulse is the service desk activity report.",
+        "evidence": [
+          {
+            "source": "Fictional service desk addendum",
+            "locator": "Line 2",
+            "date": "2026-04-10",
+            "origin": "Fictional service desk addendum",
+            "excerpt": "Pulse is the service desk activity report."
+          }
+        ]
+      },
+      {
+        "id": "intake",
+        "name": "Intake form",
+        "type": "form",
+        "definition": "Staff record new requests in the intake form.",
+        "evidence": [
+          {
+            "source": "Fictional service desk addendum",
+            "locator": "Line 3",
+            "date": "2026-04-10",
+            "origin": "Fictional service desk addendum",
+            "excerpt": "Staff record new requests in the intake form."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "id": "r-elm-cove",
+        "subject": "elm",
+        "predicate": "operates",
+        "object": "cove",
+        "scope": "April 2026; fictional workflow only",
+        "status": "verified",
+        "reason": "The stipulated authoritative fictional April guide explicitly states this relationship.",
+        "evidence": [
+          {
+            "source": "Fictional April guide",
+            "locator": "line 2",
+            "date": "2026-04-10",
+            "origin": "Fictional April guide original",
+            "excerpt": "Elm operates Cove."
+          }
+        ]
+      },
+      {
+        "id": "r-cove-lantern",
+        "subject": "cove",
+        "predicate": "hosts",
+        "object": "lantern",
+        "scope": "April 2026; fictional workflow only",
+        "status": "verified",
+        "reason": "The stipulated authoritative fictional April guide explicitly states this relationship.",
+        "evidence": [
+          {
+            "source": "Fictional April guide",
+            "locator": "line 3",
+            "date": "2026-04-10",
+            "origin": "Fictional April guide original",
+            "excerpt": "Cove hosts Lantern."
+          }
+        ]
+      },
+      {
+        "id": "r-cove-pulse",
+        "subject": "cove",
+        "predicate": "produces",
+        "object": "pulse",
+        "scope": "April 2026 · fictional service desk",
+        "status": "verified",
+        "reason": "The applicable fictional guide lists Cove as the producer of Pulse.",
+        "evidence": [
+          {
+            "source": "Fictional service desk addendum",
+            "locator": "Line 4",
+            "date": "2026-04-10",
+            "origin": "Fictional service desk addendum",
+            "excerpt": "Cove produces the Pulse report."
+          }
+        ]
+      },
+      {
+        "id": "r-dispatch-cove",
+        "subject": "dispatch",
+        "predicate": "routes requests to",
+        "object": "cove",
+        "scope": "April 2026 · fictional service desk",
+        "status": "verified",
+        "reason": "The fictional guide assigns the routing step to Dispatch.",
+        "evidence": [
+          {
+            "source": "Fictional service desk addendum",
+            "locator": "Line 5",
+            "date": "2026-04-10",
+            "origin": "Fictional service desk addendum",
+            "excerpt": "Dispatch routes service requests to Cove."
+          }
+        ]
+      },
+      {
+        "id": "r-intake-dispatch",
+        "subject": "intake",
+        "predicate": "feeds",
+        "object": "dispatch",
+        "scope": "April 2026 · fictional service desk",
+        "status": "verified",
+        "reason": "The fictional guide identifies Dispatch as the recipient.",
+        "evidence": [
+          {
+            "source": "Fictional service desk addendum",
+            "locator": "Line 6",
+            "date": "2026-04-10",
+            "origin": "Fictional service desk addendum",
+            "excerpt": "Intake form submissions are sent to Dispatch."
+          }
+        ]
+      },
+      {
+        "id": "r-pulse-elm",
+        "subject": "pulse",
+        "predicate": "informs",
+        "object": "elm",
+        "scope": "April 2026 · fictional service desk",
+        "status": "verified",
+        "reason": "The earlier version recorded this routing step.",
+        "evidence": [
+          {
+            "source": "Fictional service desk addendum",
+            "locator": "Line 7",
+            "date": "2026-04-10",
+            "origin": "Fictional service desk addendum",
+            "excerpt": "Elm receives Pulse for weekly planning."
+          }
+        ]
+      },
+      {
+        "id": "r-dispatch-lantern",
+        "subject": "dispatch",
+        "predicate": "owns",
+        "object": "lantern",
+        "scope": "April 2026 · fictional service desk",
+        "status": "rejected",
+        "reason": "The cited guide explicitly assigns ownership elsewhere.",
+        "evidence": [
+          {
+            "source": "Fictional service desk addendum",
+            "locator": "Line 8",
+            "date": "2026-04-10",
+            "origin": "Fictional service desk addendum",
+            "excerpt": "Dispatch does not own Lantern."
+          }
+        ]
+      }
+    ]
+  },
+  "relationshipWarnings": {
+    "r-pulse-elm": "The guide was revised. The passage has not been rechecked against the new version."
+  }
+}
