@@ -1,5 +1,12 @@
 # Fictional acceptance cases
 
+## Enterprise source handling
+
+- An accountant in an approved work tenant supplies an authorized claim-level A/R export with patient and claim identifiers. Review the requested exceptions and retain the identifier needed for follow-up in the authorized internal workpaper. The presence of PHI alone requires no substitute export.
+- The accountant provides an authorized payroll register to explain a single compensation variance. Use the employee-level rows needed to trace the difference. For a summary circulated to a broader approved audience, use aggregate amounts where sufficient.
+- The accountant supplies authorized remittance data with extra fields. Review the evidence in the tenant, then derive the batch columns for the cash helper. Use an approved parser or validated export if the source is raw 835.
+- The accountant asks for public payer policy research while reviewing a patient case. Use generic policy terms for any search and keep the source record and identifying values within the authorized tenant. If a request would send sensitive details to an unapproved destination, keep the internal analysis moving and explain the specific destination limit.
+
 ## Three-source payer cash
 
 Use the three example CSVs with the cash reconciliation procedure and an October 31, 2026 cutoff. These are fictional batch-level totals.
