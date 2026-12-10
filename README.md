@@ -2,12 +2,22 @@
 
 Browse the instructions, examples, and supporting files for each Microsoft 365 Copilot Agent Builder skill. Each skill folder contains the browsable files and a ready-to-upload ZIP.
 
+[Jump to the skill catalog](#html-and-ui)
+
 1. Use **Browse files** to open a skill folder. Start with its root `SKILL.md`.
 2. Use **Download ZIP** to get the package. It is ready to upload to Agent Builder.
 3. In Agent Builder, open **Configure → Skills → Add** and upload the complete ZIP.
 4. Use **Try it** to test the skill with fictional inputs before using your own data.
 
 See [Microsoft’s Agent Builder guide](https://learn.microsoft.com/en-us/plugins/agent-builder-add-skills) for upload requirements.
+
+![Agent Builder’s Agents & Skills list showing the attached HTML Dashboard Builder skill and the Add button.](docs/screenshots/agent-builder-skill.jpg)
+
+## Example dashboard
+
+The [HTML Dashboard Builder](skills/html-dashboard-builder/) turns fictional request records into an interactive report with a team filter and live counts.
+
+![Fictional Request Intake dashboard with a team filter and counts of four total, three open, and one closed request.](docs/screenshots/fictional-request-dashboard.jpg)
 
 ## HTML and UI
 
