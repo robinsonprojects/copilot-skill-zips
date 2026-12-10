@@ -23,6 +23,12 @@ The [HTML Dashboard Builder](skills/html-dashboard-builder/) turns fictional req
 
 ![Fictional Request Intake dashboard with a team filter and counts of four total, three open, and one closed request.](docs/screenshots/fictional-request-dashboard.jpg)
 
+### Interactive relationship map demo
+
+A skill tailored to the task can give Copilot reusable layouts and controls, making HTML dashboards clearer and easier to explore. In this 32-second demo, search, zoom, and a focused view make it easier to follow relationships in a fictional dataset.
+
+https://github.com/user-attachments/assets/2b7d5f95-83b9-42c0-96a9-7bc04144c657
+
 ## HTML and UI
 
 | Skill | Use it for | Files | Package |
