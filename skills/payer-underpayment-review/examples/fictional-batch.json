@@ -1,0 +1,410 @@
+{
+  "scope": "Fictional clinic, one product, ten adjudicated October service lines",
+  "as_of": "2026-10-31",
+  "grain": "line",
+  "threshold": "5.00",
+  "records": [
+    {
+      "entity": "Fictional Community Clinic",
+      "payer": "Fictional Amber Health",
+      "product": "Fictional Gold",
+      "claim": "F-100",
+      "line": "1",
+      "pricing_date": "2026-10-01",
+      "claim_source": "Fictional claim extract p. 1, F-100, line 1",
+      "actual": {
+        "state": "paid",
+        "version": "F-ERA-1026:100-2",
+        "date": "2026-10-26",
+        "source": "Fictional F-ERA-1026 p. 2, F-100, line 1",
+        "history": "verified",
+        "history_source": "Fictional claim history through Oct. 31, F-100",
+        "prior_versions": [
+          "F-ERA-1010:100-1 paid",
+          "F-ERA-1019:100-1 reversed"
+        ],
+        "components": "verified",
+        "allowed": "100.00",
+        "allowed_basis": "reported",
+        "paid": "80.00",
+        "patient_liability": "20.00",
+        "cob_reduction": "0.00",
+        "other_reduction": "0.00",
+        "adjustment_refs": [
+          "CO-45, F-ERA-1026 p. 2"
+        ]
+      },
+      "expected": {
+        "status": "verified",
+        "version": "F-AGR-26 Amendment 2",
+        "effective_from": "2026-07-01",
+        "effective_through": "2026-12-31",
+        "rate_source": "Fictional payer agreement F-AGR-26, Amendment 2, rate exhibit row 100",
+        "calculation_source": "Fictional repricing workpaper row 100",
+        "allowed": "120.00",
+        "patient_liability": "20.00",
+        "cob_reduction": "0.00",
+        "other_reduction": "0.00"
+      }
+    },
+    {
+      "entity": "Fictional Community Clinic",
+      "payer": "Fictional Amber Health",
+      "product": "Fictional Gold",
+      "claim": "F-101",
+      "line": "1",
+      "pricing_date": "2026-10-01",
+      "claim_source": "Fictional claim extract p. 1, F-101, line 1",
+      "actual": {
+        "state": "paid",
+        "version": "F-ERA-1026:101-2",
+        "date": "2026-10-26",
+        "source": "Fictional F-ERA-1026 p. 2, F-101, line 1",
+        "history": "verified",
+        "history_source": "Fictional claim history through Oct. 31, F-101",
+        "prior_versions": [],
+        "components": "verified",
+        "allowed": "98.00",
+        "allowed_basis": "reported",
+        "paid": "78.00",
+        "patient_liability": "20.00",
+        "cob_reduction": "0.00",
+        "other_reduction": "0.00",
+        "adjustment_refs": []
+      },
+      "expected": {
+        "status": "verified",
+        "version": "F-AGR-26 Amendment 2",
+        "effective_from": "2026-07-01",
+        "effective_through": "2026-12-31",
+        "rate_source": "Fictional payer agreement F-AGR-26, Amendment 2, rate exhibit row 101",
+        "calculation_source": "Fictional repricing workpaper row 101",
+        "allowed": "100.00",
+        "patient_liability": "20.00",
+        "cob_reduction": "0.00",
+        "other_reduction": "0.00"
+      }
+    },
+    {
+      "entity": "Fictional Community Clinic",
+      "payer": "Fictional Amber Health",
+      "product": "Fictional Gold",
+      "claim": "F-102",
+      "line": "1",
+      "pricing_date": "2026-10-01",
+      "claim_source": "Fictional claim extract p. 1, F-102, line 1",
+      "actual": {
+        "state": "paid",
+        "version": "F-ERA-1026:102-2",
+        "date": "2026-10-26",
+        "source": "Fictional F-ERA-1026 p. 2, F-102, line 1",
+        "history": "verified",
+        "history_source": "Fictional claim history through Oct. 31, F-102",
+        "prior_versions": [],
+        "components": "verified",
+        "allowed": "100.00",
+        "allowed_basis": "reported",
+        "paid": "30.00",
+        "patient_liability": "10.00",
+        "cob_reduction": "50.00",
+        "other_reduction": "10.00",
+        "adjustment_refs": [
+          "Prior payer EOB F-COB-102 p. 1",
+          "Post-allowance reduction F-AP-1 p. 2"
+        ]
+      },
+      "expected": {
+        "status": "verified",
+        "version": "F-AGR-26 Amendment 2",
+        "effective_from": "2026-07-01",
+        "effective_through": "2026-12-31",
+        "rate_source": "Fictional payer agreement F-AGR-26, Amendment 2, rate exhibit row 102",
+        "calculation_source": "Fictional repricing workpaper row 102",
+        "allowed": "100.00",
+        "patient_liability": "10.00",
+        "cob_reduction": "50.00",
+        "other_reduction": "10.00"
+      }
+    },
+    {
+      "entity": "Fictional Community Clinic",
+      "payer": "Fictional Amber Health",
+      "product": "Fictional Gold",
+      "claim": "F-103",
+      "line": "1",
+      "pricing_date": "2026-10-01",
+      "claim_source": "Fictional claim extract p. 1, F-103, line 1",
+      "actual": {
+        "state": "denied",
+        "version": "F-ERA-1026:103-2",
+        "date": "2026-10-26",
+        "source": "Fictional F-ERA-1026 p. 2, F-103, line 1",
+        "history": "verified",
+        "history_source": "Fictional claim history through Oct. 31, F-103",
+        "prior_versions": [],
+        "components": "unresolved",
+        "allowed": null,
+        "allowed_basis": null,
+        "paid": "0.00",
+        "patient_liability": null,
+        "cob_reduction": null,
+        "other_reduction": null,
+        "adjustment_refs": [
+          "CO-16 with M51, F-ERA-1026 p. 2"
+        ]
+      },
+      "expected": {
+        "status": "unresolved",
+        "version": "F-AGR-26 Amendment 2",
+        "effective_from": "2026-07-01",
+        "effective_through": "2026-12-31",
+        "rate_source": "Fictional payer agreement F-AGR-26, Amendment 2, rate exhibit row 103",
+        "calculation_source": null,
+        "allowed": "90.00",
+        "patient_liability": null,
+        "cob_reduction": null,
+        "other_reduction": null
+      }
+    },
+    {
+      "entity": "Fictional Community Clinic",
+      "payer": "Fictional Amber Health",
+      "product": "Fictional Gold",
+      "claim": "F-104",
+      "line": "1",
+      "pricing_date": "2026-10-01",
+      "claim_source": "Fictional claim extract p. 1, F-104, line 1",
+      "actual": {
+        "state": "zero_pay",
+        "version": "F-ERA-1026:104-2",
+        "date": "2026-10-26",
+        "source": "Fictional F-ERA-1026 p. 2, F-104, line 1",
+        "history": "verified",
+        "history_source": "Fictional claim history through Oct. 31, F-104",
+        "prior_versions": [],
+        "components": "verified",
+        "allowed": "0.00",
+        "allowed_basis": "reported",
+        "paid": "0.00",
+        "patient_liability": "0.00",
+        "cob_reduction": "0.00",
+        "other_reduction": "0.00",
+        "adjustment_refs": []
+      },
+      "expected": {
+        "status": "verified",
+        "version": "F-AGR-26 Amendment 2",
+        "effective_from": "2026-07-01",
+        "effective_through": "2026-12-31",
+        "rate_source": "Fictional payer agreement F-AGR-26, Amendment 2, rate exhibit row 104",
+        "calculation_source": "Fictional repricing workpaper row 104",
+        "allowed": "60.00",
+        "patient_liability": "0.00",
+        "cob_reduction": "0.00",
+        "other_reduction": "0.00"
+      }
+    },
+    {
+      "entity": "Fictional Community Clinic",
+      "payer": "Fictional Amber Health",
+      "product": "Fictional Gold",
+      "claim": "F-105",
+      "line": "1",
+      "pricing_date": "2026-10-01",
+      "claim_source": "Fictional claim extract p. 1, F-105, line 1",
+      "actual": {
+        "state": "reversed",
+        "version": "F-ERA-1026:105-2",
+        "date": "2026-10-26",
+        "source": "Fictional F-ERA-1026 p. 2, F-105, line 1",
+        "history": "verified",
+        "history_source": "Fictional claim history through Oct. 31, F-105",
+        "prior_versions": [
+          "F-ERA-1010:105-1 paid"
+        ],
+        "components": "unresolved",
+        "allowed": null,
+        "allowed_basis": null,
+        "paid": null,
+        "patient_liability": null,
+        "cob_reduction": "0.00",
+        "other_reduction": "0.00",
+        "adjustment_refs": []
+      },
+      "expected": {
+        "status": "verified",
+        "version": "F-AGR-26 Amendment 2",
+        "effective_from": "2026-07-01",
+        "effective_through": "2026-12-31",
+        "rate_source": "Fictional payer agreement F-AGR-26, Amendment 2, rate exhibit row 105",
+        "calculation_source": "Fictional repricing workpaper row 105",
+        "allowed": "75.00",
+        "patient_liability": "0.00",
+        "cob_reduction": "0.00",
+        "other_reduction": "0.00"
+      }
+    },
+    {
+      "entity": "Fictional Community Clinic",
+      "payer": "Fictional Amber Health",
+      "product": "Fictional Gold",
+      "claim": "F-106",
+      "line": "1",
+      "pricing_date": "2026-10-01",
+      "claim_source": "Fictional claim extract p. 1, F-106, line 1",
+      "actual": {
+        "state": "paid",
+        "version": "F-ERA-1026:106-2",
+        "date": "2026-10-26",
+        "source": "Fictional F-ERA-1026 p. 2, F-106, line 1",
+        "history": "verified",
+        "history_source": "Fictional claim history through Oct. 31, F-106",
+        "prior_versions": [],
+        "components": "verified",
+        "allowed": "90.00",
+        "allowed_basis": "reported",
+        "paid": "70.00",
+        "patient_liability": "20.00",
+        "cob_reduction": "0.00",
+        "other_reduction": "0.00",
+        "adjustment_refs": []
+      },
+      "expected": {
+        "status": "unresolved",
+        "version": null,
+        "effective_from": null,
+        "effective_through": null,
+        "rate_source": null,
+        "calculation_source": null,
+        "allowed": null,
+        "patient_liability": "20.00",
+        "cob_reduction": "0.00",
+        "other_reduction": "0.00"
+      }
+    },
+    {
+      "entity": "Fictional Community Clinic",
+      "payer": "Fictional Amber Health",
+      "product": "Fictional Gold",
+      "claim": "F-107",
+      "line": "1",
+      "pricing_date": "2026-10-01",
+      "claim_source": "Fictional claim extract p. 1, F-107, line 1",
+      "actual": {
+        "state": "paid",
+        "version": "F-ERA-1026:107-2",
+        "date": "2026-10-26",
+        "source": "Fictional F-ERA-1026 p. 2, F-107, line 1",
+        "history": "verified",
+        "history_source": "Fictional claim history through Oct. 31, F-107",
+        "prior_versions": [],
+        "components": "verified",
+        "allowed": "130.00",
+        "allowed_basis": "reported",
+        "paid": "110.00",
+        "patient_liability": "20.00",
+        "cob_reduction": "0.00",
+        "other_reduction": "0.00",
+        "adjustment_refs": []
+      },
+      "expected": {
+        "status": "verified",
+        "version": "F-AGR-26 Amendment 2",
+        "effective_from": "2026-07-01",
+        "effective_through": "2026-12-31",
+        "rate_source": "Fictional payer agreement F-AGR-26, Amendment 2, rate exhibit row 107",
+        "calculation_source": "Fictional repricing workpaper row 107",
+        "allowed": "120.00",
+        "patient_liability": "20.00",
+        "cob_reduction": "0.00",
+        "other_reduction": "0.00"
+      }
+    },
+    {
+      "entity": "Fictional Community Clinic",
+      "payer": "Fictional Amber Health",
+      "product": "Fictional Gold",
+      "claim": "F-108",
+      "line": "1",
+      "pricing_date": "2026-10-01",
+      "claim_source": "Fictional claim extract p. 1, F-108, line 1",
+      "actual": {
+        "state": "paid",
+        "version": "F-ERA-1026:108-2",
+        "date": "2026-10-26",
+        "source": "Fictional F-ERA-1026 p. 2, F-108, line 1",
+        "history": "verified",
+        "history_source": "Fictional claim history through Oct. 31, F-108",
+        "prior_versions": [],
+        "components": "verified",
+        "allowed": "110.00",
+        "allowed_basis": "reported",
+        "paid": "80.00",
+        "patient_liability": "30.00",
+        "cob_reduction": "0.00",
+        "other_reduction": "0.00",
+        "adjustment_refs": []
+      },
+      "expected": {
+        "status": "verified",
+        "version": "F-AGR-26 Amendment 2",
+        "effective_from": "2026-07-01",
+        "effective_through": "2026-12-31",
+        "rate_source": "Fictional payer agreement F-AGR-26, Amendment 2, rate exhibit row 108",
+        "calculation_source": "Fictional repricing workpaper row 108",
+        "allowed": "100.00",
+        "patient_liability": "20.00",
+        "cob_reduction": "0.00",
+        "other_reduction": "0.00"
+      }
+    },
+    {
+      "entity": "Fictional Community Clinic",
+      "payer": "Fictional Amber Health",
+      "product": "Fictional Gold",
+      "claim": "F-109",
+      "line": "1",
+      "pricing_date": "2026-10-01",
+      "claim_source": "Fictional claim extract p. 1, F-109, line 1",
+      "actual": {
+        "state": "zero_pay",
+        "version": "F-ERA-1026:109-2",
+        "date": "2026-10-26",
+        "source": "Fictional F-ERA-1026 p. 2, F-109, line 1",
+        "history": "verified",
+        "history_source": "Fictional claim history through Oct. 31, F-109",
+        "prior_versions": [],
+        "components": "verified",
+        "allowed": "100.00",
+        "allowed_basis": "reported",
+        "paid": "0.00",
+        "patient_liability": "100.00",
+        "cob_reduction": "0.00",
+        "other_reduction": "0.00",
+        "adjustment_refs": [
+          "PR-1, F-ERA-1026 p. 2"
+        ]
+      },
+      "expected": {
+        "status": "verified",
+        "version": "F-AGR-26 Amendment 2",
+        "effective_from": "2026-07-01",
+        "effective_through": "2026-12-31",
+        "rate_source": "Fictional payer agreement F-AGR-26, Amendment 2, rate exhibit row 109",
+        "calculation_source": "Fictional repricing workpaper row 109",
+        "allowed": "100.00",
+        "patient_liability": "100.00",
+        "cob_reduction": "0.00",
+        "other_reduction": "0.00"
+      }
+    }
+  ],
+  "provider_adjustments": [
+    {
+      "date": "2026-10-26",
+      "amount": "-25.00",
+      "code": "WO",
+      "source": "Fictional F-ERA-1026 provider-level detail p. 4; documented debit in normalized cash convention"
+    }
+  ]
+}

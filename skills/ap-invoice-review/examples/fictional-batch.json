@@ -1,0 +1,384 @@
+{
+  "scope": {
+    "entity": "Fictional North Clinic",
+    "currency": "USD",
+    "as_of": "2026-11-30",
+    "batch_ref": "Fictional AP close binder / November invoice batch",
+    "duplicate_history_ref": "Fictional AP ledger / all covered open and posted invoice records",
+    "duplicate_history_from": "2026-01-01"
+  },
+  "po_lines": [
+    {
+      "po_number": "PO-100",
+      "po_line_id": "1",
+      "vendor_id": "V-A",
+      "currency": "USD",
+      "uom": "EA",
+      "kind": "goods",
+      "ordered_qty": "12",
+      "net_unit_price": "100.00",
+      "prior_invoiced_qty": "3",
+      "prior_use_ref": "Fictional AP ledger / billed PO-100-1",
+      "batch_complete": true,
+      "source_ref": "Fictional approved PO extract / PO-100-1 rev 2",
+      "price_tolerance": {
+        "max_abs_unit": "0.50",
+        "max_percent": "0.5",
+        "source_ref": "Fictional AP rules / Match Rules row 4"
+      }
+    },
+    {
+      "po_number": "PO-200",
+      "po_line_id": "1",
+      "vendor_id": "V-B",
+      "currency": "USD",
+      "uom": "EA",
+      "kind": "goods",
+      "ordered_qty": "10",
+      "net_unit_price": "25.00",
+      "prior_invoiced_qty": "5",
+      "prior_use_ref": "Fictional AP ledger / billed PO-200-1",
+      "batch_complete": true,
+      "source_ref": "Fictional approved PO extract / PO-200-1 rev 2",
+      "price_tolerance": {
+        "max_abs_unit": "0.50",
+        "max_percent": null,
+        "source_ref": "Fictional AP rules / Match Rules row 4"
+      }
+    },
+    {
+      "po_number": "PO-300",
+      "po_line_id": "1",
+      "vendor_id": "V-C",
+      "currency": "USD",
+      "uom": "VISIT",
+      "kind": "service",
+      "ordered_qty": "3",
+      "net_unit_price": "90.00",
+      "prior_invoiced_qty": "0",
+      "prior_use_ref": "Fictional AP ledger / billed PO-300-1",
+      "batch_complete": true,
+      "source_ref": "Fictional approved PO extract / PO-300-1 rev 2",
+      "price_tolerance": null
+    },
+    {
+      "po_number": "PO-400",
+      "po_line_id": "1",
+      "vendor_id": "V-D",
+      "currency": "USD",
+      "uom": "EA",
+      "kind": "goods",
+      "ordered_qty": "4",
+      "net_unit_price": "1.00",
+      "prior_invoiced_qty": null,
+      "prior_use_ref": null,
+      "batch_complete": false,
+      "source_ref": "Fictional approved PO extract / PO-400-1 rev 2",
+      "price_tolerance": null
+    },
+    {
+      "po_number": "PO-500",
+      "po_line_id": "1",
+      "vendor_id": "V-E",
+      "currency": "USD",
+      "uom": "VISIT",
+      "kind": "service",
+      "ordered_qty": "4",
+      "net_unit_price": "50.00",
+      "prior_invoiced_qty": "0",
+      "prior_use_ref": "Fictional AP ledger / billed PO-500-1",
+      "batch_complete": true,
+      "source_ref": "Fictional approved PO extract / PO-500-1 rev 2",
+      "price_tolerance": null
+    }
+  ],
+  "receipt_lines": [
+    {
+      "receipt_line_id": "R-01",
+      "po_number": "PO-100",
+      "po_line_id": "1",
+      "uom": "EA",
+      "kind": "goods",
+      "eligible_qty": "7",
+      "prior_allocated_qty": "3",
+      "prior_use_ref": "Fictional allocation export / prior use R-01",
+      "source_ref": "Fictional approved receiving and acceptance log / R-01"
+    },
+    {
+      "receipt_line_id": "R-02",
+      "po_number": "PO-100",
+      "po_line_id": "1",
+      "uom": "EA",
+      "kind": "goods",
+      "eligible_qty": "5",
+      "prior_allocated_qty": "0",
+      "prior_use_ref": "Fictional allocation export / prior use R-02",
+      "source_ref": "Fictional approved receiving and acceptance log / R-02"
+    },
+    {
+      "receipt_line_id": "R-03",
+      "po_number": "PO-200",
+      "po_line_id": "1",
+      "uom": "EA",
+      "kind": "goods",
+      "eligible_qty": "6",
+      "prior_allocated_qty": "2",
+      "prior_use_ref": "Fictional allocation export / prior use R-03",
+      "source_ref": "Fictional approved receiving and acceptance log / R-03"
+    },
+    {
+      "receipt_line_id": "SA-04",
+      "po_number": "PO-300",
+      "po_line_id": "1",
+      "uom": "VISIT",
+      "kind": "service",
+      "eligible_qty": "1",
+      "prior_allocated_qty": "0",
+      "prior_use_ref": "Fictional allocation export / prior use SA-04",
+      "source_ref": "Fictional approved receiving and acceptance log / SA-04"
+    },
+    {
+      "receipt_line_id": "SA-05",
+      "po_number": "PO-500",
+      "po_line_id": "1",
+      "uom": "VISIT",
+      "kind": "service",
+      "eligible_qty": "4",
+      "prior_allocated_qty": "0",
+      "prior_use_ref": "Fictional allocation export / prior use SA-05",
+      "source_ref": "Fictional approved receiving and acceptance log / SA-05"
+    }
+  ],
+  "invoices": [
+    {
+      "invoice_id": "AP-01",
+      "vendor_id": "V-A",
+      "invoice_number": "0001",
+      "source_ref": "Fictional invoice register / AP-01",
+      "lines": [
+        {
+          "line_id": "1",
+          "kind": "goods",
+          "po_number": "PO-100",
+          "po_line_id": "1",
+          "uom": "EA",
+          "qty": "2",
+          "net_unit_price": "100.00",
+          "net_line_amount": "200.00",
+          "receipt_allocations": [
+            {
+              "receipt_line_id": "R-01",
+              "qty": "2",
+              "source_ref": "Fictional allocation export / links AP-01 line 1 to R-01"
+            }
+          ],
+          "source_ref": "Fictional invoice copy / AP-01 line 1"
+        },
+        {
+          "line_id": "2",
+          "kind": "goods",
+          "po_number": "PO-100",
+          "po_line_id": "1",
+          "uom": "EA",
+          "qty": "2",
+          "net_unit_price": "100.00",
+          "net_line_amount": "200.00",
+          "receipt_allocations": [
+            {
+              "receipt_line_id": "R-02",
+              "qty": "2",
+              "source_ref": "Fictional allocation export / links AP-01 line 2 to R-02"
+            }
+          ],
+          "source_ref": "Fictional invoice copy / AP-01 line 2"
+        }
+      ]
+    },
+    {
+      "invoice_id": "AP-02",
+      "vendor_id": "V-A",
+      "invoice_number": "0002",
+      "source_ref": "Fictional invoice register / AP-02",
+      "lines": [
+        {
+          "line_id": "1",
+          "kind": "goods",
+          "po_number": "PO-100",
+          "po_line_id": "1",
+          "uom": "EA",
+          "qty": "3",
+          "net_unit_price": "100.50",
+          "net_line_amount": "301.50",
+          "receipt_allocations": [
+            {
+              "receipt_line_id": "R-02",
+              "qty": "3",
+              "source_ref": "Fictional allocation export / links AP-02 line 1 to R-02"
+            }
+          ],
+          "source_ref": "Fictional invoice copy / AP-02 line 1"
+        }
+      ]
+    },
+    {
+      "invoice_id": "AP-03",
+      "vendor_id": "V-B",
+      "invoice_number": "0401",
+      "source_ref": "Fictional invoice register / AP-03",
+      "lines": [
+        {
+          "line_id": "1",
+          "kind": "goods",
+          "po_number": "PO-200",
+          "po_line_id": "1",
+          "uom": "EA",
+          "qty": "4",
+          "net_unit_price": "25.51",
+          "net_line_amount": "102.04",
+          "receipt_allocations": [
+            {
+              "receipt_line_id": "R-03",
+              "qty": "4",
+              "source_ref": "Fictional allocation export / links AP-03 line 1 to R-03"
+            }
+          ],
+          "source_ref": "Fictional invoice copy / AP-03 line 1"
+        }
+      ]
+    },
+    {
+      "invoice_id": "AP-04",
+      "vendor_id": "V-B",
+      "invoice_number": "0402",
+      "source_ref": "Fictional invoice register / AP-04",
+      "lines": [
+        {
+          "line_id": "1",
+          "kind": "goods",
+          "po_number": "PO-200",
+          "po_line_id": "1",
+          "uom": "EA",
+          "qty": "2",
+          "net_unit_price": "25.00",
+          "net_line_amount": "50.00",
+          "receipt_allocations": [
+            {
+              "receipt_line_id": "R-03",
+              "qty": "2",
+              "source_ref": "Fictional allocation export / links AP-04 line 1 to R-03"
+            }
+          ],
+          "source_ref": "Fictional invoice copy / AP-04 line 1"
+        }
+      ]
+    },
+    {
+      "invoice_id": "AP-05",
+      "vendor_id": "V-C",
+      "invoice_number": "S-3",
+      "source_ref": "Fictional invoice register / AP-05",
+      "lines": [
+        {
+          "line_id": "1",
+          "kind": "service",
+          "po_number": "PO-300",
+          "po_line_id": "1",
+          "uom": "VISIT",
+          "qty": "2",
+          "net_unit_price": "90.00",
+          "net_line_amount": "180.00",
+          "receipt_allocations": [
+            {
+              "receipt_line_id": "SA-04",
+              "qty": "1",
+              "source_ref": "Fictional allocation export / links AP-05 line 1 to SA-04"
+            }
+          ],
+          "source_ref": "Fictional invoice copy / AP-05 line 1"
+        }
+      ]
+    },
+    {
+      "invoice_id": "AP-06",
+      "vendor_id": "V-D",
+      "invoice_number": "012",
+      "source_ref": "Fictional invoice register / AP-06",
+      "lines": [
+        {
+          "line_id": "1",
+          "kind": "goods",
+          "po_number": "PO-400",
+          "po_line_id": "1",
+          "uom": "EA",
+          "qty": "1",
+          "net_unit_price": "0.90",
+          "net_line_amount": "0.90",
+          "receipt_allocations": [],
+          "source_ref": "Fictional invoice copy / AP-06 line 1"
+        }
+      ]
+    },
+    {
+      "invoice_id": "AP-07",
+      "vendor_id": "V-D",
+      "invoice_number": "013",
+      "source_ref": "Fictional invoice register / AP-07",
+      "lines": [
+        {
+          "line_id": "1",
+          "kind": "manual",
+          "reason": "Non-PO expense. Obtain approval and verify the account and cost center against documented policy.",
+          "source_ref": "Fictional invoice copy / AP-07 line 1"
+        }
+      ]
+    },
+    {
+      "invoice_id": "AP-08",
+      "vendor_id": "V-B",
+      "invoice_number": "0402",
+      "source_ref": "Fictional invoice register / AP-08",
+      "lines": [
+        {
+          "line_id": "1",
+          "kind": "manual",
+          "reason": "Additional non-PO charge. Obtain the charge authorization and reconcile the invoice copy.",
+          "source_ref": "Fictional invoice copy / AP-08 line 1"
+        }
+      ]
+    },
+    {
+      "invoice_id": "AP-09",
+      "vendor_id": "V-E",
+      "invoice_number": "0402",
+      "source_ref": "Fictional invoice register / AP-09",
+      "lines": [
+        {
+          "line_id": "1",
+          "kind": "service",
+          "po_number": "PO-500",
+          "po_line_id": "1",
+          "uom": "VISIT",
+          "qty": "2",
+          "net_unit_price": "50.00",
+          "net_line_amount": "100.00",
+          "receipt_allocations": [
+            {
+              "receipt_line_id": "SA-05",
+              "qty": "2",
+              "source_ref": "Fictional allocation export / links AP-09 line 1 to SA-05"
+            }
+          ],
+          "source_ref": "Fictional invoice copy / AP-09 line 1"
+        }
+      ]
+    }
+  ],
+  "other_invoice_headers": [
+    {
+      "invoice_id": "AP-HISTORY-12",
+      "vendor_id": "V-B",
+      "invoice_number": "0402",
+      "source_ref": "Fictional invoice register / AP-HISTORY-12"
+    }
+  ]
+}
