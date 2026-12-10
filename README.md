@@ -4,6 +4,12 @@ Browse the instructions, examples, and supporting files for each Microsoft 365 C
 
 [Jump to the skill catalog](#html-and-ui)
 
+## Interactive relationship map demo
+
+A skill tailored to the task can give Copilot reusable layouts and controls, making HTML dashboards clearer and easier to explore. In this 32-second demo, search, zoom, and a focused view make it easier to follow relationships in a fictional dataset.
+
+https://github.com/user-attachments/assets/2b7d5f95-83b9-42c0-96a9-7bc04144c657
+
 ![Diagram of a Copilot agent choosing from a skill library. Each package includes SKILL.md instructions and can include references, assets, scripts, and data.](docs/screenshots/copilot-skill-structure.jpg)
 
 ## Add a skill
@@ -16,18 +22,6 @@ Browse the instructions, examples, and supporting files for each Microsoft 365 C
 See [Microsoft’s Agent Builder guide](https://learn.microsoft.com/en-us/plugins/agent-builder-add-skills) for upload requirements.
 
 ![Agent Builder’s Agents & Skills list showing the attached HTML Dashboard Builder skill and the Add button.](docs/screenshots/agent-builder-skill.jpg)
-
-## Example dashboard
-
-The [HTML Dashboard Builder](skills/html-dashboard-builder/) turns fictional request records into an interactive report with a team filter and live counts.
-
-![Fictional Request Intake dashboard with a team filter and counts of four total, three open, and one closed request.](docs/screenshots/fictional-request-dashboard.jpg)
-
-### Interactive relationship map demo
-
-A skill tailored to the task can give Copilot reusable layouts and controls, making HTML dashboards clearer and easier to explore. In this 32-second demo, search, zoom, and a focused view make it easier to follow relationships in a fictional dataset.
-
-https://github.com/user-attachments/assets/2b7d5f95-83b9-42c0-96a9-7bc04144c657
 
 ## HTML and UI
 
