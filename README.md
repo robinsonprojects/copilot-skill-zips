@@ -2,6 +2,8 @@
 
 Browse the instructions, examples, and supporting files for each Microsoft 365 Copilot Agent Builder skill. Each skill folder contains the browsable files and a ready-to-upload ZIP.
 
+[Open Make Copilot Work for You](https://robinsonprojects.github.io/copilot-skill-zips/)
+
 [Jump to the skill catalog](#html-and-ui)
 
 ## Interactive relationship map demo
