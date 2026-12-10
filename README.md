@@ -10,6 +10,8 @@ Browse the instructions, examples, and supporting files for each Microsoft 365 C
   <img src="docs/screenshots/make-copilot-work-for-you.png" alt="Make Copilot Work for You homepage with search, quick links, and lesson cards." width="640">
 </a>
 
+[Download the Word agent index](docs/Copilot%20Agent%20Index%20and%20Recommendations.docx?raw=true)
+
 [Jump to the skill catalog](#html-and-ui)
 
 ## Interactive relationship map demo
