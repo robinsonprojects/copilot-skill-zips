@@ -43,6 +43,8 @@ See [Microsoft’s Agent Builder guide](https://learn.microsoft.com/en-us/plugin
 | SharePoint List View Designer | Copy-ready column and list-view formatting JSON from confirmed field names, plus preview cases. | [Browse files](skills/sharepoint-list-view-designer/) | [Download ZIP](skills/sharepoint-list-view-designer/sharepoint-list-view-designer.zip?raw=true) |
 | UI SDK Controls | Searchable pop-up selectors, text inputs, and dialogs in a generated dashboard. | [Browse files](skills/ui-sdk-controls/) | [Download ZIP](skills/ui-sdk-controls/ui-sdk-controls.zip?raw=true) |
 
+You can publish a standalone HTML dashboard as a SharePoint page. On a site that allows HTML files, select **Site Pages → Create or upload → Upload HTML page**. Open the uploaded file from Site Pages and publish it alongside your other pages. This route requires edit permissions and works without a paid Microsoft 365 Copilot license. [Microsoft’s guide to SharePoint HTML pages](https://support.microsoft.com/en-us/sharepoint/create-edit-publish-html-pages).
+
 ## Evidence and Maps
 
 | Skill | Use it for | Files | Package |
