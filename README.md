@@ -1,4 +1,6 @@
-# Copilot Skill ZIPs
+# Copilot Skill ZIPs and Make Copilot Work for You
+
+**Make Copilot Work for You** is a practical guide to getting more out of Microsoft 365 Copilot Chat at work. It focuses on the version included at no additional cost with [eligible Microsoft 365 subscriptions](https://www.microsoft.com/en-us/microsoft-365-copilot/pricing/enterprise).
 
 Browse the instructions, examples, and supporting files for each Microsoft 365 Copilot Agent Builder skill. Each skill folder contains the browsable files and a ready-to-upload ZIP.
 
