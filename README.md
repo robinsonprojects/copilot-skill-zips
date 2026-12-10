@@ -4,6 +4,10 @@ Browse the instructions, examples, and supporting files for each Microsoft 365 C
 
 [Open Make Copilot Work for You](https://robinsonprojects.github.io/copilot-skill-zips/)
 
+<a href="https://robinsonprojects.github.io/copilot-skill-zips/">
+  <img src="docs/screenshots/make-copilot-work-for-you.png" alt="Make Copilot Work for You homepage with search, quick links, and lesson cards." width="640">
+</a>
+
 [Jump to the skill catalog](#html-and-ui)
 
 ## Interactive relationship map demo
