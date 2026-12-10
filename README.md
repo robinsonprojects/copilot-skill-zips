@@ -1,6 +1,6 @@
 # Copilot Skill ZIPs
 
-Browse the instructions, examples, and supporting files for each Microsoft 365 Copilot Agent Builder skill. Each ZIP contains the exact files in its browseable folder.
+Browse the instructions, examples, and supporting files for each Microsoft 365 Copilot Agent Builder skill. Each skill folder contains the browsable files and a ready-to-upload ZIP.
 
 1. Use **Browse files** to open a skill folder. Start with its root `SKILL.md`.
 2. Use **Download ZIP** to get the package. It is ready to upload to Agent Builder.
@@ -13,57 +13,57 @@ See [Microsoft’s Agent Builder guide](https://learn.microsoft.com/en-us/plugin
 
 | Skill | Use it for | Files | Package |
 | --- | --- | --- | --- |
-| Advanced Charts | Interactive line charts, grouped bars, and heatmaps with chart controls. | [Browse files](skills/advanced-charts/) | [Download ZIP](advanced-charts.zip?raw=true) |
-| Copilot HTML UI Kit | A quick dashboard, searchable records, or a clickable workflow diagram in one offline HTML file. | [Browse files](skills/copilot-html-ui-kit/) | [Download ZIP](copilot-html-ui-kit.zip?raw=true) |
-| Data Explorer | A records explorer that can load a newer local CSV from the browser. | [Browse files](skills/data-explorer/) | [Download ZIP](data-explorer.zip?raw=true) |
-| HTML Dashboard Builder | Longer HTML reports with multiple charts, tables, narrative sections, tabs, and navigation. | [Browse files](skills/html-dashboard-builder/) | [Download ZIP](html-dashboard-builder.zip?raw=true) |
-| SharePoint HTML Dashboard Builder | A version of the v4 dashboard builder for SharePoint Site Pages HTML uploads. | [Browse files](skills/sharepoint-html-dashboard-builder/) | [Download ZIP](sharepoint-html-dashboard-builder.zip?raw=true) |
-| SharePoint List View Designer | Copy-ready column and list-view formatting JSON from confirmed field names, plus preview cases. | [Browse files](skills/sharepoint-list-view-designer/) | [Download ZIP](sharepoint-list-view-designer.zip?raw=true) |
-| UI SDK Controls | Searchable pop-up selectors, text inputs, and dialogs in a generated dashboard. | [Browse files](skills/ui-sdk-controls/) | [Download ZIP](ui-sdk-controls.zip?raw=true) |
+| Advanced Charts | Interactive line charts, grouped bars, and heatmaps with chart controls. | [Browse files](skills/advanced-charts/) | [Download ZIP](skills/advanced-charts/advanced-charts.zip?raw=true) |
+| Copilot HTML UI Kit | A quick dashboard, searchable records, or a clickable workflow diagram in one offline HTML file. | [Browse files](skills/copilot-html-ui-kit/) | [Download ZIP](skills/copilot-html-ui-kit/copilot-html-ui-kit.zip?raw=true) |
+| Data Explorer | A records explorer that can load a newer local CSV from the browser. | [Browse files](skills/data-explorer/) | [Download ZIP](skills/data-explorer/data-explorer.zip?raw=true) |
+| HTML Dashboard Builder | Longer HTML reports with multiple charts, tables, narrative sections, tabs, and navigation. | [Browse files](skills/html-dashboard-builder/) | [Download ZIP](skills/html-dashboard-builder/html-dashboard-builder.zip?raw=true) |
+| SharePoint HTML Dashboard Builder | A version of the v4 dashboard builder for SharePoint Site Pages HTML uploads. | [Browse files](skills/sharepoint-html-dashboard-builder/) | [Download ZIP](skills/sharepoint-html-dashboard-builder/sharepoint-html-dashboard-builder.zip?raw=true) |
+| SharePoint List View Designer | Copy-ready column and list-view formatting JSON from confirmed field names, plus preview cases. | [Browse files](skills/sharepoint-list-view-designer/) | [Download ZIP](skills/sharepoint-list-view-designer/sharepoint-list-view-designer.zip?raw=true) |
+| UI SDK Controls | Searchable pop-up selectors, text inputs, and dialogs in a generated dashboard. | [Browse files](skills/ui-sdk-controls/) | [Download ZIP](skills/ui-sdk-controls/ui-sdk-controls.zip?raw=true) |
 
 ## Evidence and Maps
 
 | Skill | Use it for | Files | Package |
 | --- | --- | --- | --- |
-| Infographic Content Checker | Check a graphic or proof against supplied sources and return exact corrections and unresolved items. | [Browse files](skills/infographic-content-checker/) | [Download ZIP](infographic-content-checker.zip?raw=true) |
-| Ontology HTML Dashboard | An interactive relationship, evidence, workflow, or geographic map from supplied records. | [Browse files](skills/ontology-html-dashboard/) | [Download ZIP](ontology-html-dashboard.zip?raw=true) |
-| Ontology Work | Building evidence-backed glossaries and mapping relationships from approved sources. Can prepare records for the HTML map. | [Browse files](skills/ontology-work/) | [Download ZIP](ontology-work.zip?raw=true) |
-| Research Evidence Audit | Check draft claims, quotes, figures, and citations against supplied source passages. | [Browse files](skills/research-evidence-audit/) | [Download ZIP](research-evidence-audit.zip?raw=true) |
-| SOP-to-Diagram Builder | Convert procedures into editable Mermaid, a numbered text flow, and a source crosswalk for branches and handoffs. | [Browse files](skills/sop-to-diagram-builder/) | [Download ZIP](sop-to-diagram-builder.zip?raw=true) |
+| Infographic Content Checker | Check a graphic or proof against supplied sources and return exact corrections and unresolved items. | [Browse files](skills/infographic-content-checker/) | [Download ZIP](skills/infographic-content-checker/infographic-content-checker.zip?raw=true) |
+| Ontology HTML Dashboard | An interactive relationship, evidence, workflow, or geographic map from supplied records. | [Browse files](skills/ontology-html-dashboard/) | [Download ZIP](skills/ontology-html-dashboard/ontology-html-dashboard.zip?raw=true) |
+| Ontology Work | Building evidence-backed glossaries and mapping relationships from approved sources. Can prepare records for the HTML map. | [Browse files](skills/ontology-work/) | [Download ZIP](skills/ontology-work/ontology-work.zip?raw=true) |
+| Research Evidence Audit | Check draft claims, quotes, figures, and citations against supplied source passages. | [Browse files](skills/research-evidence-audit/) | [Download ZIP](skills/research-evidence-audit/research-evidence-audit.zip?raw=true) |
+| SOP-to-Diagram Builder | Convert procedures into editable Mermaid, a numbered text flow, and a source crosswalk for branches and handoffs. | [Browse files](skills/sop-to-diagram-builder/) | [Download ZIP](skills/sop-to-diagram-builder/sop-to-diagram-builder.zip?raw=true) |
 
 ## Interactive Slides
 
 | Skill | Use it for | Files | Package |
 | --- | --- | --- | --- |
-| Interactive Slide Builder | Downloadable browser slides with process steps, comparisons, quizzes, and other interactions. | [Browse files](skills/interactive-slide-builder/) | [Download ZIP](interactive-slide-builder.zip?raw=true) |
-| Slide Data Snapshot | Converting a supplied CSV to validated data for an interactive slide. Produces data and a quality report. | [Browse files](skills/slide-data-snapshot/) | [Download ZIP](slide-data-snapshot.zip?raw=true) |
+| Interactive Slide Builder | Downloadable browser slides with process steps, comparisons, quizzes, and other interactions. | [Browse files](skills/interactive-slide-builder/) | [Download ZIP](skills/interactive-slide-builder/interactive-slide-builder.zip?raw=true) |
+| Slide Data Snapshot | Converting a supplied CSV to validated data for an interactive slide. Produces data and a quality report. | [Browse files](skills/slide-data-snapshot/) | [Download ZIP](skills/slide-data-snapshot/slide-data-snapshot.zip?raw=true) |
 
 ## Agent Authoring
 
 | Skill | Use it for | Files | Package |
 | --- | --- | --- | --- |
-| Copilot Page Builder | Build one paste-ready prompt for a native Copilot Page with sourced sections, charts, decision flows, and conditional interactions. | [Browse files](skills/copilot-page-builder/) | [Download ZIP](copilot-page-builder.zip?raw=true) |
-| Copilot Source Analysis | Inspecting a sample workbook or document and turning confirmed source rules into a draft skill. | [Browse files](skills/copilot-source-analysis/) | [Download ZIP](copilot-source-analysis.zip?raw=true) |
-| Instructions Character Counter | Checking the exact character count of agent instructions or skill instructions. | [Browse files](skills/instructions-character-counter/) | [Download ZIP](instructions-character-counter.zip?raw=true) |
-| Power Automate Flow Blueprint | Draft the maker build order, expression cards, failure routes, and tests for a flow. | [Browse files](skills/power-automate-flow-blueprint/) | [Download ZIP](power-automate-flow-blueprint.zip?raw=true) |
-| Skill Package Workbench | Design, build, and check a single Agent Builder skill ZIP with real resources, editable Office assets, and a separate test plan. | [Browse files](skills/skill-package-workbench/) | [Download ZIP](skill-package-workbench.zip?raw=true) |
+| Copilot Page Builder | Build one paste-ready prompt for a native Copilot Page with sourced sections, charts, decision flows, and conditional interactions. | [Browse files](skills/copilot-page-builder/) | [Download ZIP](skills/copilot-page-builder/copilot-page-builder.zip?raw=true) |
+| Copilot Source Analysis | Inspecting a sample workbook or document and turning confirmed source rules into a draft skill. | [Browse files](skills/copilot-source-analysis/) | [Download ZIP](skills/copilot-source-analysis/copilot-source-analysis.zip?raw=true) |
+| Instructions Character Counter | Checking the exact character count of agent instructions or skill instructions. | [Browse files](skills/instructions-character-counter/) | [Download ZIP](skills/instructions-character-counter/instructions-character-counter.zip?raw=true) |
+| Power Automate Flow Blueprint | Draft the maker build order, expression cards, failure routes, and tests for a flow. | [Browse files](skills/power-automate-flow-blueprint/) | [Download ZIP](skills/power-automate-flow-blueprint/power-automate-flow-blueprint.zip?raw=true) |
+| Skill Package Workbench | Design, build, and check a single Agent Builder skill ZIP with real resources, editable Office assets, and a separate test plan. | [Browse files](skills/skill-package-workbench/) | [Download ZIP](skills/skill-package-workbench/skill-package-workbench.zip?raw=true) |
 
 ## Office and Data
 
 | Skill | Use it for | Files | Package |
 | --- | --- | --- | --- |
-| Action Register Builder | Turn approved notes into a filterable Excel action register with source excerpts and unresolved items. | [Browse files](skills/action-register-builder/) | [Download ZIP](action-register-builder.zip?raw=true) |
-| Document Change Reviewer | Compare procedure versions and get a section-referenced change table with reviewer questions. | [Browse files](skills/document-change-reviewer/) | [Download ZIP](document-change-reviewer.zip?raw=true) |
-| Editable Excel Dashboard Builder | Build an editable Excel chart workbook from confirmed fields, with linked totals and an exclusion review. | [Browse files](skills/editable-excel-dashboard-builder/) | [Download ZIP](editable-excel-dashboard-builder.zip?raw=true) |
-| Excel Formula Auditor | Review selected calculated columns for broken references, saved errors, inconsistent formulas, and overrides. | [Browse files](skills/excel-formula-auditor/) | [Download ZIP](excel-formula-auditor.zip?raw=true) |
-| Export Preflight | Flag likely identifiers and unexpected fields, then prepare an approved-field extract for HTML Dashboard Builder. | [Browse files](skills/export-preflight/) | [Download ZIP](export-preflight.zip?raw=true) |
-| Forms and Quiz Builder | Prepare a Forms build sheet with a separate answer key, score checks, and branching cases. | [Browse files](skills/forms-and-quiz-builder/) | [Download ZIP](forms-and-quiz-builder.zip?raw=true) |
-| KPI Definition and Validation | Define a measure and check the eligible population, denominator, duplicate rules, and worked examples. | [Browse files](skills/kpi-definition-and-validation/) | [Download ZIP](kpi-definition-and-validation.zip?raw=true) |
-| Large Dataset Analyst | Stream a CSV or one Excel worksheet, calculate grouped and overall totals, and reconcile rows read, included, filtered out, excluded, and blank. | [Browse files](skills/large-dataset-analyst/) | [Download ZIP](large-dataset-analyst.zip?raw=true) |
-| Office Report Builder | Create an editable Word brief, Excel tracker, or standard PowerPoint deck from findings. | [Browse files](skills/office-report-builder/) | [Download ZIP](office-report-builder.zip?raw=true) |
-| Office Script Builder | Draft copy-ready Excel Office Scripts with sample rows, expected results, and manual alternatives. | [Browse files](skills/office-script-builder/) | [Download ZIP](office-script-builder.zip?raw=true) |
-| PDF Intake | Extract fields from digital or scanned PDFs into an editable workbook with source pages, OCR scores, and a review queue. | [Browse files](skills/pdf-intake/) | [Download ZIP](pdf-intake.zip?raw=true) |
-| PowerPoint Design and Review | Build and review editable PPTX decks with rendered wrap checks, live-training readability checks, and editable prompt and process layouts. | [Browse files](skills/powerpoint-design-and-review/) | [Download ZIP](powerpoint-design-and-review.zip?raw=true) |
-| Training Video Prep | Draft narration, screen cues, and shot lists, plus SRT captions from supplied timing. | [Browse files](skills/training-video-prep/) | [Download ZIP](training-video-prep.zip?raw=true) |
-| Word Design and Review | Build an editable DOCX or review a supplied one for pagination, headings, table fit, and readability. Repair supported issues in a copy. | [Browse files](skills/word-design-and-review/) | [Download ZIP](word-design-and-review.zip?raw=true) |
-| Workbook Reconciler | Compare two Excel or CSV snapshots and review added, missing, changed, duplicate, and missing-key records. | [Browse files](skills/workbook-reconciler/) | [Download ZIP](workbook-reconciler.zip?raw=true) |
+| Action Register Builder | Turn approved notes into a filterable Excel action register with source excerpts and unresolved items. | [Browse files](skills/action-register-builder/) | [Download ZIP](skills/action-register-builder/action-register-builder.zip?raw=true) |
+| Document Change Reviewer | Compare procedure versions and get a section-referenced change table with reviewer questions. | [Browse files](skills/document-change-reviewer/) | [Download ZIP](skills/document-change-reviewer/document-change-reviewer.zip?raw=true) |
+| Editable Excel Dashboard Builder | Build an editable Excel chart workbook from confirmed fields, with linked totals and an exclusion review. | [Browse files](skills/editable-excel-dashboard-builder/) | [Download ZIP](skills/editable-excel-dashboard-builder/editable-excel-dashboard-builder.zip?raw=true) |
+| Excel Formula Auditor | Review selected calculated columns for broken references, saved errors, inconsistent formulas, and overrides. | [Browse files](skills/excel-formula-auditor/) | [Download ZIP](skills/excel-formula-auditor/excel-formula-auditor.zip?raw=true) |
+| Export Preflight | Flag likely identifiers and unexpected fields, then prepare an approved-field extract for HTML Dashboard Builder. | [Browse files](skills/export-preflight/) | [Download ZIP](skills/export-preflight/export-preflight.zip?raw=true) |
+| Forms and Quiz Builder | Prepare a Forms build sheet with a separate answer key, score checks, and branching cases. | [Browse files](skills/forms-and-quiz-builder/) | [Download ZIP](skills/forms-and-quiz-builder/forms-and-quiz-builder.zip?raw=true) |
+| KPI Definition and Validation | Define a measure and check the eligible population, denominator, duplicate rules, and worked examples. | [Browse files](skills/kpi-definition-and-validation/) | [Download ZIP](skills/kpi-definition-and-validation/kpi-definition-and-validation.zip?raw=true) |
+| Large Dataset Analyst | Stream a CSV or one Excel worksheet, calculate grouped and overall totals, and reconcile rows read, included, filtered out, excluded, and blank. | [Browse files](skills/large-dataset-analyst/) | [Download ZIP](skills/large-dataset-analyst/large-dataset-analyst.zip?raw=true) |
+| Office Report Builder | Create an editable Word brief, Excel tracker, or standard PowerPoint deck from findings. | [Browse files](skills/office-report-builder/) | [Download ZIP](skills/office-report-builder/office-report-builder.zip?raw=true) |
+| Office Script Builder | Draft copy-ready Excel Office Scripts with sample rows, expected results, and manual alternatives. | [Browse files](skills/office-script-builder/) | [Download ZIP](skills/office-script-builder/office-script-builder.zip?raw=true) |
+| PDF Intake | Extract fields from digital or scanned PDFs into an editable workbook with source pages, OCR scores, and a review queue. | [Browse files](skills/pdf-intake/) | [Download ZIP](skills/pdf-intake/pdf-intake.zip?raw=true) |
+| PowerPoint Design and Review | Build and review editable PPTX decks with rendered wrap checks, live-training readability checks, and editable prompt and process layouts. | [Browse files](skills/powerpoint-design-and-review/) | [Download ZIP](skills/powerpoint-design-and-review/powerpoint-design-and-review.zip?raw=true) |
+| Training Video Prep | Draft narration, screen cues, and shot lists, plus SRT captions from supplied timing. | [Browse files](skills/training-video-prep/) | [Download ZIP](skills/training-video-prep/training-video-prep.zip?raw=true) |
+| Word Design and Review | Build an editable DOCX or review a supplied one for pagination, headings, table fit, and readability. Repair supported issues in a copy. | [Browse files](skills/word-design-and-review/) | [Download ZIP](skills/word-design-and-review/word-design-and-review.zip?raw=true) |
+| Workbook Reconciler | Compare two Excel or CSV snapshots and review added, missing, changed, duplicate, and missing-key records. | [Browse files](skills/workbook-reconciler/) | [Download ZIP](skills/workbook-reconciler/workbook-reconciler.zip?raw=true) |
