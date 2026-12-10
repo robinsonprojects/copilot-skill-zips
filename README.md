@@ -4,6 +4,10 @@ Browse the instructions, examples, and supporting files for each Microsoft 365 C
 
 [Jump to the skill catalog](#html-and-ui)
 
+![Diagram of a Copilot agent choosing from a skill library. Each package includes SKILL.md instructions and can include references, assets, scripts, and data.](docs/screenshots/copilot-skill-structure.jpg)
+
+## Add a skill
+
 1. Use **Browse files** to open a skill folder. Start with its root `SKILL.md`.
 2. Use **Download ZIP** to get the package. It is ready to upload to Agent Builder.
 3. In Agent Builder, open **Configure → Skills → Add** and upload the complete ZIP.
