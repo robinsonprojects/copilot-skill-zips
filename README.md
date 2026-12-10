@@ -66,6 +66,7 @@ You can publish a standalone HTML dashboard as a SharePoint page. On a site that
 
 | Skill | Use it for | Files | Package |
 | --- | --- | --- | --- |
+| Copilot Knowledge Readiness Review | Review documents for Agent Builder or Copilot Studio knowledge. Flag reading and retrieval risks, recommend fixes, and draft pilot questions. | [Browse files](skills/copilot-knowledge-readiness/) | [Download ZIP](skills/copilot-knowledge-readiness/copilot-knowledge-readiness.zip?raw=true) |
 | Copilot Page Builder | Build one paste-ready prompt for a native Copilot Page with sourced sections, charts, decision flows, and conditional interactions. | [Browse files](skills/copilot-page-builder/) | [Download ZIP](skills/copilot-page-builder/copilot-page-builder.zip?raw=true) |
 | Copilot Source Analysis | Inspecting a sample workbook or document and turning confirmed source rules into a draft skill. | [Browse files](skills/copilot-source-analysis/) | [Download ZIP](skills/copilot-source-analysis/copilot-source-analysis.zip?raw=true) |
 | Instructions Character Counter | Checking the exact character count of agent instructions or skill instructions. | [Browse files](skills/instructions-character-counter/) | [Download ZIP](skills/instructions-character-counter/instructions-character-counter.zip?raw=true) |
