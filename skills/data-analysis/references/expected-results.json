@@ -1,0 +1,25 @@
+{
+  "purpose": "Independent synthetic acceptance oracle, not proof that the agent calculated anything",
+  "row_count": 6,
+  "total_completed_units": 184,
+  "total_eligible_units": 230,
+  "pooled_rate": 0.8,
+  "months": {
+    "2026-01": {"numerator": 89, "denominator": 110, "rate": 0.8090909090909091},
+    "2026-02": {"numerator": 95, "denominator": 110, "rate": 0.8636363636363636},
+    "2026-03": {"numerator": 0, "denominator": 10, "rate": 0}
+  },
+  "feb_vs_jan": {
+    "absolute_completed_change": 6,
+    "rate_percentage_point_change": 5.454545454545454,
+    "relative_percent_rate_change": 6.741573033707865
+  },
+  "edge_cases": {
+    "march_group_a_rate": null,
+    "march_group_a_status": "Undefined: zero denominator",
+    "relative_change_zero_baseline": null,
+    "relative_change_zero_baseline_status": "Undefined: zero baseline"
+  },
+  "incorrect_unweighted_january_rate": 0.85,
+  "numeric_tolerance": 0.000000001
+}

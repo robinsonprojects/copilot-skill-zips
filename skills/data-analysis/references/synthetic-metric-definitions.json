@@ -1,0 +1,19 @@
+{
+  "provenance": "Fictional aggregate acceptance fixture for this skill",
+  "grain": "One calendar month and fictional service group",
+  "key": ["month", "service_group"],
+  "fields": {
+    "month": {"type": "string", "format": "YYYY-MM", "meaning": "Fictional reporting month"},
+    "service_group": {"type": "string", "allowed_values": ["Group A", "Group B"]},
+    "completed_units": {"type": "integer", "minimum": 0, "meaning": "Completed synthetic work units"},
+    "eligible_units": {"type": "integer", "minimum": 0, "meaning": "Eligible synthetic work units"}
+  },
+  "constraints": ["completed_units <= eligible_units", "month + service_group must be unique"],
+  "missing_values": "No blank numeric fields are permitted in this fixture. User datasets require separately approved rules.",
+  "zero_denominator": "Undefined; never replace with zero",
+  "zero_baseline": "Relative percent change undefined",
+  "pooled_completion_rate": "sum(completed_units) / sum(eligible_units)",
+  "rate_percentage_points": "(current_rate - baseline_rate) * 100",
+  "relative_percent_change": "(current_rate - baseline_rate) / baseline_rate * 100",
+  "disclosure": "Fictional aggregate units; no people, patients, employees or sensitive attributes"
+}
