@@ -12,6 +12,8 @@ Browse the instructions, examples, and supporting files for each Microsoft 365 C
 
 [Download the Word agent index](docs/Copilot%20Agent%20Index%20and%20Recommendations.docx?raw=true)
 
+[Browse ready-to-set-up agents](Agents/)
+
 [Jump to the skill catalog](#html-and-ui)
 
 ## Interactive relationship map demo
