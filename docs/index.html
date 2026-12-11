@@ -19,21 +19,23 @@ header{text-align:center;padding:36px 18px 38px;position:relative;isolation:isol
 h1{font-size:clamp(48px,5.2vw,74px);letter-spacing:-.065em;line-height:1.13;font-weight:720;margin:6px 0 10px}
 h1 span{background:linear-gradient(110deg,#1574ef,#8048e8);background-clip:text;color:transparent}
 header p{font-size:19px;color:#52607a;letter-spacing:-.025em}
-.start-guide{display:inline-block;margin-top:16px;padding:10px 17px;border-radius:12px;background:#234cb9;color:white;font-size:15px;font-weight:600;text-decoration:none}
-.start-guide:hover{background:#1e409e}
-.group-heading{display:flex;align-items:center;flex-wrap:wrap;gap:10px 24px;margin-bottom:16px}
-#library .group-heading h2,.group-heading .start-guide{margin:0}
-.group-heading .start-guide{padding:9px 15px}
-@media(max-width:640px){.tools{margin-top:16px}.group-heading{gap:8px}}
+.start-guide{display:inline-flex;align-items:center;min-height:40px;color:#294ebc;font-size:15px;font-weight:600;text-decoration:none}
+.start-guide:hover{text-decoration:underline;text-underline-offset:3px}
+.group-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 20px;margin-bottom:14px}
+#library .group-heading h2{margin:0}
 .tools,label,.meta,.row,.progress,.actions,.top,.links{display:flex;align-items:center}
-.tools{margin:26px auto 0;max-width:550px;gap:12px}
+.tools{margin:22px auto 0;max-width:664px;gap:12px}
+.tools label{height:52px;border:1px solid #c5d2ee;box-shadow:0 4px 14px #2038740b,0 1px 3px #20387408;color:#4661a0}
+.tools label:focus-within{outline:2px solid #4263df;outline-offset:0;box-shadow:0 0 0 5px #4263df17}
+.tools input{font-size:16px}
+.tools input::placeholder{color:#5b6b89}
 label{background:white;box-shadow:0 2px 5px #213a7108;border:1px solid #dce2ee;height:48px;border-radius:13px;padding:0 16px;gap:10px}
 label{flex:1;min-width:0;color:#748098}
 input{min-width:0;width:100%;outline:none;border:0;color:#15213b;background:none;font-size:15px}
 input::placeholder{color:#748098}
 i,button svg{display:inline-flex;flex-shrink:0}
 i svg,button svg{width:20px;height:20px}
-main,footer{width:min(1120px,90%);margin:auto}
+#library,#intro,footer{width:min(1120px,90%);margin:auto}
 section{padding:12px 0 34px}
 .row{gap:16px;margin-bottom:20px}
 h2{font-size:30px;letter-spacing:-.045em;font-weight:680}
@@ -43,8 +45,11 @@ progress{appearance:none;border:none;width:92px;height:6px;background:#e1e6f0;bo
 progress::-webkit-progress-bar{background:#e1e6f0}
 progress::-webkit-progress-value{background:#5063e8;border-radius:8px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.card{background:white;border:1px solid #dfe5f0;border-radius:18px;position:relative;box-shadow:0 3px 7px #34467404;display:flex;transition:.2s}
-.card:hover{border-color:#a8bcf6;box-shadow:0 8px 22px #3446740e;transform:translateY(-2px)}
+.card{background:white;border:1px solid #dfe5f0;border-radius:16px;position:relative;box-shadow:0 3px 8px #34467406;display:flex;transition:transform .18s,box-shadow .18s,border-color .18s}
+.card:hover{border-color:#a8bcf6;box-shadow:0 8px 22px #34467410;transform:translateY(-2px)}
+.card a>svg{position:absolute;right:20px;top:28px;width:20px;height:20px;color:#7184ab}
+.card a:is(:hover,:focus-visible) :is(svg,h3){color:#244cc2}
+#library .card h3{margin:10px 0 6px;font-size:19px;letter-spacing:-.028em;text-wrap:pretty}
 .card a{padding:21px 23px 22px;display:flex;flex-direction:column;align-items:start;color:inherit;text-decoration:none;width:100%;border-radius:inherit}
 .art{width:54px;height:54px;object-fit:contain;margin-left:-3px}
 .close{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;color:#7986a1}
@@ -60,8 +65,31 @@ h3{font-size:20px;letter-spacing:-.035em;line-height:1.28;margin:13px 0 7px;font
 .done{color:#087654;font-weight:600;margin-left:auto}
 footer{text-align:center;font-size:13px;color:#65728a;border-top:1px solid #dfe5f0;padding:28px 0 40px}
 #sharepoint-download{margin-top:12px}
-#status:not(:empty){text-align:center;padding:8px 0 20px;color:#536380}
-#status button{color:#3159cb;margin-left:12px;text-decoration:underline}
+/* Search keeps the input, filters and matches together. */
+.searching .quick-links{display:none}
+.results-bar{width:min(800px,90%);margin:auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 0 14px;font-size:14px;color:#52627d}
+#status{margin-left:auto}
+#clear{color:#244bb5;font-weight:600;min-height:40px}
+#clear:hover{text-decoration:underline}
+#library .results{max-width:800px;margin:auto;padding-top:0;display:grid;gap:10px}
+#library .results .card a{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 18px;padding:18px 56px 18px 20px}
+#library .results .card .art{grid-row:1/3}
+#library .results .card :is(h3,p){grid-column:2;margin:0}
+#library .results .card svg{top:calc(50% - 10px)}
+@media(max-width:640px){
+ .tools label{height:48px}
+ .group-heading{margin-bottom:10px}
+ .group-heading .start-guide{font-size:14px;min-height:34px}
+ header.searching{padding-block:14px}
+ .searching .brand,.searching p{display:none}
+ header.searching h1{font-size:clamp(21px,6vw,28px);margin:0}
+ .searching .tools{margin-top:14px}
+ .results-bar{padding:8px 0;gap:0 12px;font-size:13px}
+ #paths{margin-right:auto}
+ #status{order:1;width:100%;margin:3px 0}
+ #library .results .card a{grid-template-columns:32px minmax(0,1fr);gap:4px 10px;padding:14px 36px 14px 12px}
+ #library .results .card .art{width:32px;height:32px}
+}
 dialog{border:0;border-radius:23px;width:min(650px,94vw);max-height:90dvh;color:inherit;padding:0}
 dialog::backdrop{background:#101c3b70;backdrop-filter:blur(4px)}
 body:has(dialog[open]){overflow:hidden}
@@ -105,7 +133,7 @@ dialog{width:100%;height:100%;max-width:none;max-height:none;margin:0;border-rad
 .readerbar [data-terms]{min-height:32px;padding:0 4px}
 .return-guide{display:inline-block;margin:0 0 12px;font-size:15px;font-weight:600}
 .actions .return-guide{margin:0}
-.layout{width:min(1020px,90%);margin:46px auto;display:grid;grid-template-columns:210px minmax(0,700px);gap:50px}
+.layout{width:min(1020px,90%);margin:36px auto;display:grid;grid-template-columns:240px minmax(0,700px);gap:clamp(32px,5vw,72px)}
 aside{position:sticky;top:105px;align-self:start;display:grid;gap:12px;font-size:15px}
 aside button{text-align:left;color:#546281}
 aside button:hover,aside a:hover{text-decoration:underline;color:#3157c8}
@@ -191,7 +219,7 @@ figcaption{font-weight:650;margin-bottom:8px}
 /* Work-area filters and short paths through the practice material. */
 header{padding-bottom:21px}
 #paths{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-#paths{justify-content:center;padding:6px 0 26px}
+#paths{justify-content:center}
 #paths button{font-size:14px;font-weight:550;padding:9px 16px;line-height:1.35;border-radius:24px;border:1px solid #dce3f1;color:#42516b;background:white}
 #paths button{padding-inline:12px}
 #paths button:hover{border-color:#7791e6;color:#274bbb}
@@ -205,8 +233,8 @@ header{padding-bottom:21px}
 #article h3{margin-top:28px}
 #article .lead{font-size:1.1em}
 @media(max-width:640px){
- #paths{gap:6px;padding:2px 0 12px}
- #paths button{font-size:13px;padding:9px 11px}
+ #paths{gap:5px}
+ #paths button{font-size:13px;padding:9px 10px}
  .show-steps summary{font-size:14px;padding:12px}
  header{padding-bottom:14px}
  .tools input{font-size:16px;text-overflow:ellipsis}
@@ -389,14 +417,14 @@ dialog.reference{margin:auto;width:min(690px,95vw);height:auto;max-height:90dvh;
 
 /* Feature directory and the shared reader. */
 [hidden]{display:none!important}
-header{padding:25px 5% 26px}
+header{padding:25px 5% 24px}
 .brand{width:60px;height:60px}
 h1{font-size:clamp(44px,5vw,62px);margin:3px 0 6px}
 header p{font-size:18px}
 #library h2,#intro h2{margin:0 0 16px}
 #library .card p{margin:0}
-.card a{padding:18px 22px 21px}
-.card .art{width:48px;height:48px}
+.card a{padding:18px 20px 21px}
+.card .art{width:44px;height:44px}
 #intro{padding:0 0 30px}
 #intro h2{font-size:23px}
 .linkrow,.more,.jump[open]{display:flex;gap:10px 20px;flex-wrap:wrap}
@@ -407,7 +435,13 @@ header p{font-size:18px}
 .readerbar{z-index:5}
 .readerbar .close,.readerbar a,#previous{display:flex;align-items:center;min-height:42px}
 #article article{min-width:0;overflow-wrap:anywhere}
-#article .art{display:block;margin:0 0 12px}
+.lesson-title{display:flex;align-items:center;gap:16px}
+#article .art{display:block;margin:0;flex:none}
+#article .lead{border-bottom:1px solid #e0e7f3;padding-bottom:20px}
+@media(max-width:850px){
+ .lesson-title{gap:10px}
+ #article .lead{padding-bottom:14px;margin:12px 0 6px}
+}
 #article :is(h2,h3):focus{outline:none}
 #article h3{line-height:1.25}
 #article .lesson{padding:0 0 8px}
@@ -424,7 +458,9 @@ header p{font-size:18px}
 .jump summary{font-weight:600;font-size:15px;color:#254fb8;padding:12px 0;cursor:pointer}
 .jump summary{width:100%}
 aside{gap:5px;top:88px;max-height:calc(100dvh - 110px);overflow:auto;padding:2px}
-aside a{margin:0;padding:6px 0}
+aside strong{padding:0 12px 6px;font-size:14px}
+aside a{margin:0;padding:8px 12px;color:#465877;line-height:1.5}
+aside a:hover{background:#f3f6fc;border-radius:8px;text-decoration:none}
 #article .more{margin-top:30px;border-top:1px solid #dae3f2;padding:21px 0 10px}
 #article .more h3{font-size:18px;margin:0;width:100%}
 .more a{display:block}
@@ -450,7 +486,7 @@ aside a{margin:0;padding:6px 0}
 @media(max-width:640px){
  .grid{grid-template-columns:1fr}
  header{padding:18px 5% 17px}.brand{width:48px;height:48px}header p{font-size:16px}
- .tools{gap:8px}.tools label{padding:0 10px;gap:6px}.tools input{font-size:15px}
+ .tools{gap:8px}.tools label{padding:0 10px;gap:6px}
  #library h2{font-size:25px}.card a{padding:16px 18px 18px}.card .art{width:42px;height:42px}.card h3{margin:9px 0 5px}
  .readerbar .close,.readerbar a,#previous{font-size:13px}.readerbar{gap:9px;flex-wrap:nowrap}
  #article{font-size:16px;padding-bottom:48px}#article h2{font-size:32px}
@@ -460,7 +496,7 @@ aside a{margin:0;padding:6px 0}
  .linkrow{gap:8px}.linkrow a{font-size:14px;padding:9px 11px}
  #viewer .tour-controls button{padding:0 5px;font-size:13px}
 }
-@media(max-width:370px){.tools label i{display:none}.tools input{font-size:14px}.readerbar{gap:5px}}
+@media(max-width:370px){.readerbar{gap:5px}}
 #terms-dialog label{display:block;height:auto;padding:0;border:0;box-shadow:none}
 #reset-terms{color:#254fb8;font-weight:600;min-height:44px}
 .jump a{display:block;width:fit-content;margin:5px 0}
@@ -494,7 +530,7 @@ aside a{margin:0;padding:6px 0}
 }
 
 /* The coaching walkthrough shares the feature reader and the original palette. */
-header h1{font-size:clamp(42px,5vw,62px);line-height:1.09;text-wrap:balance;letter-spacing:-.055em}
+header h1{font-size:clamp(42px,5vw,62px);line-height:1.09;text-wrap:balance;letter-spacing:-.048em}
 header h1 span{white-space:nowrap}
 header p{text-wrap:balance;margin:12px auto 0;line-height:1.45}
 #article blockquote{margin:14px 0 18px;padding:12px 18px;border-left:3px solid #7698ed;background:#f6f9ff;color:#233855}
@@ -517,8 +553,7 @@ header p{text-wrap:balance;margin:12px auto 0;line-height:1.45}
  #library section:first-child:nth-last-child(3) .card{grid-column:span 3}
  #library section:first-child:nth-last-child(3) .card:nth-child(n+5){grid-column:span 4}
 }
-aside a[aria-current]{background:#e7efff;color:#163e9a;font-weight:700;box-shadow:inset 3px 0 #365ed2;border-radius:5px}
-aside:has([aria-current]) a{padding:9px 12px}
+aside a[aria-current]{background:#e7efff;color:#163e9a;font-weight:700;box-shadow:inset 3px 0 #365ed2;border-radius:8px}
 .topic-picker{display:none}
 .topic-pager{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:16px 0}
 .topic-pager a{padding:11px 14px;background:#edf2fc;border-radius:12px;font-size:15px;font-weight:600;text-decoration:none}
@@ -546,7 +581,8 @@ aside:has([aria-current]) a{padding:9px 12px}
 .quick-links .tour-link:hover{background:#213aa7;border-color:#213aa7}
 .quick-links a:focus-visible{outline:3px solid #526cff;outline-offset:3px}
 @media(max-width:760px){
- .quick-links{max-width:550px;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+ .tools,.quick-links{max-width:550px}
+ .quick-links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
  .quick-links a{padding:6px;min-height:44px;text-wrap:balance;font-size:14px}
 }
 @media(max-width:420px){
@@ -589,11 +625,13 @@ aside:has([aria-current]) a{padding:9px 12px}
 .lesson .capture[data-shot="newchat"]{max-width:410px}
 
 /* Feature shortcuts and compact reader controls */
-#groups{display:flex;align-items:center;justify-content:center;gap:6px;margin:4px auto 22px;flex-wrap:wrap}
-#groups button{padding:10px 16px;font-size:14px;font-weight:600;color:#29499b;border-radius:12px}
-#groups button:first-child,#groups button:hover{background:#e7efff;color:#183fa9}
+#groups{position:sticky;top:0;z-index:2;display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin:0 0 16px;padding:0 5%;background:white;border-block:1px solid #dfe5f0}
+#groups button{position:relative;min-width:38px;padding:15px 6px;font-size:14px;font-weight:600;color:#51617a}
+#groups button:is([aria-current],:hover){color:#264dc1}
+#groups button[aria-current]::after{content:"";position:absolute;inset:auto 0 -1px;height:3px;border-radius:3px;background:#3459d6}
 #groups button span+span{display:none}
-#library,#library h2{scroll-margin-top:20px}
+#library :is(h2,a),#intro a,footer a{scroll-margin-top:74px}
+#library:focus,#library h2:focus{outline:none}
 #library .card a{height:100%}
 #library .card h3{overflow-wrap:anywhere}
 .tour-tools{background:white;position:sticky;top:63px;z-index:3;display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;padding:10px 0;border-bottom:1px solid #dce4f4}
@@ -613,8 +651,8 @@ aside:has([aria-current]) a{padding:9px 12px}
 @media(max-width:850px){
  #groups button span:first-child{display:none}
  #groups button span+span{display:inline}
- #groups{gap:2px;margin:0 auto 12px;justify-content:space-between}
- #groups button{padding:10px 6px;font-size:clamp(12px,3.3vw,14px)}
+ #groups{gap:clamp(3px,3vw,24px);margin-bottom:10px;padding-inline:2%}
+ #groups button{padding:13px 3px;font-size:clamp(12px,3.3vw,14px)}
  .topic-picker{position:sticky;top:63px;background:white;z-index:3;margin:0 0 10px;padding:8px 0 10px}
  #article .has-topics .lesson>h3:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0;padding:0}
  .has-topics :is(a,button,input,select),.tour-item :is(button,a){scroll-margin-top:200px}
@@ -626,26 +664,22 @@ aside:has([aria-current]) a{padding:9px 12px}
  .tools input{font-size:16px}
 }
 @media(max-width:365px){
- #groups{display:grid;grid-template-columns:1fr 1fr;gap:3px}
- #groups button{font-size:13px;padding:6px 2px}
- #groups button:not(:first-child){background:white}
- #library .card a{padding-top:10px}
  header{padding-bottom:10px}
 }
 #tour-search:focus-visible,#tour-filter:focus-visible{outline:3px solid #5171ee;outline-offset:2px}
 @media(max-width:640px){
- #library .card a{display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 12px;align-content:start;padding:15px}
+ #library .card a{display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 12px;align-content:start;padding:15px 36px 15px 15px}
+ #library .card svg{right:12px;top:calc(50% - 9px);width:18px;height:18px}
  #library .card .art{grid-row:1/3;width:40px;height:40px}
  #library .card :is(h3,p){grid-column:2;margin:0}
- #library .card h3{font-size:18px}
+ #library .card h3{font-size:18px;margin:0}
  #library .card p{font-size:15px}
 }
 @media(max-width:365px){
- #groups{display:flex;gap:2px;margin-bottom:3px}
- #groups button{font-size:12px;padding:9px 3px}
- #groups button:not(:first-child){background:transparent}
+ #groups{gap:3px;margin-bottom:6px;padding:0 2%}
+ #groups button{padding:13px 3px;min-width:32px}
  #library section{padding-top:5px}
- #library .card a{padding:12px;gap:4px 8px}
+ #library .card a{padding:12px 32px 12px 12px;gap:4px 8px}
  #library .card .art{height:35px;width:35px}
 }
 </style>
@@ -810,7 +844,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <img class="brand" src="data:image/svg+xml;base64,PHN2ZyBoZWlnaHQ9IjFlbSIgc3R5bGU9ImZsZXg6bm9uZTtsaW5lLWhlaWdodDoxIiB2aWV3Qm94PSIwIDAgMjQgMjQiIHdpZHRoPSIxZW0iIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHRpdGxlPkNvcGlsb3Q8L3RpdGxlPjxwYXRoIGQ9Ik0xNi4yOTUgNS4yOWwtMC4yNDIgMC45ODZoLTIuMzJjLTEuNzIxIDAtMy4yMiAxLjE5Ny0zLjYzOCAyLjkwMmwtMi4xMDEgOC41OTNIMy43OThjLTIuNDQgMC00LjIyOS0yLjM0Mi0zLjYzNy00Ljc2MWwyLjEwNi04LjYxMmMwLjU1Ny0yLjI3NCAyLjU1Ni0zLjg3IDQuODUtMy44N2g1LjU0YzIuNDQgMCA0LjIzIDIuMzQzIDMuNjM4IDQuNzYxIiBmaWxsPSJ1cmwoI2xvYmUtaWNvbnMtY29waWxvdC0wLV9SXzBfKSI+PC9wYXRoPjxwYXRoIGQ9Ik0xNi4yOTUgNS4yOWwtMC4yNDIgMC45ODZoLTIuMzJjLTEuNzIxIDAtMy4yMiAxLjE5Ny0zLjYzOCAyLjkwMmwtMi4xMDEgOC41OTNIMy43OThjLTIuNDQgMC00LjIyOS0yLjM0Mi0zLjYzNy00Ljc2MWwyLjEwNi04LjYxMmMwLjU1Ny0yLjI3NCAyLjU1Ni0zLjg3IDQuODUtMy44N2g1LjU0YzIuNDQgMCA0LjIzIDIuMzQzIDMuNjM4IDQuNzYxIiBmaWxsPSJ1cmwoI2xvYmUtaWNvbnMtY29waWxvdC0xLV9SXzBfKSI+PC9wYXRoPjxwYXRoIGQ9Ik03Ljc1MiAxOC43NThsMC4yNDItMC45ODZoMi4zMjFjMS43MiAwIDMuMjItMS4xOTcgMy42MzctMi45MDNsMi4xMDItOC41OTNoNC4xOTZjMi40MzkgMCA0LjIyOCAyLjM0MyAzLjYzNyA0Ljc2MmwtMi4xMDcgOC42MTFjLTAuNTU2IDIuMjc0LTIuNTU1IDMuODctNC44NSAzLjg3aC01LjU0Yy0yLjQ0IDAtNC4yMjktMi4zNDItMy42MzgtNC43NjEiIGZpbGw9InVybCgjbG9iZS1pY29ucy1jb3BpbG90LTItX1JfMF8pIj48L3BhdGg+PHBhdGggZD0iTTcuNzUyIDE4Ljc1OGwwLjI0Mi0wLjk4NmgyLjMyMWMxLjcyIDAgMy4yMi0xLjE5NyAzLjYzNy0yLjkwM2wyLjEwMi04LjU5M2g0LjE5NmMyLjQzOSAwIDQuMjI4IDIuMzQzIDMuNjM3IDQuNzYybC0yLjEwNyA4LjYxMWMtMC41NTYgMi4yNzQtMi41NTUgMy44Ny00Ljg1IDMuODdoLTUuNTRjLTIuNDQgMC00LjIyOS0yLjM0Mi0zLjYzOC00Ljc2MSIgZmlsbD0idXJsKCNsb2JlLWljb25zLWNvcGlsb3QtMy1fUl8wXykiPjwvcGF0aD48ZGVmcz48cmFkaWFsR3JhZGllbnQgY3g9IjAiIGN5PSIwIiBncmFkaWVudFRyYW5zZm9ybT0ibWF0cml4KC05Ljc3MTMzIDE5Ljg0MDUgMzguOTQwMyAxNS43NzI3IDEyLjY3NCAwLjU4NykiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIiBpZD0ibG9iZS1pY29ucy1jb3BpbG90LTAtX1JfMF8iIHI9IjEiPjxzdG9wIG9mZnNldD0iLjI1IiBzdG9wLWNvbG9yPSIjMTA5ZGYyIj48L3N0b3A+PHN0b3Agb2Zmc2V0PSIuNzIiIHN0b3AtY29sb3I9IiNhYWQ0NDUiPjwvc3RvcD48c3RvcCBvZmZzZXQ9Ii45NyIgc3RvcC1jb2xvcj0iI2ZmZDQwMCI+PC9zdG9wPjwvcmFkaWFsR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGN4PSIwIiBjeT0iMCIgZ3JhZGllbnRUcmFuc2Zvcm09Im1hdHJpeCgtOS45NDQxNCAyMC43OTU5IDI0LjY1MzcgMTIuNTMzNiAyMS45NDggNC43NTYpIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgaWQ9ImxvYmUtaWNvbnMtY29waWxvdC0yLV9SXzBfIiByPSIxIj48c3RvcCBvZmZzZXQ9Ii4wNyIgc3RvcC1jb2xvcj0iIzhjNDhmZiI+PC9zdG9wPjxzdG9wIG9mZnNldD0iLjUiIHN0b3AtY29sb3I9IiNmMjU5OGEiPjwvc3RvcD48c3RvcCBvZmZzZXQ9Ii45IiBzdG9wLWNvbG9yPSIjZmZiMTUyIj48L3N0b3A+PC9yYWRpYWxHcmFkaWVudD48bGluZWFyR3JhZGllbnQgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIGlkPSJsb2JlLWljb25zLWNvcGlsb3QtMS1fUl8wXyIgeDE9IjguMjc1IiB4Mj0iOC4xNzciIHkxPSIwLjUzNCIgeTI9IjE3Ljc3NiI+PHN0b3Agc3RvcC1jb2xvcj0iIzNkY2JmZiI+PC9zdG9wPjxzdG9wIG9mZnNldD0iLjI1IiBzdG9wLWNvbG9yPSIjMDU4OGY3IiBzdG9wLW9wYWNpdHk9IjAiPjwvc3RvcD48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgaWQ9ImxvYmUtaWNvbnMtY29waWxvdC0zLV9SXzBfIiB4MT0iMTUuODM5IiB4Mj0iMTUuODI5IiB5MT0iNS4yMTEiIHkyPSI5LjkwNyI+PHN0b3Agb2Zmc2V0PSIuMDYiIHN0b3AtY29sb3I9IiNmOGFkZmEiPjwvc3RvcD48c3RvcCBvZmZzZXQ9Ii43MSIgc3RvcC1jb2xvcj0iI2E4NmVkZCIgc3RvcC1vcGFjaXR5PSIwIj48L3N0b3A+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PC9zdmc+" alt="">
 <h1>Make Copilot <span>Work for You</span></h1>
 <p>How to put your thinking into words and get a more useful answer.</p>
-<div class="tools"><label><i data-icon="search"></i><input id="guide-search" type="search" aria-label="Search Copilot features" placeholder="Search Copilot features"></label></div>
+<div class="tools"><label><i data-icon="search"></i><input id="guide-search" type="search" enterkeyhint="search" aria-controls="library" aria-label="Search Copilot features" placeholder="Search Copilot features"></label></div>
 <nav class="quick-links" aria-label="Quick links">
 <a href="#feature/ai"><i data-icon="compass"></i>Getting Started</a>
 <a href="#feature/fixes"><i data-icon="retry"></i>Fix an unhelpful answer</a>
@@ -819,8 +853,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </nav>
 </header>
 <main>
-<nav id="paths" aria-label="Filter results" hidden></nav>
-<div role="status" id="status"></div><nav id="groups" aria-label="Jump to a feature group"></nav><div id="library"></div>
+<nav id="groups" aria-label="Jump to a feature group"></nav>
+<div class="results-bar" hidden>
+<nav id="paths" aria-label="Filter results"></nav>
+<div role="status" id="status"></div>
+<button id="clear">Show all</button>
+</div>
+<div id="library" tabindex="-1"></div>
 <nav id="intro" aria-label="Getting started"></nav>
 </main>
 <footer>Use your approved work account. Follow your organization’s rules for confidential information.<br>Features vary by account and settings. <a href="https://learn.microsoft.com/en-us/copilot/plan/copilot-overview" target="_blank" rel="noopener">Compare Copilot experiences</a>
@@ -4382,24 +4421,39 @@ function searchCatalog(query,filter){
 function card({p,route}){
  const part=p.sections.find(s=>s.key===route.split('/')[1]);
  const specific=part&&part.heading!==p.title;
- return '<div class="card"><a href="#feature/'+route+'"><img class="art" src="'+asset(p.artId+'.png')+'" alt=""><h3>'+(specific?part.heading:p.title)+'</h3><p>'+(specific?p.title:p.summary)+'</p></a></div>';
+ return '<div class="card"><a href="#feature/'+route+'"><img class="art" src="'+asset(p.artId+'.png')+'" alt="">'+icon('arrow')+'<h3>'+(specific?part.heading:p.title)+'</h3><p>'+(specific?p.title:p.summary)+'</p></a></div>';
 }
 function routeLink(route,label){return '<a href="#feature/'+route+'">'+(label||pageByKey.get(route.split('/')[0]).title)+'</a>'}
 function pathLinks(step=''){return intro.map(([r,t],i)=>'<a href="#feature/'+r+'"'+(step===r?' aria-current="step"':'')+'>'+(i+1)+'. '+t+'</a>').join('')}
+const groups=$('#groups');
+groups.innerHTML=['All features',...featureGroups.map(g=>g[0])].map((name,i)=>'<button data-group="'+i+'"><span>'+name+'</span><span>'+['All','Copilot','Create & analyze','Agents & skills'][i]+'</span></button>').join('');
+// Keep the group indicator in sync for both jumps and manual scrolling.
+function markGroup(){
+ if(groups.hidden||dialog.open)return;
+ const threshold=groups.offsetHeight+32;
+ const atEnd=scrollY>0&&scrollY+innerHeight>=document.documentElement.scrollHeight-1;
+ const current=atEnd?featureGroups.length:Array.from(document.querySelectorAll('#library h2')).filter(h=>h.getBoundingClientRect().top<=threshold).length;
+ const next=groups.children[current];
+ if(next.hasAttribute('aria-current'))return;
+ groups.querySelector('[aria-current]')?.removeAttribute('aria-current');
+ next.setAttribute('aria-current','location');
+}
+window.addEventListener('scroll',markGroup,{passive:true});
+window.addEventListener('resize',markGroup);
 function render(){
  const q=search.value.trim(),filtered=!!q||scope!=='all';
- $('#groups').hidden=filtered;
- $('#groups').innerHTML=['All features',...featureGroups.map(g=>g[0])].map((name,i)=>'<button data-group="'+i+'"><span>'+name+'</span><span>'+['All','Copilot','Create & analyze','Agents & skills'][i]+'</span></button>').join('');
- $('#paths').hidden=!filtered;
+ groups.hidden=filtered;
+ $('.results-bar').hidden=!filtered;
+ $('header').classList.toggle('searching',filtered);
  $('#paths').innerHTML=['all','features','help'].map((k,i)=>'<button data-scope="'+k+'" aria-pressed="'+(scope===k)+'">'+['All','Features','Help'][i]+'</button>').join('');
  const hits=searchCatalog(q,scope);
- $('#status').innerHTML=filtered?(hits.length?hits.length+(hits.length===1?' result':' results'):'No matches. Try another word or clear the filters.')+' <button id="clear">Show all</button>':'';
- const visible=filtered?hits:hits.filter(h=>h.p.kind==='feature');
+ $('#status').textContent=filtered?(hits.length?hits.length+(hits.length===1?' result':' results'):'No matches. Try another word or clear the filters.'):'';
  const group=(title,items)=>'<section><div class="group-heading"><h2>'+title+'</h2>'+(title===featureGroups[0][0]?'<a class="start-guide" href="#feature/coach">How I work with Copilot →</a>':'')+'</div><div class="grid">'+items.map(card).join('')+'</div></section>';
- $('#library').innerHTML=filtered?group('Search results',visible):
+ $('#library').innerHTML=filtered?'<section class="results" aria-label="Search results">'+hits.map(card).join('')+'</section>':
   featureGroups.map(([title,keys])=>group(title,keys.split(' ').map(key=>({p:pageByKey.get(key),route:key})))).join('');
  $('#intro').hidden=filtered;
  $('#intro').innerHTML='<h2>Getting started</h2><div class="linkrow">'+pathLinks()+'</div><h2>More help</h2><div class="linkrow">'+pages.filter(p=>p.kind==='help').map(p=>routeLink(p.key)).join('')+'</div>';
+ if(!filtered)markGroup();
 }
 function sectionView(page,s){
  const route=page.key+'/'+s.key;
@@ -4481,8 +4535,8 @@ function display(route){
  const links=sharePointEdition?'':p.sources.map(([label,url])=>'<a target="_blank" rel="noopener noreferrer" href="'+escapeText(url)+'">'+escapeText(label)+' ↗</a>').join('');
  const back=search.value.trim()||scope!=='all'?'Results':'All features';
  $('#article').innerHTML='<div class="readerbar"><button type="button" class="close">← '+back+'</button>'+(readerHistory.state?.hasParent?'<button type="button" id="previous" aria-label="Back to previous page">Go back</button>':'')+(key==='glossary'?'':routeLink('glossary','Glossary')) + '</div>'+
- '<div class="layout"><aside><strong>'+(p.kind==='start'?'Getting started':topics?'Topics':p.sections.length>1?'On this page':'Related features')+'</strong>'+nav+'</aside><article>'+
- '<img class="art" alt="" src="'+asset(p.artId+'.png')+'"><h2 id="title" tabindex="-1">'+(step==='prompting/follow-ups'?'Improve the answer':p.title)+'</h2><p class="lead">'+(step==='prompting/follow-ups'?'Tell Copilot what worked, what missed the mark and who will use the answer.':p.summary)+'</p>'+
+ '<div class="layout"><aside><strong>'+(p.kind==='start'?'Getting started':topics?'Topic '+(current+1)+' of '+p.sections.length:p.sections.length>1?'On this page':'Related features')+'</strong>'+nav+'</aside><article>'+
+ '<div class="lesson-title"><img class="art" alt="" src="'+asset(p.artId+'.png')+'"><h2 id="title" tabindex="-1">'+(step==='prompting/follow-ups'?'Improve the answer':p.title)+'</h2></div><p class="lead">'+(step==='prompting/follow-ups'?'Tell Copilot what worked, what missed the mark and who will use the answer.':p.summary)+'</p>'+
  (key==='tour'?tourTools():feature?picker:p.sections.length>1||p.kind==='start'?'<details class="jump"><summary>'+(p.kind==='start'?'Getting started':p.sections.length>1?'On this page':'Related features')+'</summary>'+nav+'</details>':'')+
  visible.map(s=>sectionView(p,s)).join('')+pager+next+
  '<nav class="more"><h3>Related features</h3>'+p.related.map(k=>routeLink(k)).join('')+'</nav>'+
@@ -4496,6 +4550,8 @@ function display(route){
  $('article').classList.toggle('has-topics',topics);
  if(key==='tour')initTour(part);
  if(topics)$('#topic').onchange=e=>openRoute(e.target.value);
+ const currentLink=$('aside [aria-current]');
+ if(currentLink)currentLink.scrollIntoView({block:'nearest',container:'nearest'});
  initResources(feature?p.sections[current].owner:key);
  if(key==='glossary'&&search.value.trim()&&matchingTerms(search.value.trim()).length)resetTerms(search.value.trim());
  restoreReader();
@@ -4677,13 +4733,16 @@ document.addEventListener('click',e=>{
  if(b.hasAttribute('data-group')){
   const n=Number(b.dataset.group);
   const target=n?document.querySelectorAll('#library section')[n-1].querySelector('h2'):$('#library');
-  target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView({block:'start'});return;
+  target.tabIndex=-1;target.focus({preventScroll:true});
+  if(n)target.scrollIntoView({block:'start'});
+  else window.scrollTo(0,0);
+  return;
  }
  if(b.dataset.shot)return browseShots(b);
  if(b.dataset.scope){scope=b.dataset.scope;render();$('[data-scope="'+scope+'"]').focus({preventScroll:true});return}
  switch(b.id){
 
- case 'clear':scope='all';search.value='';render();search.focus();break;
+ case 'clear':clearSearch();break;
  case 'show-instructions':$('#custom-instructions').showModal();break;
  case 'close-instructions':$('#custom-instructions').close();break;
  case 'exit-tour':viewer.close();break;
@@ -4699,7 +4758,18 @@ if(readerUsesURL){
  history.scrollRestoration='manual';
  window.onpopstate=routeFromLocation;
 }
-search.oninput=render;
+function clearSearch(){
+ scope='all';search.value='';render();search.focus();
+}
+search.oninput=()=>{
+ if(!search.value.trim())scope='all';
+ render();
+};
+search.onkeydown=e=>{
+ if(e.isComposing||!groups.hidden)return;
+ if(e.key==='Escape'){e.preventDefault();clearSearch()}
+ if(e.key==='Enter')$('#library a')?.click();
+};
 if(sharePointEdition)removeMicrosoftLinks($('footer'));
 render();routeFromLocation();
 
