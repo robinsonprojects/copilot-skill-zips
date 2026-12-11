@@ -62,9 +62,10 @@ def save_summary(path, result, groups, batches):
             ("Groups", result["group_status"].replace("_", " ")),
             ("Rows read", result["row_counts"]["rows_read"]), ("Included", result["row_counts"]["included"]),
             ("Filtered out", result["row_counts"]["filtered_out"]), ("Excluded", result["row_counts"]["excluded"]),
-            ("Blank", result["row_counts"]["blank"]),
+            ("Blank", result["row_counts"]["blank"]), ("Screening",result["screening"]),
         ]
         write_grid(summary, 2, ("Scope or count", "Value"), facts, [28, 38], heading)
+        summary.set_row(15, 48, book.add_format({"text_wrap": True}))
         metric_rows = [(name, *measure_cells(values)) for name, values in result["totals"].items()]
         write_grid(summary, 16, ("Measure", *METRIC_HEADERS), metric_rows, [28, 38, 18, 18, 18, 22], heading)
         summary.merge_range("A22:G22", "Totals beyond 15 significant digits are preserved as text. Full decimal totals are available in the run output.")

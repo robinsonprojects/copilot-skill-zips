@@ -30,3 +30,7 @@ Use the collapse flag only after confirming the row grain and exact duplicate ru
 > Validate the bundled fictional one-day fulfillment rate. Use one row per request, collapse only identical rows, and show how the unresolved West records affect its rate and the overall rate.
 
 Use [the CSV](examples/on-time.csv) and [the fixture rules and expected results](examples/acceptance.md).
+
+## Optional Excel handoff
+
+After confirming that the audience may see each group label and count, add `--dashboard rates.json` to the checker command. Choose a fresh file. The export carries only aggregates, status and rate for 1 to 24 groups with printable names up to 120 characters. Keep the separate audit for exclusions and record issues. Use Editable Excel Dashboard Builder with `--rate` and this JSON. Check the source period, exclusions, group counts and overall status before sharing. Rebuild from the source to resolve issues.

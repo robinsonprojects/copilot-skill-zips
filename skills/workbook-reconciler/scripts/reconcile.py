@@ -40,12 +40,21 @@ def index(table, keys):
     return keyed, missing
 
 
-def reconcile(before, after, keys, requested):
+def reconcile(before, after, keys, requested, output_fields=(), full_detail=False):
     fields = check_fields(before, after, keys, requested)
+    available = list(dict.fromkeys([*before.headers, *after.headers]))
+    if output_fields and (len(set(output_fields)) != len(output_fields)
+            or not set(output_fields) <= set(available) - set(keys)):
+        raise ValueError("Output fields must be unique non-key headers in the selected inputs.")
+    if output_fields and not set(fields) <= set(output_fields):
+        raise ValueError("Narrow the comparison to approved output fields with --field first.")
+    keep = set(available if full_detail else [*keys, *(output_fields or fields)])
+    old_headers = [h for h in before.headers if h in keep]
+    new_headers = [h for h in after.headers if h in keep]
     old, missing_old = index(before, keys)
     new, missing_new = index(after, keys)
     all_keys = dict.fromkeys([*old, *new])
-    non_keys = [field for field in dict.fromkeys([*before.headers, *after.headers]) if field not in keys]
+    non_keys = [field for field in available if field in keep and field not in keys]
     added, missing, changed, duplicate_rows = [], [], [], []
     unchanged_count = changed_count = 0
     duplicate_keys = old_duplicate_rows = new_duplicate_rows = 0
@@ -61,10 +70,10 @@ def reconcile(before, after, keys, requested):
                                            *(row.get(field) for field in non_keys)))
         elif not left:
             number, row = right[0]
-            added.append((*[row[field] for field in after.headers], number))
+            added.append((*[row[field] for field in new_headers], number))
         elif not right:
             number, row = left[0]
-            missing.append((*[row[field] for field in before.headers], number))
+            missing.append((*[row[field] for field in old_headers], number))
         else:
             old_number, old_row = left[0]
             new_number, new_row = right[0]
@@ -79,7 +88,9 @@ def reconcile(before, after, keys, requested):
                         for side, items in (("Before", missing_old), ("After", missing_new))
                         for number, key in items]
     columns = []
-    for field in dict.fromkeys([*before.headers, *after.headers]):
+    for field in available:
+        if field not in keep:
+            continue
         if field not in after.headers:
             status = "Before only"
         elif field not in before.headers:
@@ -109,10 +120,14 @@ def reconcile(before, after, keys, requested):
         ("Match fields", " / ".join(keys)), ("Compared fields", len(fields)),
         ("Duplicate rule", "A key repeated on either side excludes that key on both sides."),
         ("Comparison rule", "Exact text comparison after normalizing native numbers, dates and booleans."),
+        ("Output scope", "All source fields" if full_detail else "Keys and selected fields only"),
+        ("Omitted headers", len(available) - len(keep)),
+        ("Omitted before-only headers", len(set(before.headers) - set(after.headers) - keep)),
+        ("Omitted after-only headers", len(set(after.headers) - set(before.headers) - keep)),
         ("Position rule", "Before and after row references use input rows. CSV references count logical records."),
     ]
 
-    def new_headers(existing, labels):
+    def metadata_headers(existing, labels):
         result = list(existing)
         for label in labels:
             while label in result:
@@ -120,14 +135,14 @@ def reconcile(before, after, keys, requested):
             result.append(label)
         return result[len(existing):]
 
-    locator = new_headers([*before.headers, *after.headers], ["Source row"])[0]
-    changed_metadata = new_headers(keys, ["Before row", "After row", "Field", "Before value", "After value"])
-    duplicate_metadata = new_headers([*keys, *non_keys], ["Source", locator, "Before occurrences", "After occurrences"])
-    missing_metadata = new_headers(keys, ["Source", locator])
+    locator = metadata_headers([*old_headers, *new_headers], ["Source row"])[0]
+    changed_metadata = metadata_headers(keys, ["Before row", "After row", "Field", "Before value", "After value"])
+    duplicate_metadata = metadata_headers([*keys, *non_keys], ["Source", locator, "Before occurrences", "After occurrences"])
+    missing_metadata = metadata_headers(keys, ["Source", locator])
     return [
         ("Summary", ["Measure", "Result"], summary),
-        ("Added", [*after.headers, locator], added),
-        ("Missing", [*before.headers, locator], missing),
+        ("Added", [*new_headers, locator], added),
+        ("Missing", [*old_headers, locator], missing),
         ("Changed", [*keys, *changed_metadata], changed),
         ("Duplicates", [*keys, *duplicate_metadata, *non_keys], duplicate_rows),
         ("Missing Keys", [*keys, *missing_metadata], missing_key_rows),
@@ -159,7 +174,7 @@ def write_workbook(output, sheets):
         if title == "Summary":
             sheet.column_dimensions["A"].width = 39
             sheet.column_dimensions["B"].width = 78
-            for row in range(17, 20):
+            for row in range(17, 24):
                 sheet.row_dimensions[row].height = 32
         else:
             for index, header in enumerate(headers, 1):
@@ -176,6 +191,9 @@ def main():
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--key", action="append", required=True)
     parser.add_argument("--field", action="append", default=[])
+    exposure = parser.add_mutually_exclusive_group()
+    exposure.add_argument("--output-field", action="append", default=[])
+    exposure.add_argument("--full-detail", action="store_true")
     for side in ("before", "after"):
         parser.add_argument("--" + side + "-sheet")
         parser.add_argument("--" + side + "-header-row", type=int, default=1)
@@ -185,7 +203,7 @@ def main():
             raise ValueError("Choose a new .xlsx output path.")
         before = read_table(args.before, args.before_sheet, args.before_header_row)
         after = read_table(args.after, args.after_sheet, args.after_header_row)
-        write_workbook(args.output, reconcile(before, after, args.key, args.field))
+        write_workbook(args.output, reconcile(before, after, args.key, args.field, args.output_field, args.full_detail))
         print("Wrote the reconciliation workbook. Both row balances passed.")
     except ValueError as error:
         parser.exit(2, f"Input error: {error}\n")

@@ -2,6 +2,7 @@
 from argparse import ArgumentParser
 from collections import defaultdict
 import csv
+import hashlib
 from dataclasses import dataclass, field
 from datetime import date, datetime
 from decimal import Decimal, InvalidOperation, localcontext
@@ -254,6 +255,46 @@ def file_snapshot(path):
     return stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns
 
 
+def verify_screening(args, source):
+    path = args.screening_report
+    if not path:
+        return None
+    if (path.is_symlink() or path.stat().st_size > 500000 or args.input.suffix.lower() != ".csv"
+            or args.header_row != 1):
+        raise ValueError("Use the unchanged approved CSV and matching JSON report.")
+    def unique(pairs):
+        data = dict(pairs)
+        if len(data) != len(pairs):
+            raise ValueError("Duplicate key in screening report.")
+        return data
+
+    report = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique)
+    if (not isinstance(report,dict) or report.get("format") != "screened-csv-v1"
+            or report.get("release_checks_passed") is not True or report.get("keys") != source.headers
+            or any(type(report.get(k)) is not int or report[k] < 0 for k in (
+                "rows_read", "blank_rows", "rows_reviewed", "output_rows", "projected_blank_rows",
+                "approved_columns_blocked", "unexpected_columns"))
+            or report["rows_read"] != report["blank_rows"] + report["output_rows"]
+            or report["approved_columns_blocked"] or report.get("missing_approved_keys") != []
+            or report.get("rows_reviewed") != report["output_rows"]):
+        raise ValueError("Screening was incomplete or the column list differs.")
+    columns = report.get("columns")
+    if (not isinstance(columns, list) or any(not isinstance(c, dict) for c in columns)
+            or len(columns) != len(source.headers) + report["unexpected_columns"]
+            or sum(c.get("status") == "unexpected" for c in columns) != report["unexpected_columns"]
+            or sorted(c.get("approved_key", "") for c in columns
+                      if c.get("status") == "approved" and c.get("flags") == {}
+                      and isinstance(c.get("approved_key"), str)) != sorted(source.headers)):
+        raise ValueError("Screening column decisions do not reconcile.")
+    digest = hashlib.sha256()
+    with args.input.open("rb") as content:
+        for chunk in iter(lambda: content.read(65536), b""):
+            digest.update(chunk)
+    if digest.hexdigest() != report.get("sha256"):
+        raise ValueError("The CSV does not match the supplied screening report.")
+    return report
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--input", required=True, type=Path)
@@ -264,6 +305,7 @@ def main():
     parser.add_argument("--where", action="append", default=[])
     parser.add_argument("--batch-rows", type=int, default=50_000)
     parser.add_argument("--output", type=Path, help="An optional fresh summary XLSX. Without it, print a compact JSON handoff.")
+    parser.add_argument("--screening-report", type=Path)
     args = parser.parse_args()
     try:
         if not 1000 <= args.batch_rows <= 100_000:
@@ -274,7 +316,16 @@ def main():
         with localcontext() as context:
             context.prec = 60
             with read_table(args.input, args.sheet, args.header_row) as source:
+                screening = verify_screening(args, source)
                 summary, groups, batches = analyze(source, args)
+                if screening:
+                    if (summary["row_counts"]["rows_read"] != screening["output_rows"]
+                            or summary["row_counts"]["blank"] != screening.get("projected_blank_rows")):
+                        raise ValueError("Projected row counts differ from the screening report.")
+                    summary["screening"] = "Matched CSV digest, fields and counts"
+                else:
+                    summary["screening"] = ("No report supplied. Includes hidden and filtered rows." if source.sheet
+                                             else "No screening report supplied.")
         if before != file_snapshot(args.input):
             raise ValueError("The source file changed during analysis. Retry with a stable copy.")
         if args.output:

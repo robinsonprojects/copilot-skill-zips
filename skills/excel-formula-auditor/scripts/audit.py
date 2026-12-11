@@ -15,7 +15,29 @@ from xlsxwriter import Workbook
 
 COLUMN_RANGE = re.compile(r"[A-Z]{1,3}[1-9][0-9]{0,6}(?::[A-Z]{1,3}[1-9][0-9]{0,6})?", re.I)
 DIRECT_CELL = re.compile(r"\$?[A-Z]{1,3}\$?[1-9][0-9]{0,6}", re.I)
-GUARDS = {"IF(", "IFERROR(", "IFNA(", "_XLFN.IFS(", "IFS(", "SWITCH("}
+def protected_division(items, position):
+    # Only recognize narrow guards around this exact operation. IFNA does not catch division errors.
+    values = [item.value.upper() for item in items]
+    stack = []
+    for index, token in enumerate(items[:position]):
+        if token.subtype == "OPEN":
+            stack.append([index, 0])
+        elif token.subtype == "CLOSE" and stack:
+            stack.pop()
+        elif token.type == "SEP" and stack:
+            stack[-1][1] += 1
+    for start, arg in reversed(stack):
+        if values[start] == "IFERROR(" and arg == 0:
+            return True
+        if values[start] != "IF(" or values[start+4:start+5] != [","]:
+            continue
+        a, op, b = values[start+1:start+4]
+        ref = values[position+1].replace("$", "")
+        matched = ((a.replace("$", "") == ref and b == "0")
+                   or (b.replace("$", "") == ref and a == "0"))
+        if matched and ((op == "=" and arg == 2) or (op == "<>" and arg == 1)):
+            return True
+    return False
 HEADERS = ["Sheet", "Declared range", "Cell", "Finding", "Observed value or formula", "Suggested formula", "Review action"]
 
 
@@ -58,10 +80,10 @@ def shape(formula, origin, anchor):
 
 
 def review_divisor(items, data, sheet):
-    if any(item.type == "FUNC" and item.subtype == "OPEN" and item.value.upper() in GUARDS for item in items):
-        return None
-    for op, divisor in zip(items, items[1:]):
+    for position, (op, divisor) in enumerate(zip(items, items[1:])):
         if op.type != "OPERATOR-INFIX" or op.value != "/" or divisor.type != "OPERAND":
+            continue
+        if protected_division(items, position):
             continue
         if divisor.subtype == "NUMBER" and float(divisor.value) == 0:
             return "The formula divides by literal zero. Decide what the calculation should return for that case."
@@ -212,6 +234,7 @@ def main():
         if args.output:
             save_report(args.output, summaries, findings)
         else:
+            result["blank_or_uncached_results"] = sum(row[5] for row in summaries)
             result["details"] = [dict(zip(HEADERS, line)) for line in findings]
         print(json.dumps(result, ensure_ascii=False))
     except (OSError, BadZipFile, ValueError, KeyError) as error:

@@ -72,3 +72,5 @@ Use [references/quality-checks.md](references/quality-checks.md). Independently 
 Deliver the actual downloadable HTML through the host's file capability, with brief control instructions and material assumptions. A sandbox path in prose is not an attachment. Distinguish assembled, locally verified, tenant-tested, and delivered. These packages do not add connectors, a backend, Copilot-to-page control, WebMCP, live data, publishing, or automatic refresh. Keep embedded information within the authorized audience; external actions require their own authorization.
 
 Use a new destination for every output. If a filename is already taken, keep the existing file and retry with a new name.
+
+Reject repeated JSON keys in content and design files. Resolve conflicting values from the approved source before rebuilding.

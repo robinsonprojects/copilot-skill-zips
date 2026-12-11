@@ -261,6 +261,13 @@ def apply_design(page, css):
     return page[:end] + css + page[end:]
 
 
+def unique_config(pairs):
+    obj = dict(pairs)
+    if len(obj) != len(pairs):
+        raise ValueError("Duplicate JSON key in the content configuration. Supply each field once.")
+    return obj
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", required=True)
@@ -273,7 +280,7 @@ def main():
     colors = args.colors if args.colors is not None else args.brand_colors
     try:
         css = design_css(args.design)
-        config = validate(json.loads(Path(args.config).read_text(encoding="utf-8")))
+        config = validate(json.loads(Path(args.config).read_text(encoding="utf-8"), object_pairs_hook=unique_config))
         if not args.check_only:
             require(args.output is not None, "--output is required unless --check-only")
             require(Path(args.output).resolve() != Path(args.config).resolve(), "output cannot overwrite the source JSON")

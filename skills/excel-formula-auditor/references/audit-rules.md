@@ -23,3 +23,5 @@ Use this table for Chat results and the provided workbook for an editable file.
 | --- | --- | --- | --- | --- | --- | --- |
 
 Include counts of audited cells and covered ranges. Distinguish evaluation against a saved cache from recalculation. The script reads workbook contents and does not recalculate, resolve external links, execute formulas, or edit the workbook. All observed and suggested formulas are literal text in the review workbook. If the workbook cannot be read, request exact formula text for the affected cells and keep the review provisional.
+
+For direct division, a nearby IF, IFNA or SWITCH alone does not clear a denominator. The helper recognizes IFERROR around the operation and simple zero tests on the same divisor in the correct IF branch. Inspect indirect references, nested expressions and other conditional logic manually. JSON includes blank_or_uncached_results for formulas without a saved value. Test =IF(A2,1,0)+B2/C2 with a zero C2 and no saved result alongside a guarded =IF(C2=0,"",B2/C2).

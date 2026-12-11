@@ -85,3 +85,9 @@ Use [references/design-review.md](references/design-review.md) and [references/q
 Return the actual downloadable HTML with brief controls, assumptions and material limits. A path alone is not delivery. Distinguish validation, execution, file generation, browser review and tenant evidence. The skills do not add permissions, live data, connectors, a backend, model/agent bridges, persistence, automatic refresh or publishing. Keep embedded data within the authorized audience; external actions need authorization.
 
 Use a new destination for every output. If a filename is already taken, keep the existing file and retry with a new name.
+
+Reject repeated JSON keys in content and design files. Resolve conflicting values from the approved source before rebuilding.
+
+## Verify the audience before delivery
+
+Run the configuration check and inspect the embedded dataset names, counts and fields. For section reports the builder drops unused datasets, their filters and unused columns across all tabs. A table without a column list intentionally uses every declared column. Specify only the columns approved for display. For a summary-only audience, prepare approved aggregate rows before building. Do not supply individual records for summary calculations in a shared file. Filters, navigation and disabling export leave the underlying data readable. Review the final file including titles, free text, source notes and the embedded JSON for that audience. For any legacy layout, minimize the source before assembly.

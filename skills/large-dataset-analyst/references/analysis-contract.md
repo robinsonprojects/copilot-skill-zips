@@ -40,3 +40,5 @@ The workbook stores any result exceeding Excel's 15 significant digits as litera
 ## Limits and blockers
 
 A run that hits an input or parse failure returns an error without a finished report. Retry with a stable approved value-only extract if a workbook changes during reading or contains unsupported analysis fields. The skill reads only the supplied local input and optionally creates a new local report. It does not edit the source, invoke connectors, or make network calls.
+
+The optional --screening-report checks a screened-csv-v1 report against the input digest, exact field keys, row count and projected blanks. Analyze with header row 1. Locations refer to the approved extract. Matching the supplied report does not establish identity, source authority or sharing rights. Keep the original report for the source blank count.

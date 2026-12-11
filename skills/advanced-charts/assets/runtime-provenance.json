@@ -80,7 +80,7 @@
     "assets/vendor/series.js": "f3c08522a7004cb009e2d2e749950bd3c0d90c238ae87eba4e2be433d6070319",
     "assets/vendor/svg.js": "3ed386fb128d0cafef2dc10500ea4fad3eead72bf332a3dd4fee36aa8663e504",
     "examples/demo-config.json": "8a353ed40c71c5c8b789c3b0bb8fe9906435447c023a068bd8a53cf474fc33c5",
-    "scripts/assemble_dashboard.py": "9460f56209f9962c2c1095308107790a46789aa8ae9caeaa0c2114d83be14e93",
+    "scripts/assemble_dashboard.py": "01c2fc4f39334c6282db598cbd2a3caa4a977cd0cf26dfbf49e08a485f57b129",
     "templates/dashboard.html": "a24538673637eb1445ee3218071adbbdb92683dd0313545eb0158e3f4394c9f9"
   },
   "vendorSource": {

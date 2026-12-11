@@ -425,6 +425,13 @@ def apply_design(page, css):
     return page[:end] + css + page[end:]
 
 
+def unique_config(pairs):
+    obj = dict(pairs)
+    if len(obj) != len(pairs):
+        raise ValueError("Duplicate JSON key in the content configuration. Supply each field once.")
+    return obj
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, required=True)
@@ -438,7 +445,7 @@ def main():
     colors = args.colors if args.colors is not None else args.brand_colors
     try:
         css = design_css(args.design)
-        data = json.loads(args.config.read_text(encoding="utf-8-sig"))
+        data = json.loads(args.config.read_text(encoding="utf-8-sig"), object_pairs_hook=unique_config)
         config = parse_config(data)
         if args.check_only:
             print(f"Valid {config['mode']} configuration.")

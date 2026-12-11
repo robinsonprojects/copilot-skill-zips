@@ -186,14 +186,23 @@ def main():
     parser.add_argument("--input", required=True, type=Path)
     parser.add_argument("--sheet")
     parser.add_argument("--header-row", type=int, default=1)
-    parser.add_argument("--category", required=True)
-    parser.add_argument("--metric", required=True)
+    parser.add_argument("--category")
+    parser.add_argument("--metric")
+    parser.add_argument("--rate", action="store_true")
     parser.add_argument("--date")
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
     try:
         if args.output.suffix.lower() != ".xlsx" or args.output.exists() or args.output.is_symlink():
             raise ValueError("Choose a fresh .xlsx output path.")
+        if args.rate:
+            if args.category or args.metric or args.date or args.sheet or args.header_row != 1:
+                raise ValueError("Rate mode takes only a KPI JSON input and a new workbook path.")
+            from rate_dashboard import write_rates
+            print(json.dumps(write_rates(args.input, args.output)))
+            return
+        if not args.category or not args.metric:
+            raise ValueError("Specify both category and metric for additive measures.")
         table = read_table(args.input, args.sheet, args.header_row)
         accepted, excluded = read_rows(table, args.category, args.metric, args.date)
         print(json.dumps(write_dashboard(args.output, accepted, excluded, args)))

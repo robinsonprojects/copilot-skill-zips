@@ -47,7 +47,7 @@ Set explorer.allowCsvImport=false if replacement files are unwanted. Set explore
 ## CSV replacement behavior
 Replacement is user-initiated inside the downloaded page. CSV headers must match the declared field keys exactly (order may differ); quoted fields are handled by Papa Parse. The starter validates every row, declared numeric types, ISO dates, duplicate/extra/missing headers, 2 MB file size and 10,000-record limits before replacing records. A parse/validation failure leaves the current dataset in place. Blank cells mean missing, including in text columns. Numeric strings must be unformatted; percent columns use fractional units.
 
-Show the source label, optional reporting date, and fictional-data checkbox at import. The checkbox starts checked; users must classify a replacement correctly. Import does not prove that records are real or the source is verified. Do not carry an old reporting date or fictional label over to a different file. Replacement exists only in browser memory: reload or Restore embedded data brings back the original dataset. Do not claim that the HTML file was rewritten, that data was saved, or that a backend was updated.
+Show the source label, optional reporting date, and a required choice of fictional data or actual records at import. Each file starts unclassified. A replacement updates the title and clears snapshot-specific descriptions. Restore brings back the original labels and definitions. Import does not prove that records are real or the source is verified. Do not carry an old reporting date or fictional label over to a different file. Replacement exists only in browser memory: reload or Restore embedded data brings back the original dataset. Do not claim that the HTML file was rewritten, that data was saved, or that a backend was updated.
 
 Use the included examples/replacement-data.csv for a fictional reload test. Local CSV input does not require file upload to a remote service. Treat imported strings as literal text, including group headings and details.
 
@@ -73,3 +73,5 @@ Use [references/quality-checks.md](references/quality-checks.md). Independently 
 Deliver the actual downloadable HTML through the host's file capability, with brief control instructions and material assumptions. A sandbox path in prose is not an attachment. Distinguish assembled, locally verified, tenant-tested, and delivered. These packages do not add connectors, a backend, Copilot-to-page control, WebMCP, live data, publishing, or automatic refresh. Keep embedded information within the authorized audience; external actions require their own authorization.
 
 Use a new destination for every output. If a filename is already taken, keep the existing file and retry with a new name.
+
+Reject repeated JSON keys in content and design files. Resolve conflicting values from the approved source before rebuilding.

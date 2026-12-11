@@ -150,8 +150,60 @@ def validate_package_config(config,root=ROOT):
         validate_config(config);return json.loads((root/'assets/package.json').read_text())
     return legacy().validate_package_config(config,root)
 
+def project_report(config):
+    """Keep only data bound to visible sections or their controls, across every tab."""
+    source = config.get("datasets", {})
+    needed = {}
+
+    def visit(sections):
+        for section in sections:
+            kind = section["type"]
+            if kind == "tabs":
+                for panel in section["panels"]:
+                    visit(panel["sections"])
+            if kind not in {"metrics", "chart", "table"}:
+                continue
+            name = section["dataset"]
+            keys = needed.setdefault(name, set())
+            if kind == "table":
+                keys.update(section.get("columns", [c["key"] for c in source[name]["columns"]]))
+            elif kind == "chart":
+                keys.add(section["groupBy"])
+                if section["operation"] != "count":
+                    keys.add(section["key"])
+            else:
+                keys.update(item["key"] for item in section["items"] if item["operation"] != "count")
+
+    visit(config["sections"])
+    result = config.copy()
+    if "filters" in config:
+        result["filters"] = [f for f in config["filters"] if f["dataset"] in needed]
+        for f in result["filters"]:
+            needed[f["dataset"]].add(f["key"])
+    if "datasets" in config:
+        result["datasets"] = {}
+        for name, dataset in source.items():
+            if name not in needed:
+                continue
+            keys = needed[name]
+            columns = [c for c in dataset["columns"] if c["key"] in keys]
+            # For count-only reports keep the row count without any original fields.
+            result["datasets"][name] = {
+                "columns": columns or [{"key": "record", "label": "Record", "type": "text"}],
+                "rows": [{k:v for k,v in row.items() if k in keys} for row in dataset["rows"]]
+            }
+    return result
+
+
+def describe_payload(config):
+    for name, table in config.get("datasets", {}).items():
+        keys = ", ".join(c["key"] for c in table["columns"])
+        print(f"Embedded dataset {name} | {len(table['rows'])} rows | {keys}")
+
+
 def assemble(config,root=ROOT):
     if not isinstance(config,dict) or 'sections' not in config:return legacy().assemble(config,root)
+    config=project_report(config)
     manifest=validate_package_config(config,root);paths=manifest['sectionScripts']
     info={'packageVersion':manifest['version'],'engine':'native-sections','layout':'sections','networkRequired':False,'topLevelSections':len(config['sections']),'runtimeSha256':{path:hashlib.sha256((root/path).read_bytes()).hexdigest() for path in paths}}
     template=(root/'templates/sections.html').read_text()
@@ -319,6 +371,13 @@ def apply_design(page, css):
     return page[:end] + css + page[end:]
 
 
+def unique_config(pairs):
+    obj = dict(pairs)
+    if len(obj) != len(pairs):
+        raise ValueError("Duplicate JSON key in the content configuration. Supply each field once.")
+    return obj
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--config',type=Path,required=True);parser.add_argument('--output',type=Path);parser.add_argument('--check-only',action='store_true')
     parser.add_argument("--colors", type=read_palette, help="Requested #RRGGBB palette or default")
@@ -328,7 +387,8 @@ def main():
     colors = args.colors if args.colors is not None else args.brand_colors
     try:
         css = design_css(args.design)
-        config=json.loads(args.config.read_text(),parse_constant=lambda value:fail('Invalid JSON constant '+value));validate_package_config(config)
+        config=json.loads(args.config.read_text(),object_pairs_hook=unique_config, parse_constant=lambda value:fail('Invalid JSON constant '+value));validate_package_config(config)
+        if 'sections' in config: describe_payload(project_report(config))
         if args.check_only:print('Configuration valid.');return
         if args.output is None:fail('Provide --output.')
         if args.output.resolve()==args.config.resolve():fail('Output must not replace input configuration.')

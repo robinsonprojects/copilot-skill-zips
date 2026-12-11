@@ -411,6 +411,13 @@ def apply_design(page, css):
     return page[:end] + css + page[end:]
 
 
+def unique_config(pairs):
+    obj = dict(pairs)
+    if len(obj) != len(pairs):
+        raise ValueError("Duplicate JSON key in the content configuration. Supply each field once.")
+    return obj
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, required=True)
@@ -423,7 +430,7 @@ def main():
     colors = args.colors if args.colors is not None else args.brand_colors
     try:
         css = design_css(args.design)
-        config = json.loads(args.config.read_text(encoding="utf-8"), parse_constant=lambda value: fail(f"Invalid JSON constant {value}."))
+        config = json.loads(args.config.read_text(encoding="utf-8"), object_pairs_hook=unique_config, parse_constant=lambda value: fail(f"Invalid JSON constant {value}."))
         root = Path(__file__).resolve().parent.parent
         validate_package_config(config, root)
         if args.check_only:

@@ -55,3 +55,5 @@ Use this skill for a requested HTML artifact. For an ordinary chat answer, follo
 5. If skill resources, script execution, or file delivery are unavailable, state which capability failed. Give a comparable Markdown table or ordered process summary so the user can still use the content. Only present an attachment link when the file was successfully created and is available to the user.
 
 Use a new destination for every output. If a filename is already taken, keep the existing file and retry with a new name.
+
+Reject repeated JSON keys in content and design files. Resolve conflicting values from the approved source before rebuilding.

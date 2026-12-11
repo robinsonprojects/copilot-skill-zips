@@ -141,9 +141,19 @@ def main():
     cli.add_argument("--outcome", required=True)
     cli.add_argument("--group")
     cli.add_argument("--collapse-identical", action="store_true")
+    cli.add_argument("--dashboard", type=Path, help="Fresh JSON for approved group labels and counts")
     args = cli.parse_args()
     try:
-        print(json.dumps(audit(args), indent=2, ensure_ascii=True))
+        result = audit(args)
+        if args.dashboard:
+            if (args.dashboard.suffix.lower() != ".json" or args.dashboard.is_symlink()
+                    or not 1 <= len(result["groups"]) <= 24
+                    or any(len(label) > 120 or not label.isprintable() for label in result["groups"])):
+                raise ValueError("Choose a fresh JSON destination and 1 to 24 short, printable group names.")
+            payload = {"format": "kpi-rate-v1", "groups": result["groups"], "overall": result["overall"]}
+            with args.dashboard.open("x", encoding="utf-8") as target:
+                json.dump(payload, target, indent=2)
+        print(json.dumps(result, indent=2, ensure_ascii=True))
     except (OSError, ValueError, csv.Error) as error:
         cli.exit(2, f"Invalid rate input: {error}\n")
 

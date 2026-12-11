@@ -104,7 +104,59 @@ def script_json(value):
             .replace("\u2028", "\\u2028").replace("\u2029", "\\u2029"))
 
 
+def project_report(config):
+    """Keep only data bound to visible sections or their controls, across every tab."""
+    source = config.get("datasets", {})
+    needed = {}
+
+    def visit(sections):
+        for section in sections:
+            kind = section["type"]
+            if kind == "tabs":
+                for panel in section["panels"]:
+                    visit(panel["sections"])
+            if kind not in {"metrics", "chart", "table"}:
+                continue
+            name = section["dataset"]
+            keys = needed.setdefault(name, set())
+            if kind == "table":
+                keys.update(section.get("columns", [c["key"] for c in source[name]["columns"]]))
+            elif kind == "chart":
+                keys.add(section["groupBy"])
+                if section["operation"] != "count":
+                    keys.add(section["key"])
+            else:
+                keys.update(item["key"] for item in section["items"] if item["operation"] != "count")
+
+    visit(config["sections"])
+    result = config.copy()
+    if "filters" in config:
+        result["filters"] = [f for f in config["filters"] if f["dataset"] in needed]
+        for f in result["filters"]:
+            needed[f["dataset"]].add(f["key"])
+    if "datasets" in config:
+        result["datasets"] = {}
+        for name, dataset in source.items():
+            if name not in needed:
+                continue
+            keys = needed[name]
+            columns = [c for c in dataset["columns"] if c["key"] in keys]
+            # For count-only reports keep the row count without any original fields.
+            result["datasets"][name] = {
+                "columns": columns or [{"key": "record", "label": "Record", "type": "text"}],
+                "rows": [{k:v for k,v in row.items() if k in keys} for row in dataset["rows"]]
+            }
+    return result
+
+
+def describe_payload(config):
+    for name, table in config.get("datasets", {}).items():
+        keys = ", ".join(c["key"] for c in table["columns"])
+        print(f"Embedded dataset {name} | {len(table['rows'])} rows | {keys}")
+
+
 def assemble(config):
+    config = project_report(config)
     template = (ROOT / "templates/sections.html").read_text(encoding="utf-8")
     scripts = {}
     for name in RUNTIME:
@@ -299,6 +351,7 @@ def main():
     try:
         css = design_css(args.design)
         config, notes = adapt(read_config(args.config), exact_hosts(args.link_host))
+        describe_payload(project_report(config))
         page = assemble(config)
         if colors or css:
             page = apply_design(apply_palette(page.decode("utf-8"), colors), css).encode("utf-8")

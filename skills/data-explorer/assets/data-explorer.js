@@ -277,7 +277,7 @@
       function clearImportMetadata() {
         document.getElementById('csv-source').value = '';
         document.getElementById('csv-as-of').value = '';
-        document.getElementById('csv-fictional').checked = true;
+        document.getElementById('csv-classification').value = '';
       }
       fileInput.addEventListener('change', () => {
         clearImportMetadata();
@@ -297,12 +297,22 @@
         table.clearSort();
       }
       async function replaceRows(rows, metadata) {
+        const restoring = Array.isArray(metadata.rows);
+        config.title = restoring ? original.title : metadata.source.label;
+        config.subtitle = restoring ? original.subtitle : (metadata.sampleData ? 'Fictional CSV snapshot' : 'User-classified actual records');
+        config.definitions = restoring ? original.definitions : [];
+        config.appearance = restoring ? original.appearance : {...original.appearance, brandLabel: 'Local CSV'};
         config.rows = rows;
         config.source = metadata.source;
         config.sampleData = metadata.sampleData;
         resetView();
         await table.replaceData(rows);
         await table.setPage(1);
+        document.title = config.title;
+        document.getElementById('dashboard-title').textContent = config.title;
+        document.getElementById('dashboard-subtitle').textContent = config.subtitle ?? '';
+        document.getElementById('brand-label').textContent = config.appearance?.brandLabel ?? 'Data workspace';
+        DashboardEnhancements.definitionList(config);
         document.getElementById('source-label').textContent = config.source.label;
         document.getElementById('source-date').textContent = config.source.asOf ? 'As of ' + config.source.asOf : 'As-of date not supplied';
         document.getElementById('source-notes').textContent = config.source.notes ?? '';
@@ -320,13 +330,20 @@
           setStatus('Use a CSV file no larger than 2 MB.', true);
           return;
         }
+        const classification = document.getElementById('csv-classification').value;
+        if (!['fictional', 'actual'].includes(classification)) {
+          setStatus('Choose whether this file contains fictional data or actual records.', true);
+          document.getElementById('csv-classification').focus();
+          return;
+        }
         loading = true;
+        fileInput.disabled = true;
         document.getElementById('load-csv').disabled = true;
         document.getElementById('restore-embedded').disabled = true;
         try {
           const rows = parseCsv(await file.text(), config.columns);
           const metadata = {
-            sampleData: document.getElementById('csv-fictional').checked,
+            sampleData: classification === 'fictional',
             source: {
               label: document.getElementById('csv-source').value.trim() || file.name,
               asOf: document.getElementById('csv-as-of').value,
@@ -339,6 +356,7 @@
           setStatus('File not loaded: ' + error.message, true);
         } finally {
           loading = false;
+          fileInput.disabled = false;
           document.getElementById('load-csv').disabled = false;
           document.getElementById('restore-embedded').disabled = false;
         }

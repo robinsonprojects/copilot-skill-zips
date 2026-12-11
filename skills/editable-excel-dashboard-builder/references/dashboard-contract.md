@@ -16,3 +16,7 @@ Selected cells must already contain values. Supply a values extract for source f
 To refresh using ordinary Excel, edit the Data table or append rows inside it, then recalculate in the intended Excel client. Rebuild the dashboard for new groups or dates and imported snapshots needing source review. The workbook is an editable snapshot with workbook-local formulas. Analyze pasted tables manually if file generation is unavailable. Keep underlying data, exclusions, and reconciliation available in that fallback.
 
 Input labels are written as literal strings even if they resemble formulas or links. All workbook formulas are generated from fixed local references. The script makes no changes to the original workbook or other files.
+
+## Rate mode
+
+The tabular rules above apply to sums. For rates supply an approved kpi-rate-v1 JSON from the checker with 1 to 24 groups. Confirm its origin separately. The builder checks totals, statuses and percentages but cannot establish authenticity. The chart compares known counts, including partial counts. The table calculates each available rate and the overall rate from counts. Group edits recalculate the existing population. A source review flag continues to suppress the rate until the source is checked again. Rebuild for membership changes. Test 2 of 3 plus 1 of 1 for 75% overall, and verify that 0 of 0 is unavailable while 0 of 10 is 0%.

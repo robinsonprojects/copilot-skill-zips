@@ -60,3 +60,7 @@ Use when the user asks for a report to upload through SharePoint **Site Pages â†
 The preview starts with eight requests and 18 estimated hours. Select **Operations** to see three requests and seven hours. Open **Request records** from **Contents** and switch between the two review tabs.
 
 Use a new destination for every output. If a filename is already taken, keep the existing file and retry with a new name.
+
+## Verify the audience before delivery
+
+Run the configuration check and inspect the embedded dataset names, counts and fields. For section reports the builder drops unused datasets, their filters and unused columns across all tabs. A table without a column list intentionally uses every declared column. Specify only the columns approved for display. For a summary-only audience, prepare approved aggregate rows before building. Do not supply individual records for summary calculations in a shared file. Filters, navigation and disabling export leave the underlying data readable. Review the final file including titles, free text, source notes and the embedded JSON for that audience. For any legacy layout, minimize the source before assembly.

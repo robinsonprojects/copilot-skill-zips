@@ -106,7 +106,7 @@ body{background:var(--page);color:var(--ink)}h1{max-width:1000px;font-size:clamp
 <label for="csv-file">CSV file (up to 2 MB)<input id="csv-file" type="file" accept=".csv,text/csv"></label>
 <label for="csv-source">Dataset label (optional)<input id="csv-source" type="text" maxlength="300" class="control-input" placeholder="Uses the file name if blank"></label>
 <label for="csv-as-of">Reporting date (optional)<input id="csv-as-of" type="date" class="control-input"></label></div>
-<div class="import-controls"><label style="display:flex;align-items:center;gap:10px;flex:auto;font-weight:400"><input id="csv-fictional" type="checkbox" checked> This replacement file contains fictional/demo data</label></div>
+<div class="import-controls"><label for="csv-classification">Data classification (required)<select class="control-input" id="csv-classification" required><option value="">Choose a classification</option><option value="fictional">Fictional or demo data</option><option value="actual">Actual records</option></select></label></div>
 <div class="import-controls"><button type="button" id="load-csv" class="primary-button">Load selected CSV</button><button type="button" id="restore-embedded" class="quiet-button">Restore embedded data</button></div>
 <p id="import-status" role="status" aria-live="polite">No replacement loaded. The embedded dataset is active.</p></section>
     <section id="metric-grid" class="metric-grid" aria-label="Metrics for matching records"></section>

@@ -43,7 +43,7 @@
     "assets/vendor/sdk-controls.js": "0b95d90a27d728faa83e54f2c8aa0f771081db0197ba2ce1a9a51134b49e453d",
     "assets/vendor/sdk-interactions.js": "fdd442e2149b29dda09c5fb4bcfab6cfc357b775dad5e4f5b010bfb25352f8df",
     "examples/demo-config.json": "1d71126d07db0f21468868c9c4cc724be3b1c1e6a19bfcc90e6bc176ae557864",
-    "scripts/assemble_dashboard.py": "42004f3ae75108aaa093d8600952410ef877a2cae28ecc5967c12dab809a1d57",
+    "scripts/assemble_dashboard.py": "e9be178b6e675c1383c7d5f688bf9c8a2f045fc660dc848100f1942e0f28eecb",
     "templates/dashboard.html": "1b03266f364257245a2539ddb5286c95105f5c4d5fb24104a76af911bf873a58"
   }
 }

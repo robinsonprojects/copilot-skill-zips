@@ -59,5 +59,5 @@
   }
   function ready() { document.getElementById('startup-message').hidden=true;document.getElementById('dashboard-app').hidden=false;document.documentElement.dataset.dashboardReady='true'; }
   function error(error) { const box=document.getElementById('startup-message');box.hidden=false;box.textContent='Dashboard could not start: '+error.message; console.error(error); }
-  globalThis.DashboardEnhancements={init,shell,metrics,ready,error};
+  globalThis.DashboardEnhancements={init,shell,metrics,ready,error,definitionList};
 })();

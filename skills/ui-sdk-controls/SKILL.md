@@ -80,3 +80,5 @@ The generated artifact records engine `ui-sdk`, runtime hashes, and package vers
 Return the downloadable file and a concise description of controls and verification limits. State that UI SDK is beta. Distinguish file generation from browser verification and tenant acceptance; never claim live AI operation or a data connection based on this package alone.
 
 Use a new destination for every output. If a filename is already taken, keep the existing file and retry with a new name.
+
+Reject repeated JSON keys in content and design files. Resolve conflicting values from the approved source before rebuilding.

@@ -25,3 +25,7 @@ Use for a requested export review or an approved-field extract. Ask which rows, 
 > Use Export Preflight on the bundled fictional outreach CSV. Use the bundled policy and return the scan report and HTML Dashboard Builder dataset.
 
 Expect two approved keys, team and count, two unexpected columns, one or more email-like matches in excluded data, and exactly two projected rows. The count values are 0 and 8. The report and dataset should contain no matched email values.
+
+## Full screening for Large Dataset Analyst
+
+For a large export or analysis handoff, use the streaming option from [the contract](references/input-format.md) with a confirmed nonempty field policy. Use a fresh .csv for the dataset. Review coverage separately from analysis and stop the handoff if screening failed. Use only the screened CSV and the matching report for the next step. Never fall back to an unscreened original when screening is required.

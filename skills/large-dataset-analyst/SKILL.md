@@ -24,3 +24,7 @@ Use for whole-table totals, counts, minimums, maximums, averages, grouped compar
 > Use Large Dataset Analyst on the bundled fictional CSV. Filter State to Active, group by Team, and sum Amount and Units. Return the reconciliation, explain the two excluded records, and attach the analysis workbook if available.
 
 Use [the small fictional input](examples/service-sample.csv). Expect nine input records after the header, five included, one filtered out, two excluded, and one blank. Amount totals 16 and Units totals 7. Look for three exact group names, including the literal label `=Team`.
+
+## Screened exports
+
+When screening is required, use Export Preflight in streaming mode first. Run this analyzer on its unchanged approved CSV with --screening-report screening.json and use the policy keys for the requested fields. Compare counts with the report. If verification fails, resolve the mismatch before proceeding. Report screening and analysis separately. For direct XLSX analysis all hidden and filtered rows are included. Confirm that scope or obtain the intended visible-only extract.
