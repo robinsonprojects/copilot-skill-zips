@@ -302,6 +302,12 @@
         config.subtitle = restoring ? original.subtitle : (metadata.sampleData ? 'Fictional CSV snapshot' : 'User-classified actual records');
         config.definitions = restoring ? original.definitions : [];
         config.appearance = restoring ? original.appearance : {...original.appearance, brandLabel: 'Local CSV'};
+        config.metrics = restoring ? original.metrics : original.metrics?.map(metric => {
+          if (metric.operation === 'count') return {...metric, label: 'Matching records'};
+          const column = original.columns.find(field => field.key === metric.key);
+          const operation = metric.operation === 'average' ? 'Average' : 'Total';
+          return {...metric, label: operation + ' · ' + column.label};
+        });
         config.rows = rows;
         config.source = metadata.source;
         config.sampleData = metadata.sampleData;

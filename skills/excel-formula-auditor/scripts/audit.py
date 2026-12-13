@@ -15,7 +15,7 @@ from xlsxwriter import Workbook
 
 COLUMN_RANGE = re.compile(r"[A-Z]{1,3}[1-9][0-9]{0,6}(?::[A-Z]{1,3}[1-9][0-9]{0,6})?", re.I)
 DIRECT_CELL = re.compile(r"\$?[A-Z]{1,3}\$?[1-9][0-9]{0,6}", re.I)
-def protected_division(items, position):
+def protected_division(items, position, divisor):
     # Only recognize narrow guards around this exact operation. IFNA does not catch division errors.
     values = [item.value.upper() for item in items]
     stack = []
@@ -32,7 +32,7 @@ def protected_division(items, position):
         if values[start] != "IF(" or values[start+4:start+5] != [","]:
             continue
         a, op, b = values[start+1:start+4]
-        ref = values[position+1].replace("$", "")
+        ref = divisor.value.upper().replace("$", "")
         matched = ((a.replace("$", "") == ref and b == "0")
                    or (b.replace("$", "") == ref and a == "0"))
         if matched and ((op == "=" and arg == 2) or (op == "<>" and arg == 1)):
@@ -79,11 +79,32 @@ def shape(formula, origin, anchor):
     return tuple((item.type, item.subtype, item.value) for item in Tokenizer(translated).items), translated
 
 
+def direct_divisor(items, start):
+    index, parentheses = start, 0
+    while index < len(items):
+        token = items[index]
+        if token.type == "PAREN" and token.subtype == "OPEN":
+            parentheses += 1
+        elif token.type != "OPERATOR-PREFIX" or token.value not in {"+", "-"}:
+            break
+        index += 1
+    if index == len(items) or items[index].type != "OPERAND":
+        return None
+    end = index + 1 + parentheses
+    closing = items[index + 1:end]
+    if len(closing) != parentheses or any(t.type != "PAREN" or t.subtype != "CLOSE" for t in closing):
+        return None
+    if end < len(items) and items[end].value == "^":
+        return None
+    return items[index]
+
+
 def review_divisor(items, data, sheet):
-    for position, (op, divisor) in enumerate(zip(items, items[1:])):
-        if op.type != "OPERATOR-INFIX" or op.value != "/" or divisor.type != "OPERAND":
+    for position, op in enumerate(items):
+        if op.type != "OPERATOR-INFIX" or op.value != "/":
             continue
-        if protected_division(items, position):
+        divisor = direct_divisor(items, position + 1)
+        if divisor is None or protected_division(items, position, divisor):
             continue
         if divisor.subtype == "NUMBER" and float(divisor.value) == 0:
             return "The formula divides by literal zero. Decide what the calculation should return for that case."
