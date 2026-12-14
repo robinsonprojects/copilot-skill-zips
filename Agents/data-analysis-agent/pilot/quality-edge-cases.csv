@@ -1,0 +1,9 @@
+event_id,site_code,completed_units,eligible_units
+E01,001,2,2
+E01,001,2,2
+E02,001,0,4
+E03,002,,3
+E04,002,Suppressed,5
+E05,003,6,4
+E06,003,0,0
+E07,004,unavailable,3

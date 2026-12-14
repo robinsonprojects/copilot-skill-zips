@@ -1,0 +1,7 @@
+month,service_group,completed_units,eligible_units
+2026-01,Group A,80,100
+2026-01,Group B,9,10
+2026-02,Group A,90,100
+2026-02,Group B,5,10
+2026-03,Group A,0,0
+2026-03,Group B,0,10
