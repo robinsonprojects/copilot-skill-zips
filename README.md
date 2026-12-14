@@ -53,6 +53,7 @@ You can publish a standalone HTML dashboard as a SharePoint page. On a site that
 
 | Skill | Use it for | Files | Package |
 | --- | --- | --- | --- |
+| Adaptive Knowledge Retrieval | Find a fact, follow a procedure or compare SharePoint guidance. Keep citations and flag exceptions, conflicting sources and gaps. | [Browse files](skills/adaptive-knowledge-retrieval/) | [Download ZIP](skills/adaptive-knowledge-retrieval/adaptive-knowledge-retrieval.zip?raw=true) |
 | Infographic Content Checker | Check a graphic or proof against supplied sources and return exact corrections and unresolved items. | [Browse files](skills/infographic-content-checker/) | [Download ZIP](skills/infographic-content-checker/infographic-content-checker.zip?raw=true) |
 | Ontology HTML Dashboard | An interactive relationship, evidence, workflow, or geographic map from supplied records. | [Browse files](skills/ontology-html-dashboard/) | [Download ZIP](skills/ontology-html-dashboard/ontology-html-dashboard.zip?raw=true) |
 | Ontology Work | Building evidence-backed glossaries and mapping relationships from approved sources. Can prepare records for the HTML map. | [Browse files](skills/ontology-work/) | [Download ZIP](skills/ontology-work/ontology-work.zip?raw=true) |
