@@ -1,0 +1,9 @@
+{
+  "name": "Workplace services",
+  "theme": "indigo",
+  "pages": [
+    {"file":"Home.html","label":"Home","parent":null,"purpose":"Choose an office or equipment task.","source":"https://example.org/SitePages/Start.aspx"},
+    {"file":"Office.html","label":"At the office","parent":"Home.html","purpose":"Prepare for a visit or meeting.","source":"https://example.org/SitePages/Rooms.aspx"},
+    {"file":"Equipment.html","label":"Equipment","parent":"Home.html","purpose":"Borrow, report or return a device.","source":"https://example.org/SitePages/Devices.aspx"}
+  ]
+}

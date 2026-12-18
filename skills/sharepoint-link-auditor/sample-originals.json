@@ -1,0 +1,122 @@
+{
+  "Home.html": {
+    "version": 1,
+    "files": [
+      {
+        "source": "source.csv",
+        "detected": 4
+      }
+    ],
+    "counts": {
+      "occurrences": 4,
+      "candidate_occurrences": 4,
+      "unique_https": 2,
+      "duplicate_occurrences": 2,
+      "held": 0
+    },
+    "notes": [],
+    "links": [
+      {
+        "id": 1,
+        "label": "At the office",
+        "url": "https://example.org/SitePages/Rooms.aspx",
+        "section": "Home",
+        "location": "source.csv row 2",
+        "state": "candidate",
+        "file": "Rooms.aspx"
+      },
+      {
+        "id": 2,
+        "label": "Visitor information",
+        "url": "https://example.org/SitePages/Rooms.aspx",
+        "section": "Home",
+        "location": "source.csv row 3",
+        "state": "candidate",
+        "file": "Rooms.aspx"
+      },
+      {
+        "id": 3,
+        "label": "Equipment",
+        "url": "https://example.org/SitePages/Devices.aspx",
+        "section": "Home",
+        "location": "source.csv row 4",
+        "state": "candidate",
+        "file": "Devices.aspx"
+      },
+      {
+        "id": 4,
+        "label": "Support instructions",
+        "url": "https://example.org/SitePages/Devices.aspx",
+        "section": "Home",
+        "location": "source.csv row 5",
+        "state": "candidate",
+        "file": "Devices.aspx"
+      }
+    ]
+  },
+  "Office.html": {
+    "version": 1,
+    "files": [
+      {
+        "source": "source.csv",
+        "detected": 2
+      }
+    ],
+    "counts": {
+      "occurrences": 2,
+      "candidate_occurrences": 2,
+      "unique_https": 2,
+      "duplicate_occurrences": 0,
+      "held": 0
+    },
+    "notes": [],
+    "links": [
+      {
+        "id": 1,
+        "label": "Room guide",
+        "url": "https://example.org/docs/rooms.pdf?edition=3&lang=en#setup",
+        "section": "Office",
+        "location": "source.csv row 2",
+        "state": "candidate",
+        "file": "rooms.pdf"
+      },
+      {
+        "id": 2,
+        "label": "Equipment",
+        "url": "https://example.org/SitePages/Devices.aspx",
+        "section": "Office",
+        "location": "source.csv row 3",
+        "state": "candidate",
+        "file": "Devices.aspx"
+      }
+    ]
+  },
+  "Equipment.html": {
+    "version": 1,
+    "files": [
+      {
+        "source": "source.csv",
+        "detected": 1
+      }
+    ],
+    "counts": {
+      "occurrences": 1,
+      "candidate_occurrences": 1,
+      "unique_https": 1,
+      "duplicate_occurrences": 0,
+      "held": 0
+    },
+    "notes": [],
+    "links": [
+      {
+        "id": 1,
+        "label": "At the office",
+        "url": "https://example.org/SitePages/Rooms.aspx",
+        "section": "Equipment",
+        "location": "source.csv row 2",
+        "state": "candidate",
+        "file": "Rooms.aspx"
+      }
+    ]
+  }
+}
