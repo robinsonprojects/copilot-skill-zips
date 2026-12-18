@@ -4,6 +4,8 @@ Turn approved page content and links into a single HTML page, a linked site or a
 
 **[Download the complete v4 setup kit](sharepoint-page-builder.zip?raw=true)**
 
+[Download the v4 Prompt Guide (Word)](../../docs/SharePoint%20Page%20Builder%20v4%20-%20Prompt%20Guide.docx?raw=true) for 37 prompts you can copy to build a site or change its layout, buttons, cards and search. The glossary explains 29 terms with examples.
+
 ## Set up the agent
 
 1. Extract the download once and open **Start Here.html**. Leave the eight files in **Skills** zipped.

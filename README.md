@@ -14,6 +14,8 @@ Browse the instructions, examples, and supporting files for each Microsoft 365 C
 
 [Download the Skill Index (Word)](docs/Copilot%20Skill%20Index.docx?raw=true) to find a skill by name and see when to use it.
 
+[Download the SharePoint Page Builder v4 Prompt Guide (Word)](docs/SharePoint%20Page%20Builder%20v4%20-%20Prompt%20Guide.docx?raw=true) for 37 prompts and a glossary of 29 terms for editing pages, cards, buttons and search.
+
 [Browse ready-to-set-up agents](Agents/)
 
 [Jump to the skill catalog](#html-and-ui)
