@@ -10,7 +10,9 @@ Browse the instructions, examples, and supporting files for each Microsoft 365 C
   <img src="docs/screenshots/make-copilot-work-for-you.png" alt="Make Copilot Work for You homepage with search, quick links, and lesson cards." width="640">
 </a>
 
-[Download the Word agent index](docs/Copilot%20Agent%20Index%20and%20Recommendations.docx?raw=true)
+[Download Agent Recommendations (Word)](docs/Copilot%20Agent%20Index%20and%20Recommendations.docx?raw=true) to see which skills to combine for a task.
+
+[Download the Skill Index (Word)](docs/Copilot%20Skill%20Index.docx?raw=true) to look up a ZIP by name, purpose or location.
 
 [Browse ready-to-set-up agents](Agents/)
 
