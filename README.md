@@ -12,7 +12,7 @@ Browse the instructions, examples, and supporting files for each Microsoft 365 C
 
 [Download Agent Recommendations (Word)](docs/Copilot%20Agent%20Index%20and%20Recommendations.docx?raw=true) to see which skills to combine for a task.
 
-[Download the Skill Index (Word)](docs/Copilot%20Skill%20Index.docx?raw=true) to look up a ZIP by name, purpose or location.
+[Download the Skill Index (Word)](docs/Copilot%20Skill%20Index.docx?raw=true) to find a skill by name and see when to use it.
 
 [Browse ready-to-set-up agents](Agents/)
 
