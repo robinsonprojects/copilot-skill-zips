@@ -1,0 +1,7 @@
+ID,Region,Status,Desk,Amount
+A1,East,Open,Central desk,100
+A2,East,Closed,Central desk annex,0
+A3,East,Open,Evening reception,
+A4,West,Open,Returns,-25
+A5,West,Closed,Regional coordination and administrative services for community events and equipment reservations,50
+A6,North,Closed,North reception,1000
