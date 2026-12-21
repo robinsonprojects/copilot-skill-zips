@@ -1,35 +1,302 @@
 {
   "Home.html": {
-    "title":"Workplace","accent":"essentials",
-    "intro":"Plan an office visit, find a loaner or get help with your equipment.",
-    "shortcuts":["Welcome a visitor","Get device support"],
-    "note":"Fictional training site. Use local procedures for real requests.",
-    "groups":[{"name":"How can we help?","cards":[
-      {"icon":"building","title":"Plan a day on site","summary":"Find a meeting space and check what to bring to reception.","links":[{"label":"At the office","url":"https://example.org/SitePages/Rooms.aspx"}]},
-      {"icon":"people","title":"Welcome a visitor","summary":"Arrange check-in for a guest before they arrive.","body":["Confirm the arrival time with your guest. Check the reception instructions before sending directions."],"links":[{"label":"Visitor information","page":"Office.html"}]},
-      {"icon":"laptop","title":"Borrow a laptop","summary":"Arrange a loaner for travel or a repair.","links":[{"label":"Equipment","url":"https://example.org/SitePages/Devices.aspx"}]},
-      {"icon":"tools","title":"Get device support","summary":"Collect the details you need to report a problem.","body":["Have the device label and location ready."],"links":[{"label":"Support instructions","page":"Equipment.html"}]}
-    ]}]
+    "title": "Workplace",
+    "accent": "essentials",
+    "intro": "Plan an office visit, find a loaner or get help with your equipment.",
+    "shortcuts": [
+      "Welcome a visitor",
+      "Get device support"
+    ],
+    "note": "Fictional training site. Use local procedures for real requests.",
+    "groups": [
+      {
+        "name": "How can we help?",
+        "cards": [
+          {
+            "icon": "building",
+            "title": "Plan a day on site",
+            "summary": "Find a meeting space and check what to bring to reception.",
+            "links": [
+              {
+                "label": "At the office",
+                "url": "https://example.org/SitePages/Rooms.aspx"
+              }
+            ],
+            "id": "plan-a-day-on-site",
+            "tags": {
+              "Topic": "Office",
+              "Format": "Resource"
+            }
+          },
+          {
+            "icon": "people",
+            "title": "Welcome a visitor",
+            "summary": "Arrange check-in for a guest before they arrive.",
+            "body": [
+              "Confirm the arrival time with your guest. Check the reception instructions before sending directions."
+            ],
+            "links": [
+              {
+                "label": "Visitor information",
+                "page": "Office.html"
+              }
+            ],
+            "id": "welcome-a-visitor",
+            "tags": {
+              "Topic": "Office",
+              "Format": "Resource"
+            },
+            "status": "Updated",
+            "copy": "Please meet your host at reception on level 2."
+          },
+          {
+            "icon": "laptop",
+            "title": "Borrow a laptop",
+            "summary": "Arrange a loaner for travel or a repair.",
+            "links": [
+              {
+                "label": "Equipment",
+                "url": "https://example.org/SitePages/Devices.aspx"
+              }
+            ],
+            "id": "borrow-a-laptop",
+            "tags": {
+              "Topic": "Equipment",
+              "Format": "Resource"
+            }
+          },
+          {
+            "icon": "tools",
+            "title": "Get device support",
+            "summary": "Collect the details you need to report a problem.",
+            "body": [
+              "Have the device label and location ready."
+            ],
+            "links": [
+              {
+                "label": "Support instructions",
+                "page": "Equipment.html"
+              }
+            ],
+            "id": "get-device-support",
+            "tags": {
+              "Topic": "Equipment",
+              "Format": "Resource"
+            },
+            "guide": {
+              "ask": "Is the device on loan?",
+              "choices": [
+                [
+                  "Yes",
+                  {
+                    "ask": "Do you need to return it?",
+                    "choices": [
+                      [
+                        "Yes",
+                        "Open Equipment and choose Return equipment."
+                      ],
+                      [
+                        "No",
+                        "Choose Report a problem and include the device label."
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  "No",
+                  "Open Equipment and choose Report a problem."
+                ]
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "ui": {
+      "share": true,
+      "views": true,
+      "filters": true,
+      "lift": true,
+      "banner": "Office update  •  Visitor check-in has moved to the reception desk on level 2."
+    },
+    "appearance": {
+      "header": "gradient",
+      "primary": "#15559B",
+      "secondary": "#007667",
+      "titleSize": 54,
+      "headerPadding": 30,
+      "columns": 4
+    }
   },
   "Office.html": {
-    "title":"At the","accent":"office",
-    "intro":"Get the room, visitor pass and equipment ready before your meeting.",
-    "note":"Fictional training site. The example guide address is for link testing only.",
-    "hosts":["example.org"],
-    "groups":[{"name":"Before you arrive","cards":[
-      {"icon":"calendar","title":"Book a room","summary":"Check capacity, accessibility and available equipment.","steps":["Choose a room that fits the group.","Check for a confirmation before announcing the location."],"links":[{"label":"Room guide","url":"https://example.org/docs/rooms.pdf?edition=3&lang=en#setup"}]},
-      {"icon":"key","title":"Register a guest","summary":"Coordinate arrival and pickup with reception.","steps":["Send the visitor name, host and arrival time to reception using the visitor form.","Meet the guest at the front desk. Return the visitor badge when you leave."]},
-      {"icon":"laptop","title":"Set up the room","summary":"Check the display and arrange a laptop if needed.","links":[{"label":"Equipment","url":"https://example.org/SitePages/Devices.aspx"}]}
-    ]}]
+    "title": "At the",
+    "accent": "office",
+    "intro": "Get the room, visitor pass and equipment ready before your meeting.",
+    "note": "Fictional training site. The example guide address is for link testing only.",
+    "hosts": [
+      "example.org"
+    ],
+    "groups": [
+      {
+        "name": "Before you arrive",
+        "cards": [
+          {
+            "icon": "calendar",
+            "title": "Book a room",
+            "summary": "Check capacity, accessibility and available equipment.",
+            "steps": [
+              "Choose a room that fits the group.",
+              "Check for a confirmation before announcing the location."
+            ],
+            "links": [
+              {
+                "label": "Room guide",
+                "url": "https://example.org/docs/rooms.pdf?edition=3&lang=en#setup"
+              }
+            ],
+            "id": "book-a-room",
+            "tags": {
+              "Topic": "Office",
+              "Format": "Steps"
+            },
+            "stepsMode": "wizard"
+          },
+          {
+            "icon": "key",
+            "title": "Register a guest",
+            "summary": "Coordinate arrival and pickup with reception.",
+            "steps": [
+              "Send the visitor name, host and arrival time to reception using the visitor form.",
+              "Meet the guest at the front desk. Return the visitor badge when you leave."
+            ],
+            "id": "register-a-guest",
+            "tags": {
+              "Topic": "Office",
+              "Format": "Steps"
+            },
+            "stepsMode": "checklist"
+          },
+          {
+            "icon": "laptop",
+            "title": "Set up the room",
+            "summary": "Check the display and arrange a laptop if needed.",
+            "links": [
+              {
+                "label": "Equipment",
+                "url": "https://example.org/SitePages/Devices.aspx"
+              }
+            ],
+            "id": "set-up-the-room",
+            "tags": {
+              "Topic": "Equipment",
+              "Format": "Resource"
+            },
+            "tabs": [
+              [
+                "Before",
+                "Check the display and cable."
+              ],
+              [
+                "After",
+                "Return borrowed equipment."
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "ui": {
+      "share": true,
+      "reading": true,
+      "dark": true
+    }
   },
   "Equipment.html": {
-    "title":"Equipment","accent":"and support",
-    "intro":"Borrow a device, get help or return a loaner.",
-    "note":"Fictional training site. Use local procedures for real requests.",
-    "groups":[{"name":"Device services","cards":[
-      {"icon":"laptop","title":"Request a loaner","summary":"Tell the equipment desk when you need the device.","steps":["Provide pickup and return dates.","Wait for confirmation before traveling."]},
-      {"icon":"tools","title":"Report a problem","summary":"Describe the issue and its impact on your work.","body":["Include your location, device label and when the problem began. Keep the ticket number for follow-up."]},
-      {"icon":"check","title":"Return equipment","summary":"Check accessories and arrange an office visit.","body":["Bring the laptop, charger and all loaned accessories. Check the device label against your receipt."],"links":[{"label":"At the office","url":"https://example.org/SitePages/Rooms.aspx"}]}
-    ]}]
+    "title": "Equipment",
+    "accent": "and support",
+    "intro": "Borrow a device, get help or return a loaner.",
+    "note": "Fictional training site. Use local procedures for real requests.",
+    "groups": [
+      {
+        "name": "Device services",
+        "cards": [
+          {
+            "icon": "laptop",
+            "title": "Request a loaner",
+            "summary": "Tell the equipment desk when you need the device.",
+            "steps": [
+              "Provide pickup and return dates.",
+              "Wait for confirmation before traveling."
+            ],
+            "id": "request-a-loaner",
+            "tags": {
+              "Topic": "Equipment",
+              "Format": "Steps"
+            },
+            "tip": "A loaner is a device you borrow for a limited time."
+          },
+          {
+            "icon": "tools",
+            "title": "Report a problem",
+            "summary": "Describe the issue and its impact on your work.",
+            "body": [
+              "Include your location, device label and when the problem began. Keep the ticket number for follow-up."
+            ],
+            "id": "report-a-problem",
+            "tags": {
+              "Topic": "Equipment",
+              "Format": "Resource"
+            }
+          },
+          {
+            "icon": "check",
+            "title": "Return equipment",
+            "summary": "Check accessories and arrange an office visit.",
+            "body": [
+              "Bring the laptop, charger and all loaned accessories. Check the device label against your receipt."
+            ],
+            "links": [
+              {
+                "label": "At the office",
+                "url": "https://example.org/SitePages/Rooms.aspx"
+              }
+            ],
+            "id": "return-equipment",
+            "tags": {
+              "Topic": "Equipment",
+              "Format": "Resource"
+            }
+          }
+        ]
+      }
+    ],
+    "ui": {
+      "share": true,
+      "panels": [
+        {
+          "title": "Equipment on loan",
+          "type": "bars",
+          "source": "Fictional example as of 1 May. Counts are a snapshot.",
+          "columns": [
+            "Item",
+            "On loan"
+          ],
+          "rows": [
+            [
+              "Laptop",
+              14
+            ],
+            [
+              "Charger",
+              6
+            ],
+            [
+              "Headset",
+              9
+            ]
+          ]
+        }
+      ]
+    }
   }
 }

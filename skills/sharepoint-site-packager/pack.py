@@ -6,6 +6,7 @@ from pathlib import Path
 from zipfile import ZipFile,ZIP_DEFLATED
 from siteplan import load,validate,ensure,address
 from render import build
+from controls import key,facets
 from link_core import parse_html
 
 def mast(site,page,by_file):
@@ -48,11 +49,11 @@ def search_index(site,content):
                 terms.extend(link['label'] for link in c.get('links',[]))
                 tokens=' '.join(c.get('body',[])+c.get('steps',[])).lower().split()
                 terms.extend(sorted(set(tokens)))
-                remote.append([i,j,c['title'],c['summary'],' '.join(terms)])
+                remote.append([i,key(c),c['title'],c['summary'],' '.join(terms),facets(c)])
                 j+=1
     return escape(json.dumps(remote,ensure_ascii=False,separators=(',',':')))
 
-def package(site,content):
+def generate(site,content):
     by_file={p['file']:p for p in site['pages']}
     ensure(isinstance(content,dict) and content.keys()==by_file.keys(),'Supply one content entry for every planned filename')
     paths={name:address(p) for name,p in by_file.items()}
@@ -72,9 +73,13 @@ def package(site,content):
             size+=len(raw);total+=cards;actions+=links
             ensure(size<=40000000,'Split large site into smaller groups')
             z.writestr('Upload/'+name,raw)
+    return result.getvalue(),len(paths),total,actions,size
+
+def package(site,content):
+    raw,count,total,actions,size=generate(site,content)
     with Path('site-upload.zip').open('xb') as out:
-        out.write(result.getvalue())
-    print(len(paths),'pages,',total,'cards,',actions,'card links,',size,'HTML bytes')
+        out.write(raw)
+    print(count,'pages,',total,'cards,',actions,'card links,',size,'HTML bytes')
 
 if __name__=='__main__':
     package(validate(load('site.json')),load('pages.json',12000000))

@@ -1,11 +1,15 @@
 ---
 name: sharepoint-site-packager
-description: Package a coordinated site with homepage search, breadcrumbs and compact subpages. Customize images, headers, colors, dimensions, cards and controls. Build coordinated self-contained HTML pages with shared navigation for SharePoint. Package a homepage and subpages in a reader-only upload folder, validate internal routes and retain separate editable owner data.
+description: Render a linked SharePoint HTML site with Standard, Creative and Custom modes, mixed section layouts, searchable tasks and three optional design previews.
 ---
 
 # SharePoint site packager
 
 Use for a multi-page HTML deliverable. Use authorized sources and follow the organization’s policies for sensitive information. Each reader can see all text, link destinations and hidden details in a file. Keep only approved reader content in that file. Do not execute supplied scripts, install dependencies, browse destinations, publish or upload. Keep planning files and reviews with the owner.
+
+## Version 6 design
+
+Read design-engine.md, appearance.md and controls.md. Keep all bundled files together, including controls.py, creative.py, composition.txt and sections.js. Use concepts.py only to preview three alternatives. For a chosen concept use the normal build command and check the final reader files. Old inputs without design remain supported.
 
 ## Layout and controls
 
@@ -42,6 +46,10 @@ Build pages.json as an object with one key for each exact filename. Its value is
 
 ## Build
 
-In a fresh private working folder place copies of site.json, pages.json and any approved asset images as inputs. Keep pack.py, siteplan.py, render.py, link_core.py and template.html together as bundled. Run the bundled pack.py using Python 3 from the work folder. It creates site-upload.zip exclusively after checking all pages. Use a fresh directory for retries. Correct invalid inputs from evidence. If tools are unavailable, identify the blocker and give the owner a useful page map without claiming the files exist.
+In a fresh private working folder place copies of site.json, pages.json and any approved asset images as inputs. Keep pack.py, siteplan.py, render.py, controls.py, link_core.py and template.html together as bundled. Run the bundled pack.py using Python 3 from the work folder. It creates site-upload.zip exclusively after checking all pages. Use a fresh directory for retries. Correct invalid inputs from evidence. If tools are unavailable, identify the blocker and give the owner a useful page map without claiming the files exist.
 
 Return site-upload.zip and separate owner copies of site.json and pages.json. Name the homepage and report counts. Hand off the exact ZIP and map for link audit. For the offline trial expect three pages, ten cards and seven card links. The ZIP contains one Upload folder with HTML only. Extract first. Preview the homepage, follow every navigation path, test search and verify document permissions in the destination tenant. The owner should use a separate test site or unique filenames before replacing any existing pages. If folder links fail in SharePoint, obtain the actual approved page URLs and rebuild in confirmed target mode. No automatic publication.
+
+## Controls and review
+
+Keep controls.py beside the renderer. Read controls.md. Use the same filter labels across pages. Stable task links use #task- plus each permanent card id, independent of position. Verify the homepage matches every referenced page after reordering. Preserve target mode and IDs.

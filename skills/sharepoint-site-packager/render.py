@@ -1,6 +1,8 @@
 """Site edition of the card renderer. Same page structure with validated internal links."""
 from link_core import classify
 import html
+from controls import controls,extra
+from creative import design,section,finish
 import re
 from pathlib import Path
 from urllib.parse import urlsplit, unquote
@@ -134,7 +136,7 @@ def appearance(tpl,opts,theme):
     if head=='solid' or 'headerColor' in opts:
         color=get('headerColor',get('primary','#183352'))
         rule('header{background:'+color+'}')
-        rule('header h1,header h1 span,header p{background:none;color:'+('#fff' if lightness(color)<.18 else '#090d14')+'}')
+        rule('header h1,header h1 span,header p,body[data-mode] header .eyebrow{background:none;color:'+('#fff' if lightness(color)<.18 else '#090d14')+'}')
     if head in ('photo','solid') or 'headerColor' in opts:
         rule('header :focus-visible,header .search:focus-within{outline:3px solid white;box-shadow:0 0 0 7px #121c31}')
     if head=='waves' and 'headerColor' in opts:
@@ -217,7 +219,7 @@ for(const t of all('[data-open]')){
  t.onclick=()=>{
   const close=box===expanded&&t.classList.contains('card');fold();
   if(close)return;
-  if(!t.classList.contains('card')){query.value='';show('all')}
+  if(!t.classList.contains('card')){clearFacets();query.value='';show('all')}
   reveal(box);expanded=box;box.classList.add('expanded');const card=box.previousElementSibling;
   card.setAttribute('aria-expanded','true');card.focus({preventScroll:true});card.parentElement.scrollIntoView({block:'nearest'})
  };
@@ -263,7 +265,8 @@ def kind(link):
 
 
 def build(data, destinations, routes, banner, theme, default_role='standard', catalog=''):
-    keys(data,'title intro groups','accent shortcuts hosts note appearance layoutRole')
+    keys(data,'title intro groups','accent shortcuts hosts note appearance layoutRole ui address design')
+    data,plan=design(data,default_role,True)
     role,opts=prepared(data,default_role)
     hosts={hostname(h) for h in items(data.get('hosts',[]),50)}
     title=string(data['title'],80)
@@ -271,14 +274,14 @@ def build(data, destinations, routes, banner, theme, default_role='standard', ca
     header=title+(' <span>'+accent+'</span>' if accent else '')
     nav=[]; sections=[]; lookup={}; seen=set(); links=0; photo_size=0
     for g, group in enumerate(items(data['groups'],12,1)):
-        keys(group,'name cards')
+        keys(group,'name cards','composition')
         name=string(group['name'],55)
         require(name.casefold() not in seen and name.casefold()!='all topics','Use distinct group names')
         seen.add(name.casefold())
         nav.append(f'<button data-group="{g}" aria-pressed="false">{name}</button>')
         cards=[]
         for card in items(group['cards'],24,1):
-            keys(card,'title summary icon','body steps links image aliases')
+            keys(card,'title summary icon','body steps links image aliases id tags featured status stepsMode tip copy guide tabs gallery')
             label=string(card['title'],85)
             summary=string(card['summary'],230)
             icon=icons.get(card['icon']) if isinstance(card['icon'],str) else None
@@ -305,20 +308,22 @@ def build(data, destinations, routes, banner, theme, default_role='standard', ca
                 if mark=='↗' and opts.get('badges',True):
                     actions[-1]=actions[-1].replace('<a href=',f'<a data-kind="{kind(link)}" href=',1)
                 links+=1
-            require(paragraphs or steps or actions,'Card needs useful detail or a destination')
+            meta,stamp,additional=extra(card,picture)
+            require(paragraphs or steps or actions or additional,'Card needs useful detail or a destination')
             number=len(lookup)
             lookup[label.casefold()]=(number,label)
-            detail=paragraphs+('<ol>'+steps+'</ol>' if steps else '')+''.join(actions)
+            detail=paragraphs+('<ol>'+steps+'</ol>' if steps else '')+additional+''.join(actions)
             aliases=' '.join(string(term,60) for term in items(card.get('aliases',[]),12))
             alias_attr=f' data-aliases="{aliases}"' if aliases else ''
             photo=picture(card['image'],'card-art') if 'image' in card else ''
-            photo_size+=len(photo)
+            photo_size+=len(photo)+len(additional)
             require(photo_size<10000000,'Use smaller images or split the page')
-            cards.append(f'''<li class="tile"><button class="card"{alias_attr} data-open="{number}" aria-haspopup="dialog">
+            cards.append(f'''<li class="tile" {meta}><button class="card"{alias_attr} data-open="{number}" aria-haspopup="dialog">
 {photo}<span class="sign" aria-hidden="true">{icon}<span>→</span></span>
-<strong>{label}</strong><span class="summary">{summary}</span></button>
+<strong>{label}</strong><span class="summary">{summary} {stamp}</span></button>
 <div class="detail" id="item{number}">{detail}</div></li>''')
-        sections.append(f'<section data-id="{g}"><h2>{name}</h2><ul>{"".join(cards)}</ul></section>')
+        sections.append(section(group,g,name,cards,plan,picture))
+        require(sum(map(len,sections))<10000000,'Split large sections across pages')
     shortcuts=[]
     for x in items(data.get('shortcuts',[]),4):
         k=string(x,85).casefold()
@@ -330,6 +335,9 @@ def build(data, destinations, routes, banner, theme, default_role='standard', ca
     template=Path(__file__).with_name('template.html').read_text(encoding='utf-8')
     template=appearance(template,opts,theme)
     flags=f'data-role="{role}" data-expand="{int(opts.get("expandable",False))}" data-suggest="{int(opts.get("suggestions",True))}" data-search="{int(opts.get("search",True))}"'
+    if 'address' in data:
+        require('?' not in data['address'] and '#' not in data['address'],'Use a canonical page URL')
+        flags+=' data-address="'+destination(data['address'],hosts)+'"'
     template=template.replace('<main>',f'<main {flags}>',1)
     if catalog and opts.get('siteSearch',True) and opts.get('search',True):
         template=template.replace('Search this page','Search all pages')
@@ -337,8 +345,9 @@ def build(data, destinations, routes, banner, theme, default_role='standard', ca
     if photo_size:
         style='.card:has(.card-art){display:flex;flex-direction:column}.card-art{display:block;object-fit:cover;width:100%;aspect-ratio:2/1;border-radius:6px;margin-bottom:12px}.card-art+.sign{display:none}.card:has(.card-art) strong{padding-right:0}'
         template=template.replace('</style>',style+'</style>',1)
+    template=finish(template,plan)
     waves=''.join(f'<path d="M-20 {25+5*i} C200 {45+5*i} 210 {275-4*i} 480 {180-2*i} S850 {50+3*i} 1000 {137+i} S1220 {305-7*i} 1460 {58+5*i}"/>' for i in range(34))
-    parts=dict(catalog=catalog,banner=banner,theme=theme,title=(title+' '+accent).strip(),heading=header,intro=string(data['intro'],220),
+    parts=dict(controls=controls(data),catalog=catalog,banner=banner,theme=theme,title=(title+' '+accent).strip(),heading=header,intro=string(data['intro'],220),
                waves=waves,shortcuts=''.join(shortcuts),nav=''.join(nav) if len(nav)>1 else '',
                sections=''.join(sections),note=string(data['note'],300) if 'note' in data else '')
     output=re.sub(r'@@([a-z]+)@@', lambda m:parts[m[1]], template).encode('utf-8')

@@ -7,6 +7,10 @@ description: Choose a layout by reader task for each SharePoint page. Map source
 
 Give the page owner a useful draft in the same turn. Use the current page or supplied files, text, links and screenshots. Keep two things separate throughout the work. The review belongs to the owner. Only approved reader content belongs on the new page.
 
+## Version 6 design
+
+Use design-engine.md for section decisions. Preserve approved order unless requested. Choose a different composition for each task where useful. Combine a feature with rows or a split introduction with numbered steps. Keep directory headings compact. Native planning should identify which effects require HTML.
+
 ## Inspect the source
 
 1. Identify who uses the page and what they come to do. Infer obvious tasks from the material. Ask one focused question only if an unknown changes what readers are allowed to see or do. If no material is accessible, ask for pasted headings, link labels with destinations and essential instructions. Offer a blank outline while waiting.
@@ -50,3 +54,7 @@ In all modes provide a compact owner map with source ID, old label and location,
 ## Trial
 
 Use this fictional list in a plan-only request. A. Room booking at https://example.org/rooms. B. Reserve a room at the same address for the same staff. C. A screenshot of a catering button with no URL. D. A live room calendar. Expect four mapped occurrences, A kept, B merged with A, C held, D retained as a native calendar requirement or held for HTML. No invented link or calendar data.
+
+## Controls and review
+
+Read guided-experiences.md for ordered procedures, troubleshooting and practice. First classify each task as lookup, action, instruction, decision or comparison. Reserve prominent search for high-volume lookup. Keep key warnings visible. Map each question to an authorized answer. Offer one recommended component per task and record exceptions.

@@ -1,11 +1,15 @@
 ---
 name: sharepoint-card-builder
-description: Build ranked live search results with topic filters. Customize images, headers, colors, dimensions, cards and controls. Generate or revise a downloadable single HTML page for SharePoint from approved content. Use for a searchable directory with task cards, search, shortcuts, category filters and detail views, including when the user supplies an existing page or a topic list.
+description: Render one SharePoint HTML page with Standard, Creative and Custom modes, mixed section layouts, searchable tasks and three optional design previews.
 ---
 
 # Build a SharePoint card page
 
 Produce the actual file when file tools are available. Work from approved reader copy, a page plan or supplied material. The user can speak normally. Do the formatting and JSON work yourself.
+
+## Version 6 design
+
+Read design-engine.md, appearance.md and controls.md. Keep all bundled files together, including controls.py, creative.py, composition.txt and sections.js. Use concepts.py only to preview three alternatives. For a chosen concept use the normal build command and check the final reader files. Old inputs without design remain supported.
 
 ## Layout and controls
 
@@ -27,7 +31,7 @@ Use the latest accepted version. Keep the original and make changes in a new cop
 
 Use approved sources and follow the organization’s policies for sensitive information. Include only content cleared for everyone who can read this export. All card details and URLs are in the file, including filtered items. Keep owner notes, private source metadata, signed URLs, authentication secrets, restricted material and unsupported live widgets out of it. Do not send content to outside services. Do not upload, publish or change permissions.
 
-Use sample.json as a format example. Use the sample only for the fictional Workplace essentials trial. Write UTF-8 page.json in a fresh writable working directory. Keep render.py and template.html together as supplied. Use plain text without markup or line breaks in strings. Preserve the source language in copy. The interface labels are English.
+Use sample.json as a format example. Use the sample only for the fictional Workplace essentials trial. Write UTF-8 page.json in a fresh writable working directory. Keep render.py, controls.py and template.html together as supplied. Use plain text without markup or line breaks in strings. Preserve the source language in copy. The interface labels are English.
 
 - title (80 characters) and optional accent (60) make a single headline. Put only the final words in accent. intro is one reader-focused sentence up to 220 characters. Optional note (300) is visible to readers.
 - groups is an ordered array of 1 to 12 entries with unique name (55) and cards (1 to 24 per group). Aim for two to four groups with three or four cards each when the material fits. Never add filler. Split a large directory by audience or task with owner agreement.
@@ -43,3 +47,7 @@ Run the bundled render.py using Python 3 with the fresh working directory as cur
 Return page.html for the reader and page.json separately for the owner to keep for later edits. Only the HTML goes to Site Pages. Verify title, counts, links and size against the request. Explain held items and link checks still needed. When preview tools are available try a shortcut, search inside a step, an empty result and reset, a group filter, a detail and Escape at desktop and phone widths. Claim only observed tests. This is a static page with local controls. Links open separately subject to site policy. Native web part editing, live data and access changes are outside this generator.
 
 Trial request. Build the bundled fictional Workplace essentials page. Expect two groups, seven cards, three shortcuts, no external links. Searching for charger finds Return equipment. No-match search offers Show all topics.
+
+## Controls and review
+
+Use controls.py beside render.py and template.html. Read controls.md for interactive controls. Apply the selected features without injecting code.

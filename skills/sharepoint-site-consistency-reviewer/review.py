@@ -26,7 +26,7 @@ class Page(HTMLParser):
         self.language=''
         self.theme=''
         self.search=False
-        self.index=None
+        self.mode='standard';self.style='default';self.layout=[];self.index=None;self.keys=[];self.tags_by_card=[]
         self.cards=[]
         self.caption=None
         self.detail_ids=[]
@@ -45,12 +45,24 @@ class Page(HTMLParser):
         a={k:v or '' for k,v in attrs}
         self.tags[tag]+=1
         css=a.get('class','').split()
+        if 'tile' in css:
+            self.keys.append(a.get('data-key',''))
+            if a.get('id')!='task-'+self.keys[-1]:self.errors.append('Task anchor differs from ID')
+            try:self.tags_by_card.append(json.loads(a.get('data-tags','{}')))
+            except ValueError:self.errors.append('Invalid filter tags')
         if 'id' in a:
             if not a['id'] or a['id'] in self.ids:self.errors.append('Missing or duplicate ID')
             self.ids.add(a['id'])
         for attr in ('aria-labelledby','aria-controls','aria-describedby'):
             self.refs.update(a.get(attr,'').split())
         if tag=='html':self.language=a.get('lang','')
+        if tag=='body':
+            self.mode=a.get('data-mode','standard')
+            self.style=a.get('data-style','default')
+            if self.mode not in ('standard','creative','custom'):self.errors.append('Unknown design mode')
+        if tag=='section' and 'data-id' in a:
+            self.layout.append(next((x for x in css if x!='chapter'),'standard'))
+            if self.mode!='standard' and self.layout[-1] not in ('grid','rows','feature','bento','editorial','split','rail','steps','tree'):self.errors.append('Unknown section composition')
         if tag=='body':self.theme=next((v for v in css if v in ('indigo','plum','teal')),'')
         if tag=='h1':self.heading=True
         if tag=='meta' and a.get('name')=='viewport' and 'width=device-width' in a.get('content',''):self.tags['responsive']+=1
@@ -109,7 +121,9 @@ class Page(HTMLParser):
         if self.refs-self.ids:self.errors.append('Repair missing control targets')
         if ':focus-visible' not in self.text:self.warnings.append('Check visible focus styling')
         if self.search and not (self.tags['labeled'] and self.tags['status'] and {'find','clear','reset','results'}<=self.ids):self.errors.append('Check search label, feedback and recovery controls')
-        if not self.cards:self.warnings.append('No v4 task cards detected')
+        if not self.cards:self.warnings.append('No task cards detected')
+        if len(set(self.keys))!=len(self.cards) or any(not re.fullmatch('[a-z][a-z0-9-]{0,59}',k) for k in self.keys):self.errors.append('Check stable task IDs')
+        if 'prefers-reduced-motion' not in self.text or 'forced-colors' not in self.text:self.warnings.append('Check motion and high contrast settings')
         if len(self.cards)>=12 and not self.search:self.warnings.append('Consider search for this long page')
         if any(not title.strip() or key!=str(i) for i,(key,title) in enumerate(self.cards)) or self.detail_ids!=['item'+str(i) for i in range(len(self.cards))]:self.errors.append('Check task names, order and detail targets')
         if len(set(t.strip().casefold() for _,t in self.cards))<len(self.cards):self.warnings.append('Distinguish repeated task titles')
@@ -126,11 +140,11 @@ def inspect(pages):
             if i and p.search and len(p.cards)<5:p.warnings.append('Check whether this short page needs search')
             if i and p.index is not None:p.errors.append('Unexpected secondary site index')
         if first.index is not None:
-            expected=[[i,int(k),title] for i,p in enumerate(pages) if i for k,title in p.cards]
-            if not isinstance(first.index,list) or any(not isinstance(row,list) or len(row)!=5 for row in first.index) or [row[:3] for row in first.index]!=expected:first.errors.append('Check cross-page index order, coverage and titles')
-    reports=[dict(file=p.name,role=p.role,tasks=len(p.cards),search='site' if p.index is not None else 'page' if p.search else 'off',errors=sorted(set(p.errors)),warnings=sorted(set(p.warnings))) for p in pages]
+            expected=[[i,key,title,tags] for i,p in enumerate(pages) if i for key,(_,title),tags in zip(p.keys,p.cards,p.tags_by_card)]
+            if not isinstance(first.index,list) or any(not isinstance(row,list) or len(row)!=6 for row in first.index) or [row[:3]+[row[5]] for row in first.index]!=expected:first.errors.append('Check cross-page index order, coverage and titles')
+    reports=[dict(file=p.name,mode=p.mode,style=p.style,sections=p.layout,role=p.role,tasks=len(p.cards),search='site' if p.index is not None else 'page' if p.search else 'off',errors=sorted(set(p.errors)),warnings=sorted(set(p.warnings))) for p in pages]
     return dict(status='fix' if any(p.errors for p in pages) else 'review' if any(p.warnings for p in pages) else 'static checks passed',pages=reports,
-                manual=['Check contrast, zoom, phone layout and visible focus','Test keyboard, assistive technology, search and navigation','Review all imagery, labels, audience and access in SharePoint','Run the independent Link Auditor'])
+                manual=['Review section order, long text, tree branches, artwork and rail buttons','Check contrast, zoom, phone layout and visible focus','Test keyboard, assistive technology, search and navigation','Review all imagery, labels, audience and access in SharePoint','Run the independent Link Auditor'])
 
 def run():
     a,b=Path('page.html'),Path('site-upload.zip')

@@ -1,5 +1,5 @@
 """Compare static link occurrences, preserving full query strings and fragments."""
-import json
+import json,compat
 from collections import defaultdict
 from link_core import read,save,add,counts,check,parse_html
 
@@ -79,4 +79,7 @@ if __name__=='__main__':
     notes=parse_html(read('page.html'),dst,'page.html')
     result=compare(src,dst,review or notes)
     result['page_notes']=notes
+    scan=compat.inspect(read('page.html'))
+    result['anchors']=['#task-'+k for k in scan.keys]
+    result['review'].extend(sorted(x for x in scan.findings if 'task ID' in x))
     save('audit.json',result)

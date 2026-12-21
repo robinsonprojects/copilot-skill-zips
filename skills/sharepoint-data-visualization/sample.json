@@ -1,0 +1,19 @@
+{
+  "title":"Workplace","accent":"essentials",
+  "intro":"Find a room, welcome a visitor or get help with your equipment.",
+  "shortcuts":["Book a room","Register a visitor","Report a problem"],
+  "note":"Fictional example for training. Check your local procedures before use.",
+  "groups":[
+    {"name":"At the office","cards":[
+      {"icon":"calendar","title":"Book a room","summary":"Choose a space with the right seats and equipment.","steps":["Open the room calendar and choose your meeting time.","Filter for seats, a screen and any accessibility needs.","Add the room to your invitation. Check for an acceptance before sharing the location."]},
+      {"icon":"people","title":"Register a visitor","summary":"Give reception the details they need before your guest arrives.","body":["Send reception the visitor’s name, arrival time and host through the visitor form."],"steps":["Wait for reception to confirm the visit.","Meet your guest at the front desk and return the pass when they leave."]},
+      {"icon":"key","title":"Replace a badge","summary":"Report a lost badge and arrange a temporary pass.","body":["Call the security desk as soon as you notice the badge is missing. Ask the desk to deactivate it."],"steps":["Bring your photo ID to reception.","Return the temporary pass when you collect the replacement."]},
+      {"icon":"mail","title":"Send a package","summary":"Prepare a label and find the afternoon pickup time.","body":["Include the recipient, delivery address and return department. Leave the parcel at the mail desk by 3 p.m. for same-day pickup."]}
+    ]},
+    {"name":"Equipment and support","cards":[
+      {"icon":"laptop","title":"Borrow a laptop","summary":"Reserve a loaner for travel or a repair.","body":["Send the equipment desk your pickup and return dates. Wait for confirmation before you travel."]},
+      {"icon":"tools","title":"Report a problem","summary":"Tell the support desk what failed and who it affects.","steps":["Include the device label, location and when the problem began.","Describe what you tried and whether there is a workaround.","Keep the ticket number for follow-up."]},
+      {"icon":"check","title":"Return equipment","summary":"Check the accessories and get a receipt at drop-off.","body":["Bring the laptop, charger and loaned accessories to the equipment desk. Match the receipt to the device label before you leave."]}
+    ]}
+  ]
+}

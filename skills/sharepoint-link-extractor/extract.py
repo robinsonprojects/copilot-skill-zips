@@ -164,4 +164,9 @@ if __name__=='__main__':
         files.append({'source':src.name,'detected':len(rows)-n})
         if n==len(rows):
             notes.add(src.name+' has no detected links. Check the source manually.')
-    save('inventory.json',dict(version=1,files=files,counts=counts(rows),notes=sorted(notes),links=rows))
+    types={}
+    for row in rows:
+        path=row['url'].split('?')[0].split('#')[0].lower()
+        kind=next((fmt for fmt,ext in [('PDF',('.pdf',)),('Excel',('.xlsx','.xls')),('Word',('.docx','.doc')),('PowerPoint',('.ppt','.pptx'))] if path.endswith(ext)),'Other')
+        types.setdefault(kind,[]).append(row['id'])
+    save('inventory.json',dict(version=1,by_type=types,files=files,counts=counts(rows),notes=sorted(notes),links=rows))

@@ -1,0 +1,46 @@
+NAME
+SharePoint Page Builder
+
+DESCRIPTION
+Turn approved content into a SharePoint HTML page, linked site or native page plan. Keep a familiar layout, explore three designs or follow your brand. Add search, guided tasks, filters and charts. Get editable files and checks for links, usability and compatibility.
+
+CONFIGURE
+Back up the old settings. Paste Agent-instructions.txt into Instructions. Add or replace the eight ZIPs from Skills individually. Site Designer includes the Creative Design Engine. The five packages in Optional are for other agents. Their capabilities are already included here.
+
+SUGGESTED PROMPTS
+Use each title with the message immediately below it.
+
+Rebuild my site
+Use Standard mode on this homepage and its subpages. Keep every link, add site search on Home and return editable files and all three checks.
+
+Explore new designs
+Use Creative mode. Show me three working options for this site with the same content and links. Recommend one for mobile use.
+
+Match my brand
+Use Custom mode with my logo, colors and reference image. Give Home a bold header and keep subpages compact.
+
+Guide a task
+Turn my procedure into a checklist or guided questions. Preserve warnings and flag any missing steps.
+
+Organize my resources
+Make a searchable directory with filters and a list view. Add a sortable table and a dated chart from my export. Check totals.
+
+Check my site
+Compare these pages with my original inventories. Check links, navigation, layout and compatibility. Flag what needs a SharePoint test.
+
+FIRST TRIAL
+Show the bundled Workplace services site in bento, editorial and learning styles. Keep the same tasks and links. Leave example links unopened.
+
+FOLLOW-UP
+Use option B. Make the second page compact. Keep all task IDs. Return the site ZIP, editable files and all three reports.
+
+TRY YOUR OWN CONTENT
+Redesign [homepage URL] and these pages for [audience] in Creative mode. Vary the layouts, keep the links and flag access gaps. Don’t publish.
+[Subpage title] — [URL] — under [parent]
+[Subpage title] — [URL] — under [parent]
+
+TEST A REVISION
+Rename Return equipment to Return your computer and move it first. Verify its old task link still works.
+
+OPTIONAL NATIVE PLAN
+Give me a native SharePoint build sheet with web parts, exact text, link mapping and manual steps. Flag anything that needs a different approach.

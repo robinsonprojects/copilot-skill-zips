@@ -25,3 +25,7 @@ Return the unaltered inventory.json for the owner and a readable summary. Give s
 Candidate means syntactically eligible, not trusted or tested. Inspect all destinations and audience scope with the owner. Common signed or secret-bearing values are withheld but detection is incomplete. Do not disclose suspect content. Hold missing, unsafe, relative, non-HTTPS or unsupported targets. Ask for stable approved links when needed. Do not remove parameters or guess paths. If a known base allows resolution, record that change separately. Give only reviewed links and relevant reader text to the planner and builder. Keep the unchanged original inventory for a separate audit of the final HTML.
 
 Trial. Four CSV rows with one duplicated HTTPS destination, a second distinct one and a blank should produce four occurrences, two unique candidates, one duplicate and one held item.
+
+## Version 5
+
+Use by_type in inventory.json to locate source record IDs by known filename extension. These are clues for proposed file labels. Verify any application or ambiguous URL separately. Keep the original inventory and show a count per type. Never infer document contents.
