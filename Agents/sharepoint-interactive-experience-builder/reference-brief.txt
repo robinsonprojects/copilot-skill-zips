@@ -1,0 +1,22 @@
+Give the agent as much direction as you like. Skip anything you want it to decide. Keep sensitive or confidential material out of the employee file and URL.
+
+A short request
+“Make planning a workshop feel like exploring a studio. Give employees a useful suggestion. Let them change their minds. Collect only their learning preference and recommended session.”
+
+A detailed request
+“Use the wide editorial composition of reference A, the warm palette and type hierarchy of B and the visual rhythm of C. Treat all three as inspiration only. I have approved D for these readers. Use D as the main interactive scene. Keep the full room visible and put a numbered choice in each space. I want text options too. On the next screen use a quieter layout. On the last screen give people a personal invitation and let them review their answers. Keep my original field names and Forms markers.”
+
+If you have many images
+Attach them in labeled batches if necessary. Ask for an inventory that carries forward from batch to batch. Tell the agent when you have finished. Identify exact reader assets separately. For each reference you can say what to borrow, what to avoid and which elements must stay unchanged. Ask the agent to flag inaccessible items. Do not approve an image containing private material even if the design crops that area out.
+
+If you want new artwork
+“Design a family of three new illustrations inspired by the geometric shapes in reference A. Use original paths and keep the text selectable. If you need a new photograph, propose the art direction first.” Native image generation depends on the environment. An art brief is separate from a completed image.
+
+To compare designs
+“Keep the entire data model unchanged. Show me two directions with different compositions and artwork. Make one feel like a room I can explore and the other like choosing an event poster. Verify the same selections produce identical Forms values.”
+
+To refine one thing
+“Use the second version. Change just the topic screen to a two-column layout, with the illustration contained on the right. Keep everything else, including the final screen. Give me the new file and tell me exactly what changed.”
+
+For another session
+Keep the chosen experience.json, numbered artwork, reference decisions and private Forms map. Reattach the approved files and identify the current baseline. Provide the original marker link separately only when permitted and needed for connection.

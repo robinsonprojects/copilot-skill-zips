@@ -1,0 +1,263 @@
+{
+ "title": "The Open Studio",
+ "intro": "Help shape our next workshop by choosing where and how you want to learn.",
+ "appearance": {
+  "primary": "#1634BD"
+ },
+ "fields": [
+  {
+   "id": "room",
+   "step": "Pick a room",
+   "label": "Where would you like to start?",
+   "choices": [
+    "Watch a live demo",
+    "Join a small group",
+    "Practice on my own"
+   ],
+   "kind": "cards",
+   "required": true,
+   "marker": "TESTANSWER1"
+  },
+  {
+   "id": "subject",
+   "step": "Plan a session",
+   "label": "What would you like to work on?",
+   "choices": [
+    "Better prompts",
+    "Checking AI answers",
+    "Saving time"
+   ],
+   "kind": "cards",
+   "required": true,
+   "marker": "TESTANSWER2"
+  },
+  {
+   "id": "size",
+   "step": "Plan a session",
+   "label": "How many people per group?",
+   "choices": [
+    "Two",
+    "Three or four",
+    "Five or six"
+   ],
+   "kind": "cards",
+   "required": true,
+   "marker": "TESTANSWER3",
+   "when": [
+    "room",
+    "Join a small group"
+   ]
+  }
+ ],
+ "advice": {
+  "label": "Your session",
+  "marker": "TESTANSWER4",
+  "rules": [
+   {
+    "answer": [
+     "room",
+     "Watch a live demo"
+    ],
+    "result": "Upstairs at the demo loft",
+    "detail": "Watch a facilitator work through your topic, then try the same steps yourself."
+   },
+   {
+    "answer": [
+     "room",
+     "Join a small group"
+    ],
+    "result": "At the round table",
+    "detail": "Bring a fictional example and take turns comparing different approaches."
+   }
+  ],
+  "fallback": {
+   "result": "In the quiet corner",
+   "detail": "Use a self-paced exercise and take the practice sheet with you."
+  }
+ },
+ "design": {
+  "badge": "STUDIO   /   01–02",
+  "media": {
+   "demo": {
+    "alt": "",
+    "width": 320,
+    "height": 176,
+    "paths": [
+     [
+      "M0 0H320V176H0Z",
+      "#FEA9C8"
+     ],
+     [
+      "M80 88a80 80 0 1 0 160 0a80 80 0 1 0 -160 0",
+      "#1634BD"
+     ],
+     [
+      "M140 47L206 88L140 129Z",
+      "#FFF7D5"
+     ]
+    ]
+   },
+   "group": {
+    "alt": "",
+    "width": 320,
+    "height": 176,
+    "paths": [
+     [
+      "M0 0H320V176H0Z",
+      "#D9EF75"
+     ],
+     [
+      "M58 70a52 52 0 1 0 104 0a52 52 0 1 0 -104 0",
+      "#191827"
+     ],
+     [
+      "M158 70a52 52 0 1 0 104 0a52 52 0 1 0 -104 0",
+      "#191827"
+     ],
+     [
+      "M108 120a52 52 0 1 0 104 0a52 52 0 1 0 -104 0",
+      "#1634BD"
+     ],
+     [
+      "M136 77a24 24 0 1 0 48 0a24 24 0 1 0 -48 0",
+      "#D9EF75"
+     ]
+    ]
+   },
+   "solo": {
+    "alt": "",
+    "width": 320,
+    "height": 176,
+    "paths": [
+     [
+      "M0 0H320V176H0Z",
+      "#1634BD"
+     ],
+     [
+      "M0 168L111 56L217 168L320 65V176H0Z",
+      "#FEA9C8"
+     ],
+     [
+      "M172 61a44 44 0 1 0 88 0a44 44 0 1 0 -88 0",
+      "#FFF7D5"
+     ],
+     [
+      "M0 151L78 74L179 176H0Z",
+      "#191827"
+     ]
+    ]
+   }
+  },
+  "display": "heavy",
+  "font": "sans",
+  "motion": "slide",
+  "radius": 2,
+  "paper": "#FFF7D5",
+  "pages": [
+   {
+    "items": [
+     {
+      "items": [
+       {
+        "copy": "THE LEARNING LAB",
+        "role": "tag",
+        "font": "mono"
+       },
+       {
+        "copy": "How do you learn?",
+        "role": "title",
+        "size": 78
+       },
+       {
+        "copy": "Pick a format. We’ll suggest a session built around it.",
+        "role": "body"
+       }
+      ],
+      "bg": "#191827",
+      "ink": "#FFF7D5",
+      "pad": 38,
+      "gap": 10
+     },
+     {
+      "field": "room",
+      "art": [
+       "demo",
+       "group",
+       "solo"
+      ],
+      "columns": 3,
+      "look": "tile"
+     }
+    ],
+    "gap": 24,
+    "pad": 24
+   },
+   {
+    "items": [
+     {
+      "items": [
+       {
+        "copy": "02",
+        "role": "title",
+        "size": 105,
+        "ink": "#FEA9C8"
+       },
+       {
+        "copy": "Choose a topic.",
+        "role": "title",
+        "size": 52
+       }
+      ],
+      "bg": "#1634BD",
+      "ink": "#ffffff",
+      "pad": 36
+     },
+     {
+      "items": [
+       {
+        "field": "subject",
+        "look": "pill",
+        "columns": 1
+       },
+       {
+        "field": "size",
+        "columns": 1
+       }
+      ],
+      "center": true,
+      "pad": 22
+     }
+    ],
+    "columns": [
+     4,
+     6
+    ],
+    "pad": 22
+   }
+  ],
+  "finish": {
+   "items": [
+    {
+     "items": [
+      {
+       "copy": "YOUR MATCH",
+       "role": "tag",
+       "font": "mono"
+      },
+      {
+       "show": "recommendation"
+      }
+     ],
+     "pad": 30,
+     "bg": "#D9EF75",
+     "ink": "#191827"
+    },
+    {
+     "show": "answers"
+    }
+   ],
+   "gap": 24,
+   "pad": 24
+  }
+ }
+}

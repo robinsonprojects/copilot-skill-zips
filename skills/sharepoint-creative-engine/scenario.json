@@ -1,0 +1,13 @@
+{
+ "title":"The meeting follow-up",
+ "intro":"Practice reviewing an AI draft before it reaches your team.",
+ "style":"learning",
+ "fields":[
+  {"id":"choice","step":"The situation","kind":"scenario","label":"A draft assigns a deadline nobody agreed to. What do you do?","hint":"You have five minutes before your next meeting.","choices":["Check the original notes","Send the draft now","Make up a later date"],"feedback":["Good catch. The notes are the right place to check.","A draft can sound certain even when details are wrong.","An invented date can mislead the team."],"points":[1,0,0],"required":true,"marker":"TESTANSWER1"},
+  {"id":"check","step":"Your response","kind":"scenario","label":"The notes contain no deadline. What goes in the message?","choices":["Mark the date as unconfirmed","Keep the original deadline"],"feedback":["Yes. Ask the owner to confirm it.","The notes do not support a firm date."],"points":[1,0],"required":true,"marker":"TESTANSWER2"},
+  {"id":"practice","step":"Your response","kind":"text","label":"How would you ask for confirmation?","hint":"Use a fictional example without names.","when":["check","Keep the original deadline"],"required":false,"marker":"TESTANSWER3"},
+  {"id":"confidence","step":"Reflection","kind":"rating","label":"How confident are you reviewing a draft?","choices":["Unsure","Learning","Comfortable","Confident","Very confident"],"required":true,"marker":"TESTANSWER4"}
+ ],
+ "metric":{"label":"Practice points out of 2","op":"sum","inputs":["choice","check"],"factor":1,"note":"One point per verified decision. Use this for practice only.","marker":"TESTANSWER5"},
+ "advice":{"label":"Next practice","rules":[{"atLeast":2,"result":"Try a harder example","detail":"Compare a summary with longer notes. Look for missing owners and invented commitments."}],"fallback":{"result":"Check dates and owners","detail":"Read each commitment against the source. Ask for clarification when details are missing."},"marker":"TESTANSWER6"}
+}

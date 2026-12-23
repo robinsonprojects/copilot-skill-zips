@@ -18,6 +18,10 @@ Browse the instructions, examples, and supporting files for each Microsoft 365 C
 
 Use Standard mode to keep a familiar layout, Creative to explore alternatives or Custom to follow a design brief. The kit includes three working versions of the same fictional site so you can compare layouts before building your own.
 
+[Download SharePoint Interactive Experience Builder v3](Agents/sharepoint-interactive-experience-builder/sharepoint-interactive-experience-builder.zip?raw=true) · [Setup and examples](Agents/sharepoint-interactive-experience-builder/)
+
+Build a visual activity from a brief, reference images or approved artwork. Try an illustrated workshop, a poster gallery and a live time estimator. Employees can review selected answers in Microsoft Forms and submit them there.
+
 [Browse ready-to-set-up agents](Agents/)
 
 [Jump to the skill catalog](#html-and-ui)
@@ -52,6 +56,11 @@ See [Microsoft’s Agent Builder guide](https://learn.microsoft.com/en-us/plugin
 | HTML Dashboard Builder | Combines charts, tables and text. Review the fields saved in the HTML. Use aggregated inputs for a summary-only audience. | [Browse files](skills/html-dashboard-builder/) | [Download ZIP](skills/html-dashboard-builder/html-dashboard-builder.zip?raw=true) |
 | SharePoint Card Builder | Render one searchable page with mixed layouts, interactive tasks and three optional design previews. | [Browse files](skills/sharepoint-card-builder/) | [Download ZIP](skills/sharepoint-card-builder/sharepoint-card-builder.zip?raw=true) |
 | SharePoint Compatibility Tester | Inspect HTML dependencies, size and task targets before testing a draft in SharePoint. | [Browse files](skills/sharepoint-compatibility-tester/) | [Download ZIP](skills/sharepoint-compatibility-tester/sharepoint-compatibility-tester.zip?raw=true) |
+| SharePoint Creative Designer | Plan an original SharePoint activity around the employee goal and select what to capture. | [Browse files](skills/sharepoint-creative-designer/) | [Download ZIP](skills/sharepoint-creative-designer/sharepoint-creative-designer.zip?raw=true) |
+| SharePoint Creative Engine | Build interactive HTML from custom layouts, illustrations, photo choices and selectable scenes. | [Browse files](skills/sharepoint-creative-engine/) | [Download ZIP](skills/sharepoint-creative-engine/sharepoint-creative-engine.zip?raw=true) |
+| SharePoint Creative References | Combine design references and distinguish approved employee artwork from inspiration. | [Browse files](skills/sharepoint-creative-references/) | [Download ZIP](skills/sharepoint-creative-references/sharepoint-creative-references.zip?raw=true) |
+| SharePoint Creative Reviewer | Check visual quality, accessibility, response mapping and SharePoint behavior across page designs. | [Browse files](skills/sharepoint-creative-reviewer/) | [Download ZIP](skills/sharepoint-creative-reviewer/sharepoint-creative-reviewer.zip?raw=true) |
+| SharePoint Creative Revisions | Revise an existing activity while preserving approved artwork, logic and Microsoft Forms bindings. | [Browse files](skills/sharepoint-creative-revisions/) | [Download ZIP](skills/sharepoint-creative-revisions/sharepoint-creative-revisions.zip?raw=true) |
 | SharePoint Data Visualization | Create sortable snapshot tables, bar charts, timelines and comparisons. | [Browse files](skills/sharepoint-data-visualization/) | [Download ZIP](skills/sharepoint-data-visualization/sharepoint-data-visualization.zip?raw=true) |
 | SharePoint Guided Experiences | Turn procedures into checklists, step-by-step guides and branching questions. | [Browse files](skills/sharepoint-guided-experiences/) | [Download ZIP](skills/sharepoint-guided-experiences/sharepoint-guided-experiences.zip?raw=true) |
 | SharePoint HTML Dashboard Builder | Prepares a dashboard for SharePoint. Check the embedded fields and row counts before a site owner uploads the file. | [Browse files](skills/sharepoint-html-dashboard-builder/) | [Download ZIP](skills/sharepoint-html-dashboard-builder/sharepoint-html-dashboard-builder.zip?raw=true) |

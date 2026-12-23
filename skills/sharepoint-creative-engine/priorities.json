@@ -1,0 +1,12 @@
+{
+ "title":"Shape the next workshop",
+ "intro":"Tell us what to cover and how you prefer to learn.",
+ "style":"minimal",
+ "fields":[
+  {"id":"topics","step":"Priorities","kind":"rank","label":"Put your top topic first","choices":["Better prompts","Reviewing answers","Drafting email","Meeting summaries"],"required":true,"marker":"TESTANSWER1"},
+  {"id":"format","step":"Workshop style","kind":"multi","label":"How would you like to practice?","choices":["Live demos","Small groups","Solo exercises","Open questions"],"icons":["play","team","pen","chat"],"required":true,"marker":"TESTANSWER2"},
+  {"id":"size","step":"Workshop style","kind":"cards","label":"What group size suits you?","choices":["Pairs","Three or four","Five or six"],"when":["format","Small groups"],"required":true,"marker":"TESTANSWER3"},
+  {"id":"feel","step":"Workshop style","kind":"rating","label":"How interested are you?","choices":["Low","Medium","High"],"required":true,"marker":"TESTANSWER4"}
+ ],
+ "advice":{"label":"Suggested activity","rules":[{"answer":["topics","Reviewing answers"],"result":"Spot the difference","detail":"Compare a short source document with a summary. Identify two details to verify."},{"answer":["format","Small groups"],"result":"Swap prompts","detail":"Compare prompt drafts with a partner and discuss which details matter."}],"fallback":{"result":"Try a short demo","detail":"Bring a fictional task to the workshop and try two approaches."},"marker":"TESTANSWER5"}
+}

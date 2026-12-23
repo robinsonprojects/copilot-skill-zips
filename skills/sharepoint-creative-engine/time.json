@@ -1,0 +1,305 @@
+{
+ "title": "Find time in your week",
+ "intro": "Explore one routine task and estimate what a small change could save.",
+ "style": "studio",
+ "fields": [
+  {
+   "step": "Your routine",
+   "id": "task",
+   "label": "What takes up your time?",
+   "hint": "Pick the task you would most like to simplify.",
+   "kind": "cards",
+   "choices": [
+    "Writing updates",
+    "Meeting notes",
+    "Moving data",
+    "Sorting requests"
+   ],
+   "icons": [
+    "pen",
+    "chat",
+    "grid",
+    "inbox"
+   ],
+   "required": true,
+   "marker": "TESTANSWER1"
+  },
+  {
+   "step": "Your routine",
+   "id": "format",
+   "label": "What do you write most often?",
+   "kind": "cards",
+   "choices": [
+    "Team updates",
+    "Follow-up emails",
+    "Reports"
+   ],
+   "when": [
+    "task",
+    "Writing updates"
+   ],
+   "required": true,
+   "marker": "TESTANSWER2"
+  },
+  {
+   "step": "Time estimate",
+   "id": "count",
+   "label": "How often each week?",
+   "kind": "slider",
+   "min": 1,
+   "max": 30,
+   "initial": 5,
+   "unit": "times",
+   "required": true,
+   "marker": "TESTANSWER3"
+  },
+  {
+   "step": "Time estimate",
+   "id": "minutes",
+   "label": "How long does it take each time?",
+   "kind": "slider",
+   "min": 5,
+   "max": 120,
+   "initial": 30,
+   "unit": "minutes",
+   "required": true,
+   "marker": "TESTANSWER4"
+  },
+  {
+   "step": "Time estimate",
+   "id": "percent",
+   "label": "How much time might you save?",
+   "hint": "Choose a percentage to try. This is an assumption.",
+   "kind": "slider",
+   "min": 0,
+   "max": 100,
+   "initial": 20,
+   "unit": "%",
+   "required": true,
+   "marker": "TESTANSWER5"
+  },
+  {
+   "step": "Your priorities",
+   "id": "priority",
+   "label": "What matters most?",
+   "kind": "rank",
+   "choices": [
+    "Saving time",
+    "Reducing errors",
+    "Making work easier to share"
+   ],
+   "required": true,
+   "marker": "TESTANSWER6"
+  }
+ ],
+ "metric": {
+  "label": "Possible minutes saved per week",
+  "op": "product",
+  "inputs": [
+   "count",
+   "minutes",
+   "percent"
+  ],
+  "factor": 0.01,
+  "note": "Times per week × minutes each × chosen percentage. Compare with a real trial before relying on the estimate.",
+  "marker": "TESTANSWER7"
+ },
+ "advice": {
+  "label": "What to try first",
+  "rules": [
+   {
+    "atLeast": 120,
+    "result": "Measure a pilot",
+    "detail": "Test one task for a week. Record time spent before and after, including review and corrections."
+   },
+   {
+    "answer": [
+     "task",
+     "Writing updates"
+    ],
+    "result": "Start with a reusable outline",
+    "detail": "Draft a short update with headings for progress, questions and next steps. Check every fact before sharing."
+   },
+   {
+    "answer": [
+     "task",
+     "Meeting notes"
+    ],
+    "result": "Try an action list",
+    "detail": "Use approved notes to draft a list of owners and actions. Check assignments with the team."
+   },
+   {
+    "answer": [
+     "task",
+     "Moving data"
+    ],
+    "result": "Map the repeated steps",
+    "detail": "List the source and destination columns. Test one fictional row with the process owner."
+   }
+  ],
+  "fallback": {
+   "result": "Try a sorting rule",
+   "detail": "Group a few fictional requests by topic. Have a teammate check how consistently the rule works."
+  },
+  "marker": "TESTANSWER8"
+ },
+ "appearance": {
+  "primary": "#00645A"
+ },
+ "design": {
+  "paper": "#E9F0EF",
+  "badge": "FIELDNOTES     /     Productivity",
+  "display": "serif",
+  "font": "sans",
+  "radius": 18,
+  "motion": "rise",
+  "pages": [
+   {
+    "items": [
+     {
+      "items": [
+       {
+        "copy": "The time study",
+        "role": "tag",
+        "font": "mono"
+       },
+       {
+        "copy": "Where does your week go?",
+        "role": "title",
+        "size": 52
+       },
+       {
+        "copy": "Explore a routine you’d like to simplify. Estimate what a small change could save.",
+        "role": "body"
+       }
+      ],
+      "bg": "#063E38",
+      "ink": "#EFFFD0",
+      "radius": 20,
+      "pad": 32,
+      "center": true
+     },
+     {
+      "items": [
+       {
+        "field": "task",
+        "columns": 2
+       },
+       {
+        "field": "format",
+        "columns": 1
+       }
+      ],
+      "pad": 12
+     }
+    ],
+    "columns": [
+     4,
+     6
+    ],
+    "pad": 26
+   },
+   {
+    "items": [
+     {
+      "items": [
+       {
+        "copy": "Run the numbers",
+        "role": "title",
+        "size": 52
+       },
+       {
+        "field": "count"
+       },
+       {
+        "field": "minutes"
+       },
+       {
+        "field": "percent"
+       }
+      ],
+      "gap": 24
+     },
+     {
+      "items": [
+       {
+        "copy": "LIVE ESTIMATE",
+        "role": "tag",
+        "font": "mono"
+       },
+       {
+        "show": "metric",
+        "scale": 240
+       },
+       {
+        "copy": "The bar fills at four hours per week.",
+        "role": "caption"
+       }
+      ],
+      "bg": "#053E38",
+      "ink": "#E5FF8E",
+      "pad": 32,
+      "radius": 24,
+      "center": true
+     }
+    ],
+    "columns": [
+     6,
+     4
+    ],
+    "pad": 34,
+    "gap": 28
+   },
+   {
+    "items": [
+     {
+      "copy": "Choose your priorities",
+      "role": "title",
+      "size": 52
+     },
+     {
+      "field": "priority"
+     },
+     {
+      "show": "metric",
+      "scale": 240,
+      "bg": "#E5FF8E",
+      "pad": 20,
+      "radius": 16
+     }
+    ],
+    "gap": 24,
+    "pad": 32
+   }
+  ],
+  "finish": {
+   "items": [
+    {
+     "items": [
+      {
+       "show": "metric",
+       "scale": 240
+      },
+      {
+       "show": "recommendation"
+      }
+     ],
+     "bg": "#053E38",
+     "ink": "#E5FF8E",
+     "pad": 32,
+     "radius": 20,
+     "gap": 28
+    },
+    {
+     "show": "answers"
+    }
+   ],
+   "columns": [
+    4,
+    6
+   ],
+   "pad": 32,
+   "gap": 28
+  }
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "title":"Find time in your week",
+ "intro":"Explore one routine task and estimate what a small change could save.",
+ "style":"studio",
+ "fields":[
+  {"step":"Your routine","id":"task","label":"What takes up your time?","hint":"Pick the task you would most like to simplify.","kind":"cards","choices":["Writing updates","Meeting notes","Moving data","Sorting requests"],"icons":["pen","chat","grid","inbox"],"required":true,"marker":"TESTANSWER1"},
+  {"step":"Your routine","id":"format","label":"What do you write most often?","kind":"cards","choices":["Team updates","Follow-up emails","Reports"],"when":["task","Writing updates"],"required":true,"marker":"TESTANSWER2"},
+  {"step":"Time estimate","id":"count","label":"How often each week?","kind":"slider","min":1,"max":30,"initial":5,"unit":"times","required":true,"marker":"TESTANSWER3"},
+  {"step":"Time estimate","id":"minutes","label":"How long does it take each time?","kind":"slider","min":5,"max":120,"initial":30,"unit":"minutes","required":true,"marker":"TESTANSWER4"},
+  {"step":"Time estimate","id":"percent","label":"How much time might you save?","hint":"Choose a percentage to try. This is an assumption.","kind":"slider","min":0,"max":100,"initial":20,"unit":"%","required":true,"marker":"TESTANSWER5"},
+  {"step":"Your priorities","id":"priority","label":"What matters most?","kind":"rank","choices":["Saving time","Reducing errors","Making work easier to share"],"required":true,"marker":"TESTANSWER6"}
+ ],
+ "metric":{"label":"Possible minutes saved per week","op":"product","inputs":["count","minutes","percent"],"factor":0.01,"note":"Times per week × minutes each × chosen percentage. Compare with a real trial before relying on the estimate.","marker":"TESTANSWER7"},
+ "advice":{"label":"What to try first","rules":[
+   {"atLeast":120,"result":"Measure a pilot","detail":"Test one task for a week. Record time spent before and after, including review and corrections."},
+   {"answer":["task","Writing updates"],"result":"Start with a reusable outline","detail":"Draft a short update with headings for progress, questions and next steps. Check every fact before sharing."},
+   {"answer":["task","Meeting notes"],"result":"Try an action list","detail":"Use approved notes to draft a list of owners and actions. Check assignments with the team."},
+   {"answer":["task","Moving data"],"result":"Map the repeated steps","detail":"List the source and destination columns. Test one fictional row with the process owner."}
+ ],"fallback":{"result":"Try a sorting rule","detail":"Group a few fictional requests by topic. Have a teammate check how consistently the rule works."},"marker":"TESTANSWER8"}
+}

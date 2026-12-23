@@ -1,0 +1,219 @@
+{
+ "title": "The Open Studio",
+ "intro": "Help shape our next workshop by choosing where and how you want to learn.",
+ "appearance": {
+  "primary": "#AC3919"
+ },
+ "fields": [
+  {
+   "id": "room",
+   "step": "Pick a room",
+   "label": "Where would you like to start?",
+   "choices": [
+    "Watch a live demo",
+    "Join a small group",
+    "Practice on my own"
+   ],
+   "kind": "cards",
+   "required": true,
+   "marker": "TESTANSWER1"
+  },
+  {
+   "id": "subject",
+   "step": "Plan a session",
+   "label": "What would you like to work on?",
+   "choices": [
+    "Better prompts",
+    "Checking AI answers",
+    "Saving time"
+   ],
+   "kind": "cards",
+   "required": true,
+   "marker": "TESTANSWER2"
+  },
+  {
+   "id": "size",
+   "step": "Plan a session",
+   "label": "How many people per group?",
+   "choices": [
+    "Two",
+    "Three or four",
+    "Five or six"
+   ],
+   "kind": "cards",
+   "required": true,
+   "marker": "TESTANSWER3",
+   "when": [
+    "room",
+    "Join a small group"
+   ]
+  }
+ ],
+ "advice": {
+  "label": "Your session",
+  "marker": "TESTANSWER4",
+  "rules": [
+   {
+    "answer": [
+     "room",
+     "Watch a live demo"
+    ],
+    "result": "Upstairs at the demo loft",
+    "detail": "Watch a facilitator work through your topic, then try the same steps yourself."
+   },
+   {
+    "answer": [
+     "room",
+     "Join a small group"
+    ],
+    "result": "At the round table",
+    "detail": "Bring a fictional example and take turns comparing different approaches."
+   }
+  ],
+  "fallback": {
+   "result": "In the quiet corner",
+   "detail": "Use a self-paced exercise and take the practice sheet with you."
+  }
+ },
+ "design": {
+  "paper": "#F6EFE2",
+  "font": "human",
+  "display": "serif",
+  "badge": "OPEN STUDIO   /   Workshop planner",
+  "width": 1250,
+  "radius": 12,
+  "motion": "fade",
+  "media": {
+   "studio": {
+    "alt": "A demo loft upstairs, a group table below on the left and a quiet desk on the right.",
+    "file": "art01.png",
+    "approved": true
+   }
+  },
+  "pages": [
+   {
+    "items": [
+     {
+      "items": [
+       {
+        "copy": "Design your workshop",
+        "role": "tag",
+        "ink": "#AC3919"
+       },
+       {
+        "copy": "Choose your room",
+        "role": "title",
+        "size": 52
+       }
+      ],
+      "gap": 8
+     },
+     {
+      "field": "room",
+      "map": "studio",
+      "pins": [
+       [
+        49,
+        32
+       ],
+       [
+        23,
+        82
+       ],
+       [
+        63,
+        79
+       ]
+      ],
+      "columns": 1
+     },
+     {
+      "copy": "Select a number in the illustration or choose its matching label.",
+      "role": "caption"
+     }
+    ],
+    "gap": 12,
+    "pad": 30,
+    "bg": "#FFF6E4",
+    "ink": "#12314A"
+   },
+   {
+    "items": [
+     {
+      "image": "studio",
+      "ratio": 85,
+      "focus": [
+       35,
+       50
+      ],
+      "radius": 8
+     },
+     {
+      "items": [
+       {
+        "copy": "Workshop planner",
+        "role": "tag",
+        "ink": "#AC3919"
+       },
+       {
+        "copy": "Make it yours",
+        "role": "title",
+        "size": 52
+       },
+       {
+        "field": "subject",
+        "look": "line",
+        "columns": 1
+       },
+       {
+        "field": "size",
+        "columns": 1
+       }
+      ],
+      "gap": 18,
+      "center": true
+     }
+    ],
+    "columns": [
+     5,
+     6
+    ],
+    "gap": 30,
+    "pad": 30,
+    "bg": "#FFF6E4",
+    "ink": "#12314A"
+   }
+  ],
+  "finish": {
+   "items": [
+    {
+     "items": [
+      {
+       "copy": "Your invitation",
+       "role": "tag",
+       "ink": "#FFCA76"
+      },
+      {
+       "show": "recommendation"
+      }
+     ],
+     "bg": "#12314A",
+     "ink": "#FFF6E4",
+     "pad": 32,
+     "radius": 8
+    },
+    {
+     "show": "answers"
+    }
+   ],
+   "columns": [
+    5,
+    6
+   ],
+   "pad": 32,
+   "gap": 32,
+   "ink": "#12314A",
+   "bg": "#FFF6E4"
+  }
+ }
+}

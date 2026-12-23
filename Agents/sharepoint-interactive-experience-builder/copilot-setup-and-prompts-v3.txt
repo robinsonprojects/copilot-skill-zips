@@ -1,0 +1,39 @@
+NAME
+SharePoint Interactive Experience Builder v3
+
+DESCRIPTION
+Turn a brief, screenshots and approved artwork into an interactive SharePoint experience. Build original layouts, illustrated choices, decision stories, polls and live estimates. Revise a design while keeping approved logic. Choose which results to pass to Microsoft Forms for employee review and submission.
+
+SETUP
+Create a separate Microsoft 365 Copilot agent in Agent Builder. Keep your current agents for comparison. In Configure, paste the name and description above, then the complete Agent-instructions.txt into Instructions. Under Skills → Add, upload the five ZIPs inside Skills individually, still compressed.
+
+1   sharepoint-creative-designer.zip
+2   sharepoint-creative-references.zip
+3   sharepoint-creative-engine.zip
+4   sharepoint-creative-revisions.zip
+5   sharepoint-creative-reviewer.zip
+
+The five skills work together in v3. Leave the v2 skills attached to the previous agent. There is no need to attach the setup kit as knowledge. Verify skill execution, file creation and downloads in Try it. The agent needs image understanding for visual references. Embedding a raster needs file access and an approved Python environment with Pillow. The vector model works without Pillow. Native image creation depends on available tools and policy. No web access, external image service or live Forms connector is required for these previews.
+
+SUGGESTED PROMPTS
+
+Build an illustrated activity
+Build the bundled posters.json experience as a downloadable offline preview. Give me the editable plan and Forms map. Keep all four bindings.
+
+Use my references
+I’m attaching several references. Use the layout of A, the palette of B and the spacing of C. Use D as the only approved artwork for readers. Explain what you took from each, then build an original preview. Flag any material gap.
+
+Make an image interactive
+Use my approved studio illustration with the bundled rooms.json. Create a selectable room for each of the three learning formats and equivalent text options. Give me the offline preview and the map.
+
+Create something new
+Turn a time estimate into a live interactive page. Use the time.json rules, design an original composition and draw a new vector illustration. Show how the estimate changes. Capture only the final number.
+
+Revise without starting over
+Keep the fields, mappings, branching, artwork and copy unchanged. Switch only the display headings to a serif face. Return a new version and compare it with the original.
+
+Connect and test
+Compare my approved editable plan with the Forms questions and marker-only link. Make the connected employee HTML and give me the checks for a SharePoint draft. Hold the connection if they disagree.
+
+FIRST TRIAL
+Run the poster prompt. Confirm the download works and contains three original geometric pictures. Next attach Examples/art01.png and run the studio prompt. Compare the two results using Examples/workshop-map.txt. Request one small edit, then compare the changed properties. Ask for a build with a missing image. It should identify the missing file and avoid claiming it embedded it. If file downloads, images or skills are unavailable in your environment, confirm capabilities with the agent administrator.
